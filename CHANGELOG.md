@@ -1,3 +1,6 @@
+## 16.33.301 — 2026-11-30
+- Privada ordinaria: pagos normales anteriores o iguales al primer vencimiento incluyen impuesto y sanción en la proporcionalidad, sin intereses antes de mora. Se conservan SIMPLE, oficial y reglas de títulos.
+
 ## 16.33.300 — 2026-11-27
 - Importación PDF 1116: reconoce PRODUCTOS PLASTICOS y el concepto de saldo IMPUESTO NACIONAL P (111), exclusivamente para dicho impuesto. Ambos módulos comparten el lector. Sin cambios de cálculo, reglas tributarias ni Supabase.
 - Regresión de identificación, capital, fecha y rechazo de conceptos ajenos; reversión mediante el commit base 00ec5b9.

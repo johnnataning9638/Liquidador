@@ -58,6 +58,14 @@ def main():
     patches = json.loads((ROOT / 'tests/fixtures/cambios-688-manual-266.json').read_text(encoding='utf-8'))
     def historical(file):
         text = (ROOT / file).read_text(encoding='utf-8')
+        if file in ('js/motor-liquidacion.js', 'js/motor-liquidacion-base.js'):
+            approved301 = subprocess.check_output(
+                ['git', 'show', 'f48ceeb2bc65fe53d8afe762ff3891edad0ceb41:' + file],
+                cwd=ROOT).decode('utf-8').replace('\r\n', '\n')
+            if text == approved301:
+                text = subprocess.check_output(
+                    ['git', 'show', 'fb3c700caf6f03f411a77ff499cfefca96ce88d7:' + file],
+                    cwd=ROOT).decode('utf-8').replace('\r\n', '\n')
         if file == 'js/motor-liquidacion-base.js':
             # La proporcionalidad ordinaria se corrigió después de 285.
             # Verificar primero el motor exacto desplegado en 298, sin

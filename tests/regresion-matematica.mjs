@@ -54,11 +54,10 @@ function ok(name, condition) {
   console.log("PASS:", name);
 }
 
-// TRADICIONAL 1–3 cuotas: el único corte de sanción es fecha de sanción.
-// Un pago anterior a la fecha de sanción NO recibe sanción, aunque ya haya vencido.
+// PRIVADA ORDINARIA 1–3 cuotas: la sanción declarada participa también antes del vencimiento.
 for (const count of [1, 2, 3]) {
   const r = motor().calcular(obligation({ count, paymentDate: "2025-12-31", paymentValue: 100000 }));
-  ok(`${count} cuota(s): pago anterior a fecha de sanción sin sanción`, r.detalle[0].aplicado.sancion === 0);
+  ok(`${count} cuota(s): pago anticipado con sanción proporcional`, r.detalle[0].aplicado.sancion > 0 && r.detalle[0].aplicado.intereses === 0);
 }
 
 // TRADICIONAL 1–3 cuotas: pago posterior a la fecha de sanción sí puede imputar sanción.
@@ -67,10 +66,10 @@ for (const count of [1, 2, 3]) {
   ok(`${count} cuota(s): pago posterior a fecha de sanción puede imputar sanción`, r.detalle[0].aplicado.sancion > 0);
 }
 
-// TRADICIONAL: el vencimiento NO puede habilitar sanción por sí solo.
+// PRIVADA ORDINARIA: el día del primer vencimiento también participa la sanción.
 for (const count of [1, 2, 3]) {
-  const r = motor().calcular(obligation({ count, paymentDate: "2025-12-31", paymentValue: 100000 }));
-  ok(`${count} cuota(s): pago posterior al vencimiento pero anterior a sanción sigue sin sanción`, r.detalle[0].aplicado.sancion === 0);
+  const r = motor().calcular(obligation({ count, paymentDate: "2026-01-01", paymentValue: 100000 }));
+  ok(`${count} cuota(s): pago el día del vencimiento con sanción y sin mora`, r.detalle[0].aplicado.sancion > 0 && r.detalle[0].aplicado.intereses === 0);
 }
 
 // SIMPLE 4–6 cuotas: se conserva la participación de sanción aun en el primer anticipo.

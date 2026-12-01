@@ -26,6 +26,11 @@ const paths=new Set(['index.html','liquidacion.html','titulos.html',
   'js/importacion-web-pdf/modelo.js','js/importacion-web-pdf/pdf.js',
   'js/importacion-web-pdf/ui.js',
   'js/motor-liquidacion-base.js','runtime-manifest.json','version.json']);
+// Revertir únicamente archivos idénticos al cambio autorizado 301, conservando
+// las comprobaciones históricas y dejando visibles cambios posteriores desconocidos.
+const ref301='f48ceeb2bc65fe53d8afe762ff3891edad0ceb41';
+const ref300='fb3c700caf6f03f411a77ff499cfefca96ce88d7';
+const files301=new Set(['index.html','liquidacion.html','titulos.html','js/app.js','js/tdj-core-16.33.143.js','js/tdj.js','js/motor-liquidacion.js','js/motor-liquidacion-base.js','runtime-manifest.json','version.json']);
 const cache=new Map();
 function read(ref,file){
   const key=ref+':'+file;
@@ -34,6 +39,7 @@ function read(ref,file){
   return cache.get(key);
 }
 export function revertirVersiones286a299(source,file){
+  if(files301.has(file)&&source===read(ref301,file))source=read(ref300,file);
   if(!paths.has(file))return source;
   if(hashes300[file]===createHash('sha256').update(source).digest('hex'))source=read(base300,file);
   let approved=read(ref299,file);

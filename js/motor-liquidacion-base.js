@@ -1310,7 +1310,14 @@ export class MotorLiquidacion{
       // sobre el capital consolidado de todas las cuotas, incluidas futuras.
       // Los intereses siguen causándose solo en las cuotas vencidas.
       // Para regímenes distintos a SIMPLE se conserva la regla histórica.
-      const baseProporcional=esSimplePorAnticipos?saldosVto:vencimientosExigibles;
+      // Privada ordinaria: antes o en el primer vencimiento, el capital pendiente
+      // y la sanción declarada participan en la proporción; no se causan intereses.
+      // Excluir títulos para conservar sus reglas específicas y no tocar SIMPLE/oficial.
+      const esPagoAnticipadoPrivado=esLiquidacionPrivada && cantidadCuotas>=1 && cantidadCuotas<=3
+        && !pago.esTDJ && !String(pago.tdj||"").trim()
+        && datos.tieneSancion==="SI" && saldoSancion>0
+        && saldosVto.every(v=>Boolean(v.fecha)&&pago.fecha<=v.fecha);
+      const baseProporcional=(esSimplePorAnticipos||esPagoAnticipadoPrivado)?saldosVto:vencimientosExigibles;
       const impuestoExigible=baseProporcional.reduce((a,v)=>a+Math.max(0,v.saldo),0);
       const interesesExigibles=intCalc.porVto
         .filter(x=>baseProporcional.some(v=>v.id===x.id))
@@ -1321,7 +1328,7 @@ export class MotorLiquidacion{
         // La sanción solo entra en la proporcionalidad cuando la regla de
         // imputación del pago la habilita. En SIMPLE 4-6 cuotas participa desde
         // el primer anticipo; en régimen ordinario respeta la fecha de sanción.
-        sancion:sancionHabilitadaPorFecha?Math.max(0,saldoSancion):0
+        sancion:(sancionHabilitadaPorFecha||esPagoAnticipadoPrivado)?Math.max(0,saldoSancion):0
       };
 
       const aplicacionGlobal=this.aplicarProporcionalidad(
