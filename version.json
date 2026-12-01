@@ -1,7 +1,7 @@
 {
   "version": "16.33.301",
   "previousVersion": "16.33.300",
-  "baseCommit": "00ec5b92eb77a2356c588024bd898353d92c11ae",
+  "baseCommit": "fb3c700caf6f03f411a77ff499cfefca96ce88d7",
   "date": "2026-11-30",
   "change": "Proporcionalidad de pagos anticipados en liquidación privada ordinaria"
 }
