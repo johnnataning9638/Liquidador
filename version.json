@@ -1,7 +1,7 @@
 {
-  "version": "16.33.300",
-  "previousVersion": "16.33.299",
+  "version": "16.33.301",
+  "previousVersion": "16.33.300",
   "baseCommit": "00ec5b92eb77a2356c588024bd898353d92c11ae",
-  "date": "2026-11-27",
-  "change": "Importación del Generador de Cuotas 1116 para Productos Plásticos en DIAN y TDJ"
+  "date": "2026-11-30",
+  "change": "Proporcionalidad de pagos anticipados en liquidación privada ordinaria"
 }
