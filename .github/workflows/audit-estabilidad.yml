@@ -61,6 +61,7 @@ jobs:
           node tests/sancion-ui-245.mjs
           node tests/tasa-tdj-247.mjs
           node tests/proporcionalidad-cuotas-248.mjs
+          node tests/pagos-anticipados-301.mjs
           node tests/sancion-corte-253.mjs
           node tests/solo-sancion-sin-cuotas-254.mjs
           node tests/presentacion-sancion-255.mjs
