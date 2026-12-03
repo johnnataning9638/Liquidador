@@ -1,7 +1,7 @@
 {
-  "version": "16.33.301",
-  "previousVersion": "16.33.300",
-  "baseCommit": "fb3c700caf6f03f411a77ff499cfefca96ce88d7",
-  "date": "2026-11-30",
-  "change": "Proporcionalidad de pagos anticipados en liquidación privada ordinaria"
+  "version": "16.33.302",
+  "previousVersion": "16.33.301",
+  "baseCommit": "f2438168e07ece27d18680465faaa5599279527b",
+  "date": "2026-12-02",
+  "change": "Importación PDF 1116 de Riqueza en ambos módulos"
 }
