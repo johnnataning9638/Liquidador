@@ -104,7 +104,7 @@ jobs:
 
   live-tdj-smoke:
     needs: syntax-and-integrity
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/audit/tdj-selector-177-verificacion')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
