@@ -1,3 +1,6 @@
+## 16.33.302 — 2026-12-02
+- Importación PDF 1116: reconoce Impuesto a la Riqueza, incluso descripción truncada, saldo 101 condicionado al concepto Riqueza. Ambos módulos comparten lector. Sin cambios de motor ni Supabase.
+
 ## 16.33.301 — 2026-11-30
 - Privada ordinaria: pagos normales anteriores o iguales al primer vencimiento incluyen impuesto y sanción en la proporcionalidad, sin intereses antes de mora. Se conservan SIMPLE, oficial y reglas de títulos.
 

@@ -1,4 +1,4 @@
-import {normalizar,fechaISO,pesos,validarEntrada,conceptoDIAN} from './modelo.js?v=16.33.300';
+import {normalizar,fechaISO,pesos,validarEntrada,conceptoDIAN} from './modelo.js?v=16.33.302';
 const texto=(items)=>items.slice().sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ').trim();
 const digitos=items=>texto(items).replace(/\D/g,'');
 function etiqueta(pg,prefijo){return pg.items.find(i=>normalizar(i.s).startsWith(prefijo));}
@@ -9,7 +9,8 @@ function bajo(pg,label,x2,altura=25){if(!label)throw Error('Falta una cabecera d
 export function esFilaImpuestoGenerador(descripcion,concepto,codigo){
  const saldo=normalizar(descripcion);
  return saldo==='IMPUESTO'||(saldo==='RETENCION'&&conceptoDIAN(concepto)==='RETENCIÓN')||
-  (saldo==='IMPUESTO NACIONAL P'&&String(codigo)==='111'&&conceptoDIAN(concepto)==='PRODUCTOS PLASTICOS');
+  (saldo==='IMPUESTO NACIONAL P'&&String(codigo)==='111'&&conceptoDIAN(concepto)==='PRODUCTOS PLASTICOS')||
+  ((saldo==='IMPUESTO A LA RIQUEZ'||saldo==='IMPUESTO A LA RIQUEZA')&&String(codigo)==='101'&&conceptoDIAN(concepto)==='RIQUEZA');
 }
 function identidad(pg){
  const nitLabel=etiqueta(pg,'18.'),dv=etiqueta(pg,'6.DV');if(!nitLabel||!dv)throw Error('No se identificaron las columnas de identificación del PDF.');

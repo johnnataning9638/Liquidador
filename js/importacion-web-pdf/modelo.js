@@ -22,6 +22,7 @@ export function conceptoDIAN(v){
  if(s==='IVA'||s==='VENTAS'||s.includes('IMPUESTO SOBRE LAS VENTAS'))return 'VENTAS';
  if(s==='CONSUMO'||s.includes('IMPUESTO NACIONAL AL CONSUMO'))return 'CONSUMO';
  if(s==='PRODUCTOS PLASTICOS'||s==='IMPUESTO NACIONAL SOBRE PRODUCTOS PLASTICOS'||s.startsWith('IMPUESTO NACIONAL SOBRE PRODUCTOS PLASTICOS D'))return 'PRODUCTOS PLASTICOS';
+ if(s==='IMPUESTO A LA RIQUEZ'||s==='IMPUESTO A LA RIQUEZA'||s.startsWith('IMPUESTO A LA RIQUEZA Y COMPLEMENTARIO'))return 'RIQUEZA';
  for(const k of ['PATRIMONIO','RIQUEZA','GMF','SIMPLE','SANCION'])if(s===k||s.includes('IMPUESTO AL '+k)||(k==='PATRIMONIO'&&s.startsWith('IMPUESTO PATRIMONIO')))return k==='SANCION'?'SANCION':k;
  throw Error('El tipo de impuesto no tiene una equivalencia definida: '+String(v).slice(0,120));
 }
