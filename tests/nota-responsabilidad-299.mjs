@@ -24,9 +24,14 @@ const previousManifest=JSON.parse(execFileSync('git',['show',previous+':runtime-
 assert.deepEqual(manifest.files,previousManifest.files,'Mismos recursos publicados');
 const exempt=new Set(['index.html','liquidacion.html','titulos.html','js/tdj.js','version.json','runtime-manifest.json']);
 const importadores300=['js/importacion-web-pdf/modelo.js','js/importacion-web-pdf/pdf.js','js/importacion-web-pdf/ui.js'];
-if(['16.33.300','16.33.301'].includes(version.version))for(const file of importadores300)exempt.add(file);
+if(['16.33.300','16.33.301','16.33.302'].includes(version.version))for(const file of importadores300)exempt.add(file);
+// 302 solo amplía el importador: exigir los tres archivos aprobados byte a byte.
+if(version.version==='16.33.302')for(const file of importadores300){
+  const approved=execFileSync('git',['show','3e4761089e92102b0014be142482f46b1a253797:'+file],{maxBuffer:20000000});
+  assert.deepEqual(fs.readFileSync(file),approved,file+': revisión PDF Riqueza 302 exacta');
+}
 const autorizados301=['js/app.js','js/motor-liquidacion-base.js','js/motor-liquidacion.js','js/tdj-core-16.33.143.js'];
-if(version.version==='16.33.301')for(const file of autorizados301){
+if(['16.33.301','16.33.302'].includes(version.version))for(const file of autorizados301){
   exempt.add(file);
   assert.equal(fs.readFileSync(file,'utf8'),execFileSync('git',['show','f48ceeb2bc65fe53d8afe762ff3891edad0ceb41:'+file],{encoding:'utf8',maxBuffer:20000000}),file+': revisión autorizada exacta');
 }
@@ -38,5 +43,5 @@ for(const file of manifest.files.filter(f=>!exempt.has(f))){
 const baselineTDJ=execFileSync('git',['show',previous+':js/tdj.js'],{encoding:'utf8'});
 assert.equal(fs.readFileSync('js/tdj.js','utf8').replaceAll(version.version,'16.33.298'),baselineTDJ,'TDJ: solo versión');
 const changed=execFileSync('git',['diff','--name-only',previous,'HEAD','--','js/','datos/'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean);
-assert.deepEqual(changed,version.version==='16.33.301'?[...importadores300,...autorizados301,'js/tdj.js'].sort():version.version==='16.33.300'?[...importadores300,'js/tdj.js']:['js/tdj.js'],'Solo archivos autorizados; datos y parámetros intactos');
+assert.deepEqual(changed,['16.33.301','16.33.302'].includes(version.version)?[...importadores300,...autorizados301,'js/tdj.js'].sort():version.version==='16.33.300'?[...importadores300,'js/tdj.js']:['js/tdj.js'],'Solo archivos autorizados; datos y parámetros intactos');
 console.log('Nota de responsabilidad: ubicación, texto, versión y conservación de cálculos OK');
