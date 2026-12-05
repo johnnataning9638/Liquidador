@@ -1,3 +1,6 @@
+## 16.33.304 — 2026-12-04
+- Solo sanción sin impuesto ni vencimiento: conservar cada peso de pagos y TDJ entre actualizaciones anuales; privada y oficial. Sin cambios en liquidaciones con cuotas, SIMPLE, parámetros ni Supabase.
+
 ## 16.33.303 — 2026-12-04
 - PDF DIAN y TDJ (ordinario y SIMPLE): obligación, año y período en la consolidación final de excedentes de pagos; encabezado Recibo de pago. Sin cambios de importes, títulos ni cálculos.
 - Reversión: commit base fad9ecb. Sin migraciones Supabase.

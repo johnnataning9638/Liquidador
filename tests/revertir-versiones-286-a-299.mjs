@@ -59,7 +59,24 @@ const hashes303={
   'titulos.html':'f4566238a8b0dc0d1c9e263a4d0d81b2e356698d8e802e2211c49829102789ad',
   'version.json':'19aaf5e393e3ec13945406e8b72b12eae1816fc9f83f6107278945c2b566845f',
 };
+const hashes304={
+  "index.html": "566f4314f55e0c41b96bb8b034f0103fe1f5ba7caace2792e29639a2495566c3",
+  "js/app.js": "98b06ed07420c468afcc2c56d2146251e5e2e57218a4b0c0791361bd03979d6d",
+  "js/importacion-web-pdf/pdf.js": "3b397dd13102b7620635ac875e3800a284a19f8556c0cfb02fde05a2293c12d0",
+  "js/importacion-web-pdf/ui.js": "08fa71d24268cb9b781c5982dd2db833ed3c13d25bf3bfae63df80bc750776ac",
+  "js/motor-liquidacion-base.js": "02c811bd63559e2e4c836d561d4f17d0e184ef01786d4a71834a31d1751dc94d",
+  "js/motor-liquidacion-oficial.js": "9a4eab14ed1a8d368ae2078996c67acec0b011b140c2ca8689edf1104941c03d",
+  "js/motor-liquidacion.js": "615e23f4f7930b0ca935d6ecc5fb428a53c457daed066bac3a761293042183b6",
+  "js/tdj-core-16.33.143.js": "2e90d2414b598d24b97cfea5a54a5f53193a0f57759ef149e872cb155d3608bf",
+  "js/tdj-pdf-cierre-16.33.189.js": "08f49029c20d6486785ece68e6dab381a631f06591adf50f04a2e74babe87e2b",
+  "js/tdj.js": "456d184984f8c5ad50ffee420d973eda78ad17105813dee6fbcde2f3cbdfeb49",
+  "liquidacion.html": "075549ea090aa25a475e27cbe22a66e0a99004eeb72a93f7ff095702d39909a6",
+  "runtime-manifest.json": "845bfd977272cdf9f382500e3dc54e6ddbe7b0196d960308e5b065c001ab3d7e",
+  "titulos.html": "879c4ff6634f97898113804529af192d38f557ed37a012ff93a8dc6a34ab9887",
+  "version.json": "99f11c8eb071e9f237295a94d9668e2285e1321dfd7beb44636fe6965b914fd2"
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes304[file]===createHash('sha256').update(source).digest('hex'))source=read('7bbb23b1441247300e4d95c44acb3b8c5bcf5269',file);
   if(hashes303[file]===createHash('sha256').update(source).digest('hex'))source=read('fad9ecb5d8c0343ee13578063ceb6ab69bb7dba0',file);
   if(files302.has(file)&&source===read(ref302,file))source=read(base302,file);
   if(files301.has(file)&&source===read(ref301,file))source=read(ref300,file);
