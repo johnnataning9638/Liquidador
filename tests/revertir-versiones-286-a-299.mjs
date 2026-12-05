@@ -44,7 +44,23 @@ function read(ref,file){
     {encoding:'utf8',maxBuffer:20000000}).replaceAll('\r\n','\n'));
   return cache.get(key);
 }
+// La revisión visual 303 se revierte únicamente si coincide byte a byte.
+const hashes303={
+  'index.html':'7f3abf67425864f88a43b332f955570037d1fef9ff50f467f1da78f271ddd1e0',
+  'js/app.js':'12908cdbe444d3619405a1bf1567972700c8284156cb6ea1a793903e98b17e63',
+  'js/importacion-web-pdf/pdf.js':'d9abe4cb2ea6f8a48787edb7f7ef92fbe6a5a9b5b931514282f6d1a394d06f60',
+  'js/importacion-web-pdf/ui.js':'2bb1885d8262b84cf057f168e17fefcfbdc8750e7902e228a5077e0e49aa764d',
+  'js/tdj-core-16.33.143.js':'652970ba6af0e7032bda3c6f171e9c97032666e702409f2cf7a1a8618a8ef392',
+  'js/tdj-pdf-cierre-16.33.188.js':'91f7147a500367ee50b3a3845c33b0d0e8e07d3544e79ae903b896a005d4f228',
+  'js/tdj-pdf-cierre-16.33.189.js':'73f378e8a6a1d5b5c6b377d8995fc5169a72ebe486e12e8d871ca1b60e95dfe9',
+  'js/tdj.js':'507cbaf38e5aca38baf65c08ac27ce18b50c8346ddc9da15063e2d26422356cc',
+  'liquidacion.html':'e5de2c10f248025c3734ccacfc3d21c820e54a443748f9933ebf55543e9833cf',
+  'runtime-manifest.json':'20ccb7fb6ea52840291e58475d343b05174deb5856896fec178104893334cfac',
+  'titulos.html':'f4566238a8b0dc0d1c9e263a4d0d81b2e356698d8e802e2211c49829102789ad',
+  'version.json':'19aaf5e393e3ec13945406e8b72b12eae1816fc9f83f6107278945c2b566845f',
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes303[file]===createHash('sha256').update(source).digest('hex'))source=read('fad9ecb5d8c0343ee13578063ceb6ab69bb7dba0',file);
   if(files302.has(file)&&source===read(ref302,file))source=read(base302,file);
   if(files301.has(file)&&source===read(ref301,file))source=read(ref300,file);
   if(!paths.has(file))return source;

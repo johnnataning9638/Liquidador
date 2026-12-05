@@ -1,7 +1,7 @@
 {
-  "version": "16.33.302",
-  "previousVersion": "16.33.301",
-  "baseCommit": "f2438168e07ece27d18680465faaa5599279527b",
-  "date": "2026-12-02",
-  "change": "Importación PDF 1116 de Riqueza en ambos módulos"
+  "version": "16.33.303",
+  "previousVersion": "16.33.302",
+  "baseCommit": "fad9ecb5d8c0343ee13578063ceb6ab69bb7dba0",
+  "date": "2026-12-04",
+  "change": "PDF DIAN y TDJ: identificación de obligación en consolidación de excedentes de pagos"
 }

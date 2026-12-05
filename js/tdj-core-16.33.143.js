@@ -2423,7 +2423,7 @@ async function exportarPdfTDJ(){
           const pago=d.pago||{};
           if(!pago.esTDJ&&!String(pago.tdj||"").trim()&&Number(pago.valor)>0){
             const key=[String(pago.recibo||pago.id||""),fechaISO(pago.fecha),Math.round(Number(pago.valor)||0)].join("|");
-            if(!pagosVistos.has(key)){pagosVistos.add(key);pagosFinales.push({recibo:String(pago.recibo||""),fecha:pago.fecha,valor:cleanNumber(pago.valor),excedente:cleanNumber(d.excedente??d.aplicado?.excedente)});}
+            if(!pagosVistos.has(key)){pagosVistos.add(key);pagosFinales.push({obligacion:x.obligacion,recibo:String(pago.recibo||""),fecha:pago.fecha,valor:cleanNumber(pago.valor),excedente:cleanNumber(d.excedente??d.aplicado?.excedente)});}
           }
           totalIntereses+=cleanNumber(d.interesesGenerados??d.totalIntereses??0);
         });
@@ -2437,8 +2437,8 @@ async function exportarPdfTDJ(){
         ${cuadrito("SALDO TOTAL FINAL",saldoPendientePDF)}${cuadrito("EXCEDENTE TOTAL",totalExcedentePagos+endoso)}${cuadrito("SANCIÓN FINAL",sancionFinal)}
         ${cuadrito("INTERESES GENERADOS EN LOS PAGOS",totalIntereses)}${cuadrito("EXCEDENTES DE PAGOS",totalExcedentePagos)}${cuadrito("TOTAL PARA ENDOSAR TDJ",endoso)}
       </div><div class="pdf-nota">La liquidación adjunta no exime al contribuyente de verificar los valores determinados.</div></article></section>`);
-      const filasPagos=pagosFinales.map((p,i)=>`<tr><td>PAGO ${i+1}</td><td>${escPdf(p.recibo||"—")}</td><td>${escPdf(fechaVisible(p.fecha))}</td><td>${dinero(p.valor)}</td><td>${dinero(p.excedente)}</td></tr>`).join("")||'<tr><td colspan="5">NO SE REGISTRARON PAGOS.</td></tr>';
-      paginas.push(`<section class="pdf-hoja pdf-hoja-final-resumen pdf-resumen-simple-directo"><article class="pdf-liquidacion pdf-resumen-final">${encabezado("CONSOLIDACIÓN FINAL DE EXCEDENTES DE PAGOS")}<section class="pdf-bloque"><h2>EXCEDENTES POR PAGO</h2><table><thead><tr><th>PAGO</th><th>RECIBO</th><th>FECHA DE PAGO</th><th>VALOR PAGADO</th><th>EXCEDENTE</th></tr></thead><tbody>${filasPagos}</tbody><tfoot><tr><th colspan="4">TOTAL EXCEDENTES</th><th>${dinero(totalExcedentePagos)}</th></tr></tfoot></table></section><div class="pdf-excedente-final"><b>TOTAL EXCEDENTES DE PAGOS: ${dinero(totalExcedentePagos)}</b></div></article></section>`);
+      const filasPagos=pagosFinales.map(p=>`<tr><td style="white-space:normal!important;overflow-wrap:anywhere">${escPdf([p.obligacion.concepto,p.obligacion.anio,p.obligacion.periodo!=null&&p.obligacion.periodo!==""?("· Período "+p.obligacion.periodo):""].filter(Boolean).join(" "))}</td><td>${escPdf(p.recibo||"—")}</td><td>${escPdf(fechaVisible(p.fecha))}</td><td>${dinero(p.valor)}</td><td>${dinero(p.excedente)}</td></tr>`).join("")||'<tr><td colspan="5">NO SE REGISTRARON PAGOS.</td></tr>';
+      paginas.push(`<section class="pdf-hoja pdf-hoja-final-resumen pdf-resumen-simple-directo"><article class="pdf-liquidacion pdf-resumen-final">${encabezado("CONSOLIDACIÓN FINAL DE EXCEDENTES DE PAGOS")}<section class="pdf-bloque"><h2>EXCEDENTES POR PAGO</h2><table><thead><tr><th style="width:30%;white-space:normal!important">OBLIGACIÓN</th><th>RECIBO DE PAGO</th><th>FECHA DE PAGO</th><th>VALOR PAGADO</th><th>EXCEDENTE</th></tr></thead><tbody>${filasPagos}</tbody><tfoot><tr><th colspan="4">TOTAL EXCEDENTES</th><th>${dinero(totalExcedentePagos)}</th></tr></tfoot></table></section><div class="pdf-excedente-final"><b>TOTAL EXCEDENTES DE PAGOS: ${dinero(totalExcedentePagos)}</b></div></article></section>`);
       if(hayTitulosRegistrados){
         const filasTDJ=(resultado.resumenTitulos||[]).map((x,i)=>{
           const t=x.titulo||{},original=cleanNumber(t.valor),sobrante=cleanNumber(x.excedente),aplicado=Math.max(0,original-sobrante);

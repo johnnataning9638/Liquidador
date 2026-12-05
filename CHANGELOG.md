@@ -1,3 +1,7 @@
+## 16.33.303 — 2026-12-04
+- PDF DIAN y TDJ (ordinario y SIMPLE): obligación, año y período en la consolidación final de excedentes de pagos; encabezado Recibo de pago. Sin cambios de importes, títulos ni cálculos.
+- Reversión: commit base fad9ecb. Sin migraciones Supabase.
+
 ## 16.33.302 — 2026-12-02
 - Importación PDF 1116: reconoce Impuesto a la Riqueza, incluso descripción truncada, saldo 101 condicionado al concepto Riqueza. Ambos módulos comparten lector. Sin cambios de motor ni Supabase.
 
