@@ -1,5 +1,5 @@
 import {fechaISO,roundMil,diasEntre} from "./utilidades.js?v=16.33.122";
-import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.277";
+import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.304";
 import {requiereProyeccionBeneficio,calcularConProyeccionesBeneficio} from './proyeccion-beneficio-276.js?v=16.33.277';
 
 /**
@@ -227,7 +227,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       saldoIntereses=roundMil(calcCorte.liquidado||0);
       if(saldoSancion>0&&fechaFirmezaSancion&&fechaCorte>fechaFirmezaSancion){
         const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,fechaCorte,{aniosAplicados:[]});
-        if(act.valor>saldoSancion)saldoSancion=act.valor;
+        if((saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))&&act.valor>saldoSancion)saldoSancion=act.valor;
         if(act.tramos?.length){
           detalleActualizacionSancion.push({fechaCorte,...act});
           advertenciasSancion.push(...(act.advertencias||[]));
@@ -263,7 +263,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
 
       if(!articulo10Seleccionado&&saldoSancion>0&&fechaFirmezaSancion&&pago.fecha>fechaFirmezaSancion){
         const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,pago.fecha,{aniosAplicados:[...aniosActualizacionSancionAplicados]});
-        if(act.valor>saldoSancion)saldoSancion=act.valor;
+        if((saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))&&act.valor>saldoSancion)saldoSancion=act.valor;
         if(act.tramos?.length){
           act.tramos.forEach(t=>aniosActualizacionSancionAplicados.add(Number(t.anio)));
           detalleActualizacionSancion.push({fechaPago:pago.fecha,...act});
@@ -436,7 +436,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       const actualizacion={aplicada:false,fechaCorte,tramos:[],actualizacionTotal:0,saldoAntes:roundMil(saldoSancion),saldoDespues:roundMil(saldoSancion)};
       if(saldoSancion>0&&fechaFirmezaSancion&&fechaCorte>fechaFirmezaSancion&&!articulo10Seleccionado){
         const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,fechaCorte,{aniosAplicados:[...aniosActualizacionSancionAplicados]});
-        saldoSancion=act.valor;
+        if(saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))saldoSancion=act.valor;
         for(const t of act.tramos||[])if(t.aplicado)aniosActualizacionSancionAplicados.add(Number(t.anio));
         advertenciasSancion.push(...(act.advertencias||[]));
         actualizacion.aplicada=Number(act.actualizacion||0)>0;

@@ -22,7 +22,9 @@ jobs:
         run: |
           # La revisión histórica 302 no modificó app/core; 303 solo cambia sus plantillas PDF.
           git diff --exit-code f2438168e07ece27d18680465faaa5599279527b fad9ecb5d8c0343ee13578063ceb6ab69bb7dba0 -- datos/ js/motor-liquidacion-base.js js/motor-liquidacion.js js/motor-liquidacion-oficial.js js/app.js js/tdj-core-16.33.143.js js/supabase-config.js
-          git diff --exit-code f2438168e07ece27d18680465faaa5599279527b HEAD -- datos/ js/motor-liquidacion-base.js js/motor-liquidacion.js js/motor-liquidacion-oficial.js js/supabase-config.js
+          git diff --exit-code f2438168e07ece27d18680465faaa5599279527b 7bbb23b1441247300e4d95c44acb3b8c5bcf5269 -- datos/ js/motor-liquidacion-base.js js/motor-liquidacion.js js/motor-liquidacion-oficial.js js/supabase-config.js
+          git diff --exit-code 7bbb23b1441247300e4d95c44acb3b8c5bcf5269 HEAD -- datos/ js/supabase-config.js
+          node tests/solo-sancion-pagos-304.mjs
           node tests/nota-responsabilidad-299.mjs
           node tests/pdf-obligacion-303.mjs
       - name: Construir sitio

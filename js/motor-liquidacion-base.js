@@ -941,7 +941,7 @@ export class MotorLiquidacion{
 
       if(saldoSancion>0 && fechaSancion && fechaCorte>fechaSancion){
         const act=this.actualizadorSancion.calcular(saldoSancion,fechaSancion,fechaCorte,{aniosExcluir:[]});
-        if(act.valor>saldoSancion) saldoSancion=act.valor;
+        if((saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))&&act.valor>saldoSancion) saldoSancion=act.valor;
         if(act.tramos?.length){
           act.tramos.forEach(t=>aniosActualizacionSancionAplicados.add(Number(t.anio)));
           // Normalizar la trazabilidad para los informes. El módulo de
@@ -1046,7 +1046,7 @@ export class MotorLiquidacion{
           pago.fecha,
           {aniosExcluir:[...aniosActualizacionSancionAplicados]}
         );
-        if(act.valor>saldoSancion){
+        if((saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))&&act.valor>saldoSancion){
           saldoSancion=act.valor;
           const ultimoTramo=act.tramos?.at(-1);
           fechaUltimaActualizacionSancion=ultimoTramo?.hasta||fechaUltimaActualizacionSancion;
@@ -1523,11 +1523,11 @@ export class MotorLiquidacion{
       const actCorte={aplicada:false,fechaCorte,actualizacionTotal:0,tramos:[],saldoAntes:roundMil(saldoSancion),saldoDespues:roundMil(saldoSancion)};
       if(saldoSancion>0&&fechaSancion&&fechaCorte>fechaSancion&&puedeAct){
         const act=this.actualizadorSancion.calcular(saldoSancion,fechaSancion,fechaCorte,{aniosExcluir:[...aniosActualizacionSancionAplicados]});
-        if(act.valor>saldoSancion)saldoSancion=act.valor;
+        if((saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))&&act.valor>saldoSancion)saldoSancion=act.valor;
         if(act.tramos?.length){act.tramos.forEach(t=>aniosActualizacionSancionAplicados.add(Number(t.anio)));detalleActualizacionSancion.push({fechaCorte,...act});actCorte.aplicada=true;actCorte.tramos=act.tramos.map(t=>({anio:Number(t.anio),desde:t.desde,hasta:t.hasta,dias:Number(t.dias||0),saldoAntes:roundMil(t.saldoInicial||0),actualizacion:roundMil(t.actualizacion||0),saldoDespues:roundMil(t.saldoFinal||0),ipc:Number(t.ipc||0),ipcPorcentaje:Number(t.ipcPorcentaje||0)}));actCorte.actualizacionTotal=roundMil(actCorte.tramos.reduce((a,t)=>a+Number(t.actualizacion||0),0));}
         advertenciasSancion.push(...(act.advertencias||[]));
       }
-      detalleFechaCorte={pago:{id:`CORTE-${fechaCorte}`,fecha:fechaCorte,valor:0,recibo:"",tipo:"FECHA DE CORTE",esFechaCorte:true},tasa:this.tasaPorFecha(fechaCorte,"TASA DIAN"),tasaVisible:Number(this.tasaPorFecha(fechaCorte,"TASA DIAN")||0)*100,tipoAplicado:"FECHA DE CORTE",notaBeneficio:"CIERRE INFORMATIVO SIN PAGO",interesGenerado:saldoIntereses,interesLiquidado:saldoIntereses,tramosInteres:interesesPorCuotaCorte,interesesPorCuota:interesesPorCuotaCorte,deudaAntes:{impuesto:saldosVto.reduce((a,v)=>a+Math.max(0,Number(v.saldo||0)),0),intereses:saldoIntereses,sancion:roundMil(saldoSancion)},aplicado:{impuesto:0,intereses:0,sancion:0,total:0,excedente:0,porcentaje:0,tipoProporcion:"FECHA DE CORTE — SIN PAGO"},excedente:0,aplicacionesVto:[],esFechaCorte:true,actualizacionSancion:actCorte,saldo:{impuesto:saldosVto.reduce((a,v)=>a+Math.max(0,Number(v.saldo||0)),0),intereses:saldoIntereses,sancion:Math.max(0,saldoSancion),total:saldosVto.reduce((a,v)=>a+Math.max(0,Number(v.saldo||0)),0)+saldoIntereses+Math.max(0,saldoSancion)}};
+      detalleFechaCorte={pago:{id:`CORTE-${fechaCorte}`,fecha:fechaCorte,valor:0,recibo:"",tipo:"FECHA DE CORTE",esFechaCorte:true},tasa:this.tasaPorFecha(fechaCorte,"TASA DIAN"),tasaVisible:Number(this.tasaPorFecha(fechaCorte,"TASA DIAN")||0)*100,tipoAplicado:"FECHA DE CORTE",notaBeneficio:"CIERRE INFORMATIVO SIN PAGO",interesGenerado:saldoIntereses,interesLiquidado:saldoIntereses,tramosInteres:interesesPorCuotaCorte,interesesPorCuota:interesesPorCuotaCorte,deudaAntes:{impuesto:saldosVto.reduce((a,v)=>a+Math.max(0,Number(v.saldo||0)),0),intereses:saldoIntereses,sancion:saldosVto.length?roundMil(saldoSancion):saldoSancion},aplicado:{impuesto:0,intereses:0,sancion:0,total:0,excedente:0,porcentaje:0,tipoProporcion:"FECHA DE CORTE — SIN PAGO"},excedente:0,aplicacionesVto:[],esFechaCorte:true,actualizacionSancion:actCorte,saldo:{impuesto:saldosVto.reduce((a,v)=>a+Math.max(0,Number(v.saldo||0)),0),intereses:saldoIntereses,sancion:Math.max(0,saldoSancion),total:saldosVto.reduce((a,v)=>a+Math.max(0,Number(v.saldo||0)),0)+saldoIntereses+Math.max(0,saldoSancion)}};
       detalle.push(detalleFechaCorte);
     }
     const impuesto=saldosVto.reduce((a,v)=>a+Math.max(0,v.saldo),0);

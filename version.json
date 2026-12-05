@@ -1,7 +1,7 @@
 {
-  "version": "16.33.303",
-  "previousVersion": "16.33.302",
-  "baseCommit": "fad9ecb5d8c0343ee13578063ceb6ab69bb7dba0",
+  "version": "16.33.304",
+  "previousVersion": "16.33.303",
+  "baseCommit": "7bbb23b1441247300e4d95c44acb3b8c5bcf5269",
   "date": "2026-12-04",
-  "change": "PDF DIAN y TDJ: identificación de obligación en consolidación de excedentes de pagos"
+  "change": "Obligaciones exclusivamente de sanción sin vencimientos: conservación de abonos y títulos sin IPC duplicado"
 }

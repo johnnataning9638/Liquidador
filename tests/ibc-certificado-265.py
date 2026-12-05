@@ -58,6 +58,12 @@ def main():
     patches = json.loads((ROOT / 'tests/fixtures/cambios-688-manual-266.json').read_text(encoding='utf-8'))
     def historical(file):
         text = (ROOT / file).read_text(encoding='utf-8')
+        # Revertir únicamente archivos exactos autorizados en la revisión 304.
+        approved304 = json.loads((ROOT / 'tests/revertir-versiones-286-a-299.mjs').read_text(encoding='utf-8').split('const hashes304=', 1)[1].split(';', 1)[0])
+        if file in approved304 and hashlib.sha256(text.encode('utf-8')).hexdigest() == approved304[file]:
+            text = subprocess.check_output(
+                ['git', 'show', '7bbb23b1441247300e4d95c44acb3b8c5bcf5269:' + file],
+                cwd=ROOT).decode('utf-8').replace('\r\n', '\n')
         if file in ('js/motor-liquidacion.js', 'js/motor-liquidacion-base.js'):
             approved301 = subprocess.check_output(
                 ['git', 'show', 'f48ceeb2bc65fe53d8afe762ff3891edad0ceb41:' + file],
