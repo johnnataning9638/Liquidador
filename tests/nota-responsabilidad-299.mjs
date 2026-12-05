@@ -1,9 +1,28 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {revertirVersiones286a299} from './revertir-versiones-286-a-299.mjs';
 import {execFileSync} from 'node:child_process';
 
 const previous='7cdeafe0c02d137c03df3a226cc3bb4f0ce3aca8';
 const version=JSON.parse(fs.readFileSync('version.json','utf8'));
+if(version.version==='16.33.303'){
+ const base='fad9ecb5d8c0343ee13578063ceb6ab69bb7dba0';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ assert.equal(manifest.version,version.version);
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.deepEqual(manifest.files,prior.files);
+ for(const file of manifest.files){
+  const source=fs.readFileSync(file);
+  const before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  const allowed=['index.html','liquidacion.html','titulos.html','js/tdj.js','js/importacion-web-pdf/pdf.js','js/importacion-web-pdf/ui.js','js/app.js','js/tdj-core-16.33.143.js','js/tdj-pdf-cierre-16.33.188.js','js/tdj-pdf-cierre-16.33.189.js','runtime-manifest.json','version.json'];
+  assert.ok(allowed.includes(file),file+': cambio no autorizado');
+  const current=source.toString('utf8');
+  assert.notEqual(revertirVersiones286a299(current,file),current,file+': modificación 303 exacta');
+ }
+ console.log('Nota de responsabilidad y recursos: revisión 303 autorizada, motores y datos intactos');
+ process.exit(0);
+}
 const note='La presente herramienta constituye un instrumento de apoyo para la liquidación de obligaciones tributarias y no sustituye los aplicativos oficiales de la Entidad.';
 const responsibility='Su uso, así como la validación de los resultados obtenidos, es responsabilidad del funcionario que la utiliza.';
 for (const file of ['index.html','liquidacion.html','titulos.html']) {

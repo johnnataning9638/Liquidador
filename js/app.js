@@ -1083,7 +1083,7 @@ function bloqueSancionDeclaracion1419Pdf(x,d){
   return `<div class="pdf-actualizacion-descripcion"><b>SANCIÓN — ARTÍCULO 10:</b> valor registrado para la declaración presentada: ${dinero(declarada)}. Valor de sanción reconocido antes de aplicar este pago: ${dinero(reconocida)}. El pago conserva la sanción declarada; no se vuelve a reducir al 15 % en esta etapa.</div>`;
 }
 
-function resumenExcedentesPagosPdf(r){
+function resumenExcedentesPagosPdf(r,d){
   const detalles=Array.isArray(r?.detalle)?r.detalle:[];
   if(!detalles.length)return "";
   const pagos=r.excedentesSoporte||detalles.map((x,i)=>({
@@ -1094,8 +1094,8 @@ function resumenExcedentesPagosPdf(r){
     excedente:Math.max(0,Number(x?.excedente??x?.aplicado?.excedente??0))
   }));
   const total=Number(r.excedente||0);
-  const filas=pagos.map(x=>`<tr><td>PAGO ${x.pago}</td><td>${escPdf(x.recibo||"—")}</td><td>${escPdf(fechaVisible(x.fecha))}</td><td>${dinero(x.valor)}</td><td>${dinero(x.excedente)}</td></tr>`).join("");
-  return `<section class="pdf-hoja pdf-hoja-final-resumen"><div class="pdf-pagina"><article class="pdf-liquidacion pdf-resumen-final"><div class="pdf-marca"><div aria-hidden="true"></div><div class="pdf-titulo">CONSOLIDACIÓN FINAL DE EXCEDENTES DE PAGOS</div><div class="pdf-generado">Generado: ${fechaVisible(hoyISO())}</div></div><div class="pdf-excedentes-finales"><h3>EXCEDENTES POR PAGO</h3><table><thead><tr><th>PAGO</th><th>RECIBO</th><th>FECHA DE PAGO</th><th>VALOR PAGADO</th><th>EXCEDENTE</th></tr></thead><tbody>${filas}</tbody><tfoot><tr><th colspan="4">TOTAL EXCEDENTES</th><th>${dinero(total)}</th></tr></tfoot></table></div><div class="pdf-excedente-final"><b>TOTAL EXCEDENTES:</b> <span>${dinero(total)}</span></div><div class="pdf-nota">Nota: el excedente corresponde al valor de cada pago que no fue aplicado a la obligación liquidada.</div></article></div></section>`;
+  const filas=pagos.map(x=>`<tr><td style="white-space:normal!important;overflow-wrap:anywhere">${escPdf([d.concepto,d.anio,d.periodo!=null&&d.periodo!==""?("· Período "+d.periodo):""].filter(Boolean).join(" "))}</td><td>${escPdf(x.recibo||"—")}</td><td>${escPdf(fechaVisible(x.fecha))}</td><td>${dinero(x.valor)}</td><td>${dinero(x.excedente)}</td></tr>`).join("");
+  return `<section class="pdf-hoja pdf-hoja-final-resumen"><div class="pdf-pagina"><article class="pdf-liquidacion pdf-resumen-final"><div class="pdf-marca"><div aria-hidden="true"></div><div class="pdf-titulo">CONSOLIDACIÓN FINAL DE EXCEDENTES DE PAGOS</div><div class="pdf-generado">Generado: ${fechaVisible(hoyISO())}</div></div><div class="pdf-excedentes-finales"><h3>EXCEDENTES POR PAGO</h3><table><thead><tr><th style="width:30%;white-space:normal!important">OBLIGACIÓN</th><th>RECIBO DE PAGO</th><th>FECHA DE PAGO</th><th>VALOR PAGADO</th><th>EXCEDENTE</th></tr></thead><tbody>${filas}</tbody><tfoot><tr><th colspan="4">TOTAL EXCEDENTES</th><th>${dinero(total)}</th></tr></tfoot></table></div><div class="pdf-excedente-final"><b>TOTAL EXCEDENTES:</b> <span>${dinero(total)}</span></div><div class="pdf-nota">Nota: el excedente corresponde al valor de cada pago que no fue aplicado a la obligación liquidada.</div></article></div></section>`;
 }
 
 function resumenFinalPdf(r){
@@ -1624,7 +1624,7 @@ async function exportarPdf(){
       }
     }
     const resumenFinal=resumenFinalPdf(r);
-    const resumenExcedentes=resumenExcedentesPagosPdf(r);
+    const resumenExcedentes=resumenExcedentesPagosPdf(r,d);
     const resumenEndoso=resumenEndosoTDJNormalPdf(d,r);
     const advertencias=(r.advertencias||[]).length?`<section class="pdf-hoja pdf-hoja-advertencias"><div class="pdf-pagina"><div class='pdf-alerta'><b>Advertencias:</b> ${escPdf([...new Set(r.advertencias)].join(" | "))}</div></div></section>`:"";
     const entradas={...d,vencimientos:obligacionVencimientos,numeroObligacion:contextoImportacionWebPDF273().numeroObligacion};
