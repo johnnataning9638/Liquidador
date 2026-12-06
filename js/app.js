@@ -6,8 +6,8 @@ import {cargarUVTConRespaldo,protegerMinimaUVT} from "./uvt-parametros.js?v=16.3
 import {resultadoExcedentesSoporte} from "./excedentes-soporte.js?v=16.33.240";
 import {dinero,numeroDesdeTexto,truncarValorEntero,fechaISO,fechaVisible} from "./utilidades.js?v=16.33.161";
 import {importarDatosInteligente} from "./importador.js?v=16.33.161";
-import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.304";
-import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.304";
+import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.305";
+import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.305";
 import {ActualizadorSancion} from "./actualizacion-sancion.js?v=16.33.161";
 import {CalendarioTributario} from "./calendario-tributario.js?v=16.33.161";
 import {MotorNormativoHistorico} from "./motor-normativo-historico.js?v=16.33.161";
@@ -535,11 +535,14 @@ function renderCalendario(){
   const box=$("resultadoCalendario");
   if(!calendarioMotor)return;
   const d=leerFormulario();
-  if(!d.nit||!d.anio||!d.concepto){box.innerHTML="Complete NIT, año y concepto para consultar el calendario.";return;}
+  box.hidden=true;
+  box.innerHTML="";
+  if(!d.nit||!d.anio||!d.concepto)return;
   const r=calendarioMotor.fechaVencimiento(d);
   if(r.disponible){
+    box.hidden=false;
     box.innerHTML=`<div class="cal-grid"><div><span>Fecha DIAN</span><strong>${fechaVisible(r.fecha)}</strong></div><div><span>Regla</span><strong>${esc(r.clave)}</strong></div></div><div class="nota">${esc(r.detalle)} · ${esc(r.fuente)}</div>`;
-  }else box.innerHTML=`<div class="detalle-alerta">⚠ ${esc((r.advertencias||[]).join(" "))}</div>`;
+  }
 }
 
 function tasaParaPago(p){

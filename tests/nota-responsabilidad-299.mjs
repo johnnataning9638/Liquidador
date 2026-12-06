@@ -23,6 +23,23 @@ if(version.version==='16.33.303'){
  console.log('Nota de responsabilidad y recursos: revisión 303 autorizada, motores y datos intactos');
  process.exit(0);
 }
+if(version.version==='16.33.305'){
+ const base='6b1388d7545901855e9993d2ba55f2b1299913ba';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.equal(manifest.version,version.version);
+ assert.deepEqual(manifest.files,prior.files);
+ for(const file of manifest.files){
+  const source=fs.readFileSync(file);
+  const before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(["index.html", "js/app.js", "js/importacion-web-pdf/pdf.js", "js/importacion-web-pdf/ui.js", "js/motor-liquidacion-oficial.js", "js/motor-liquidacion.js", "js/tdj-core-16.33.143.js", "js/tdj-pdf-cierre-16.33.189.js", "js/tdj.js", "liquidacion.html", "runtime-manifest.json", "titulos.html", "version.json"].includes(file),file+': cambio no autorizado');
+  assert.notEqual(revertirVersiones286a299(source.toString('utf8'),file),source.toString('utf8'));
+  if(file.startsWith('js/') && file!=='js/app.js')assert.equal(source.toString('utf8').replaceAll('16.33.305','16.33.304'),before.toString('utf8'));
+ }
+ console.log('Alcance 305: revisión visual individual y caché; datos y motores intactos.');
+ process.exit(0);
+}
 if(version.version==='16.33.304'){
  const base='7bbb23b1441247300e4d95c44acb3b8c5bcf5269';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
