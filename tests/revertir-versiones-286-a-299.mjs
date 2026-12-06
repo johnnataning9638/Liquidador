@@ -75,7 +75,23 @@ const hashes304={
   "titulos.html": "879c4ff6634f97898113804529af192d38f557ed37a012ff93a8dc6a34ab9887",
   "version.json": "99f11c8eb071e9f237295a94d9668e2285e1321dfd7beb44636fe6965b914fd2"
 };
+const hashes305={
+  "index.html": "ba24c6ef1bfc070af14f50b9d3732662c5b484884433723b606036ee854823cb",
+  "js/app.js": "0fb70c7e8465119e2d75fc71d476e3a9783c4055f60cc4aa608d94295e4b4426",
+  "js/importacion-web-pdf/pdf.js": "e3f410a56ae103c980a7d1df307f0c1663e413a6886becf9833e84a3f6413174",
+  "js/importacion-web-pdf/ui.js": "35b3965f6cd30685d69897d2558c32419fc91cf2a418e1b2d4f19492842481a5",
+  "js/motor-liquidacion-oficial.js": "98797b755de4ea835477137b0942af9dc06911018f56d601bdc4b41b2f35f2d5",
+  "js/motor-liquidacion.js": "701d6963d7c64fe2af6f5f6a556248eca9a2866ccd687e0fdda3e29d144c89c4",
+  "js/tdj-core-16.33.143.js": "576b555d16dc035b75e1bb7c146b1dfb31e2e61400ac72160c1a4e215f9615e6",
+  "js/tdj-pdf-cierre-16.33.189.js": "24ad6845c6dbfd4fb85124143c59bd74ee86eb0fe6a4be3944a0044cb41ca21b",
+  "js/tdj.js": "b97df3e91e33cfc45547f8cf9b6c8a75d649b7e70a94a6dfa0bcc57604565770",
+  "liquidacion.html": "76d67772d6ba8447221651999235305b0574816abfa0ec223f2cc37eb54386b3",
+  "runtime-manifest.json": "bbddfa3109618c0d1eb498225c0d9945f0d43a6b8e8e78e65070a5d6f61b950f",
+  "titulos.html": "a74b73e919ccc4092aef5557887d12b04c06ba9adf890d85e323e39dec80e9fb",
+  "version.json": "959a72e860987ea90fb42b04488317b3f3ca9607876e39cfe102a7d3a930f1ce"
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes305[file]===createHash('sha256').update(source).digest('hex'))source=read('6b1388d7545901855e9993d2ba55f2b1299913ba',file);
   if(hashes304[file]===createHash('sha256').update(source).digest('hex'))source=read('7bbb23b1441247300e4d95c44acb3b8c5bcf5269',file);
   if(hashes303[file]===createHash('sha256').update(source).digest('hex'))source=read('fad9ecb5d8c0343ee13578063ceb6ab69bb7dba0',file);
   if(files302.has(file)&&source===read(ref302,file))source=read(base302,file);

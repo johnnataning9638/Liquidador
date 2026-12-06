@@ -1,4 +1,4 @@
-import {leerPDF} from './pdf.js?v=16.33.304';
+import {leerPDF} from './pdf.js?v=16.33.305';
 import {leerRespaldoPDF} from './respaldo.js?v=16.33.285';
 
 // Archivo transitorio compartido entre pestañas. Nunca se escribe en almacenamiento.

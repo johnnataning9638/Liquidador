@@ -1,3 +1,6 @@
+## 16.33.305 — 2026-12-06
+- DIAN individual: ocultar avisos informativos del calendario cuando no haya fecha disponible; conservar consulta válida, fechas importadas, validaciones, motores y TDJ. Reversión: 6b1388d.
+
 ## 16.33.304 — 2026-12-04
 - Solo sanción sin impuesto ni vencimiento: conservar cada peso de pagos y TDJ entre actualizaciones anuales; privada y oficial. Sin cambios en liquidaciones con cuotas, SIMPLE, parámetros ni Supabase.
 

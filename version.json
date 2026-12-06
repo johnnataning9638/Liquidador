@@ -1,7 +1,7 @@
 {
-  "version": "16.33.304",
-  "previousVersion": "16.33.303",
-  "baseCommit": "7bbb23b1441247300e4d95c44acb3b8c5bcf5269",
-  "date": "2026-12-04",
-  "change": "Obligaciones exclusivamente de sanción sin vencimientos: conservación de abonos y títulos sin IPC duplicado"
+  "version": "16.33.305",
+  "previousVersion": "16.33.304",
+  "baseCommit": "6b1388d7545901855e9993d2ba55f2b1299913ba",
+  "date": "2026-12-06",
+  "change": "Ocultar avisos informativos de calendario en liquidación individual"
 }
