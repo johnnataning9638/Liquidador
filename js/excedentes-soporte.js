@@ -16,7 +16,7 @@ export function resultadoExcedentesSoporte(datos,r){
   const indices=detalle.flatMap((d,j)=>!usados.has(j)&&mismoPago(p,d.pago)?[j]:[]);
   indices.forEach(j=>usados.add(j));
   const excedente=esTitulo(p)?Math.max(0,positivo(p.valor)-indices.reduce((a,j)=>a+aplicado(detalle[j]),0)):indices.reduce((a,j)=>a+positivo(detalle[j].excedente??detalle[j].aplicado?.excedente),0);
-  return {pago:i+1,recibo:p.recibo||'',tdj:p.tdj||'',fecha:p.fecha,valor:positivo(p.valor),excedente,indices};
+  return {pago:i+1,recibo:p.recibo||'',tdj:p.tdj||'',esTDJ:esTitulo(p),fecha:p.fecha,valor:positivo(p.valor),excedente,indices};
  });
  const porIndice=new Map();
  for(const fila of filas)fila.indices.forEach((j,k)=>porIndice.set(j,k===fila.indices.length-1?fila.excedente:0));

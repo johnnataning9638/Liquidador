@@ -1,4 +1,4 @@
-import {beneficioSinCuota} from './beneficio-solo-sancion-306.js?v=16.33.309';
+import {beneficioSinCuota} from './beneficio-solo-sancion-306.js?v=16.33.310';
 import {fechaISO} from './utilidades.js?v=16.33.122';
 
 export function esConsultaBeneficio(p){

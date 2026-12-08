@@ -1,3 +1,7 @@
+## 16.33.310 · 2026-12-08
+
+- PDF múltiple: el resumen final suma excedentes de pagos y endoso autorizado por el resultado, sin duplicar títulos. PDF individual: el consolidado de pagos excluye títulos, conservados en su cuadro de endoso. Sin cambios de cálculo.
+
 ## 16.33.309 · 2026-12-08
 
 - Distingue los títulos temporales en cero de las consultas de beneficios cuando solo hay sanción. Conserva la prioridad de pagos y las validaciones de fechas para pagos y títulos reales.

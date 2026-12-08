@@ -127,7 +127,7 @@
   function gridItem(label,value){return `<div><b>${esc(label)}</b><strong>${moneyFmt(value)}</strong></div>`;}
   function note(){return `<div class="pdf-nota">La liquidación adjunta no exime al contribuyente de su responsabilidad de verificar que los valores determinados correspondan con su obligación tributaria y de efectuar el pago respectivo, conforme a los artículos 1, 6, 574 y 591 del Estatuto Tributario – Título II, Deberes y Obligaciones Formales.</div>`;}
 
-  function resumenLiquidacion(doc,details,support){
+  function resumenLiquidacion(doc,details,support,parsedTitle){
     const grupos=new Map();
     details.forEach(x=>{if(!grupos.has(x.clave))grupos.set(x.clave,[]);grupos.get(x.clave).push(x);});
     // El cierre usa los saldos ya calculados, incluso sin pagos o sin títulos.
@@ -138,7 +138,9 @@
     const saldoFinal=saldoInformado!=null?Number(saldoInformado):
       (support.grid["SALDO OBLIGACIONES"]??support.grid["SALDO FINAL OBLIGACIONES"]??
         [...grupos.values()].reduce((sum,g)=>sum+(g[g.length-1]?.saldoTotal||0),0));
-    const excedenteTotal=details.reduce((s,x)=>s+x.excedentePago,0);
+    const excedentePagos=pagosConsolidados(details).reduce((s,x)=>s+x.excedentePago,0);
+    const endoso=parsedTitle?.grid["TOTAL ENDOSO"]??parsedTitle?.rows.reduce((s,x)=>s+x.sobrante,0)??0;
+    const excedenteTotal=excedentePagos+endoso;
     const sancionFinal=sancionInformada!=null?Number(sancionInformada):
       [...grupos.values()].reduce((s,g)=>s+(g[g.length-1]?.sancionSaldo||0),0);
     const intereses=details.reduce((s,x)=>s+x.intereses,0);
@@ -161,7 +163,7 @@
     return sectionPage(doc,"RESUMEN FINAL DE LA LIQUIDACIÓN",body);
   }
 
-  function resumenPagos(doc,details){
+  function pagosConsolidados(details){
     const pagos=[]; const seen=new Set();
     details.forEach(x=>{
       const esTDJ=Boolean(clean(x.tdj));
@@ -170,6 +172,11 @@
       if(seen.has(key))return; seen.add(key);
       pagos.push(x);
     });
+    return pagos;
+  }
+
+  function resumenPagos(doc,details){
+    const pagos=pagosConsolidados(details);
     // Régimen SIMPLE y ordinario: mostrar siempre la consolidación de pagos, incluso sin excedentes.
     // Si no hay pagos, informar explícitamente que no existen movimientos, sin inventar importes.
     if(!pagos.length){
@@ -214,7 +221,7 @@
       [soporte,resumenTit].filter(Boolean).forEach(x=>x.remove());
 
       const finalPages=[];
-      finalPages.push(resumenLiquidacion(doc,details,support));
+      finalPages.push(resumenLiquidacion(doc,details,support,parsedTitle));
       const pagos=resumenPagos(doc,details); if(pagos)finalPages.push(pagos);
       const titulos=resumenTitulos(doc,parsedTitle,support); if(titulos)finalPages.push(titulos);
       finalPages.forEach(x=>main.appendChild(x));
