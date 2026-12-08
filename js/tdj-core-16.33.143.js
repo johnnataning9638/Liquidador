@@ -1,4 +1,4 @@
-import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.306";
+import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.307";
 import {esConsultaBeneficio} from './proyeccion-beneficio-276.js?v=16.33.277';
 import {crearRespaldo,respaldoPDFExportable,prepararRespaldo} from "./importacion-web-pdf/respaldo.js?v=16.33.285";
 import {TIPO_688_50} from "./decreto-688-50.js?v=16.33.266";
@@ -7,13 +7,13 @@ import {crearRenderSancionTDJ,esSoloSancionSinPagosTDJ,estilosSancionTDJ} from "
 import {titulosSinAplicacionSoporte} from "./excedentes-soporte.js?v=16.33.240";
 import {tipoTasaTDJ,filasTasasTDJ,recuperarTasasTDJ,claveTasaTDJ,fechaElegible1419TDJ} from "./tdj-tasas-203.js?v=16.33.268";
 import {dinero, numeroDesdeTexto, truncarValorEntero, fechaISO, fechaVisible} from "./utilidades.js?v=16.33.161";
-import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.306";
+import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.307";
 import {importarDatosInteligente} from "./importador.js?v=16.33.161";
 import {importarDatosObligacionInteligente} from "./importador-obligacion.js?v=16.33.161";
-import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.306";
+import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.307";
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./supabase-config.js?v=16.33.161";
 import {leerXlsxPrimeraHoja,numExcel,fechaExcel,norm as normImportacionTDJ} from "./importador-excel.js?v=16.33.161";
-import {TIPO_1419,esTipoDecreto1419,validarSeleccion1419} from "./decreto-1419.js?v=16.33.306";
+import {TIPO_1419,esTipoDecreto1419,validarSeleccion1419} from "./decreto-1419.js?v=16.33.307";
 import {ajustarTDJParaPagosPosteriores,ordenarMovimientosCronologicos} from "./tdj-prioridad-203.js?v=16.33.233";
 import {extraerRegistrosTDJTexto, esDocumentoFuenteTDJ} from "./tdj-importador.js?v=16.33.161";
 
@@ -372,6 +372,7 @@ function renderObligaciones(){
         <label>SANCIÓN<select data-k="tieneSancion"><option value="NO">NO</option><option value="SI">SÍ</option></select></label>
         <label>VALOR SANCIÓN<input data-k="valorSancion" class="money" inputmode="numeric" value="${o.valorSancion?dinero(o.valorSancion):""}" placeholder="$ 0"></label>
         <label>FECHA SANCIÓN ${campoFecha(`fs-${o.id}`,o.fechaSancion)}</label>
+        <label class="modo-solo-sancion" hidden>TIPO DE LIQUIDACIÓN<select data-modo-solo-sancion><option value="PRIVADA">PRIVADA</option><option value="OFICIAL">OFICIAL</option></select></label>
         <label class="tdj-tasa-obligacion" hidden>TIPO DE TASA<select data-k="tipoTasa">${opcionTipoObligacionTDJ(o.tipoTasa||"TASA DIAN")}</select></label>
         <label class="tdj-tasa-obligacion" hidden>TASA<input data-tasa-obligacion class="money" readonly value="" placeholder="SELECCIONE TASA"></label>
       </div>
@@ -392,12 +393,26 @@ function renderObligaciones(){
     const campoValorSancion=sec.querySelector('[data-k="valorSancion"]');
     campoValorSancion.addEventListener("input",e=>{o.valorSancion=numeroDesdeTexto(e.target.value);});
     campoValorSancion.addEventListener("blur",e=>{o.valorSancion=numeroDesdeTexto(e.target.value);e.target.value=o.valorSancion?dinero(o.valorSancion):"";});
-    const fs=sec.querySelector(`#fs-${o.id}`); if(fs) montarFechaDual(fs.parentElement,v=>o.fechaSancion=v);
+    sec.querySelector('[data-modo-solo-sancion]').addEventListener('change',e=>{
+      o.tipoLiquidacion=beneficioSinCuota(o)&&e.target.value==='OFICIAL'?'OFICIAL':'PRIVADA';
+      invalidarResultadoTDJ();
+    });
+    sec.addEventListener('change',()=>actualizarModoSoloSancionTDJ(sec,o));
+    sec.addEventListener('focusout',()=>actualizarModoSoloSancionTDJ(sec,o));
+    const fs=sec.querySelector(`#fs-${o.id}`); if(fs) montarFechaDual(fs.parentElement,v=>{o.fechaSancion=v;actualizarModoSoloSancionTDJ(sec,o);});
     sec.querySelector('[data-action="eliminar"]').addEventListener("click",()=>{if(obligaciones.length===1)return alert("Debe existir al menos una obligación.");obligaciones=obligaciones.filter(x=>x.id!==o.id);renderObligaciones();renderPagos();});
     sec.querySelector('[data-action="agregar-cuota"]').addEventListener("click",()=>{o.vencimientos.push(nuevoVto(o.vencimientos.length+1));renderObligaciones();});
-    renderCuotasEn(sec,o);actualizarCamposSancion(sec,o);actualizarTasaObligacionUI(sec,o);actualizarVisibilidadTasasObligacionesTDJ();
+    renderCuotasEn(sec,o);actualizarModoSoloSancionTDJ(sec,o);actualizarCamposSancion(sec,o);actualizarTasaObligacionUI(sec,o);actualizarVisibilidadTasasObligacionesTDJ();
   });
   actualizarSelectoresImportacion();
+}
+function actualizarModoSoloSancionTDJ(sec,o){
+  const select=sec.querySelector('[data-modo-solo-sancion]');
+  const habilitado=beneficioSinCuota(o);
+  if(!habilitado)o.tipoLiquidacion='PRIVADA';
+  select.parentElement.hidden=!habilitado;
+  select.disabled=!habilitado;
+  select.value=o.tipoLiquidacion==='OFICIAL'?'OFICIAL':'PRIVADA';
 }
 function renderPagos(){
   const root=$("listaPagos");if(!root)return;root.innerHTML="";
@@ -873,7 +888,7 @@ function datosMotor(o,pagos,fechaCorte,opciones={}){
   return {__tdjContextoExplicito203:true,obligacionId:o.id,__tdjObligacionId:o.id,__tdjObligacionIndex:obligaciones.findIndex(x=>x.id===o.id),nit:$("nitGlobal").value.replace(/\D/g,""),razonSocial:upper($("razonGlobal").value),anio:Number(o.anio),concepto:conceptoMotor(o.concepto),periodo:o.periodo,tipoLiquidacion:upper(o.tipoLiquidacion||"PRIVADA"),fechaAutoAdmisorio:o.fechaAutoAdmisorio||"",fechaProvidenciaDefinitiva:o.fechaProvidenciaDefinitiva||"",fechaCorte:fechaCorte||hoyISO(),vencimientos:o.vencimientos,cuotaImpuestoCapturada:o.cuotaImpuestoCapturada,tieneSancion:o.tieneSancion,valorSancion:Number(o.valorSancion||0),fechaSancion,fechaPresentacionDeclaracion1419:fechaSancion,beneficioTributario:o.beneficioTributario||"NINGUNO",permitirBeneficioFueraVigencia:Boolean(opciones.permitirBeneficioFueraVigencia),pagos};
 }
 function motorParaObligacion(o){
-  return upper(o?.tipoLiquidacion||"PRIVADA")==="OFICIAL" && motorOficial ? motorOficial : motor;
+  return beneficioSinCuota(o)&&upper(o?.tipoLiquidacion||"PRIVADA")==="OFICIAL" && motorOficial ? motorOficial : motor;
 }
 function calcularLiquidacionBaseTDJ(o){const corte=fechaCorteTDJ(o);const pagos=pagosRealesHastaCorteTDJ(o,corte);const fechaLiquidacion=corte||pagos.at(-1)?.fecha||hoyISO();return motorParaObligacion(o).calcular(datosMotor(o,pagos,fechaLiquidacion));}
 
@@ -892,6 +907,7 @@ function sincronizarCapturaManualTDJ(){
       v.impuesto=Number.isFinite(impuesto)?impuesto:0;
       if(periodo!=null&&String(periodo).trim())v.periodo=upper(periodo);
     });
+    actualizarModoSoloSancionTDJ(sec,o);
     sec.querySelectorAll("[data-pago-id]").forEach(tr=>{
       const p=o.pagos.find(x=>x.id===tr.dataset.pagoId); if(!p)return;
       const fecha=fechaISO(tr.querySelector(".fecha-campo")?.value||tr.querySelector(".fecha-native")?.value||"");
@@ -2775,9 +2791,7 @@ async function importarExcelTDJ(){
         const tipoIdx=idxFila(seg,r=>normImportacionTDJ(r?.[0])==="TIPO DE LIQUIDACION");
         if(tipoIdx>=0){
           const v=seg[tipoIdx]||[];
-          // El módulo TDJ opera exclusivamente como liquidación privada.
-          // Si el origen es un Excel del Liquidador normal, se ignora cualquier
-          // valor OFICIAL del archivo fuente y se fuerza PRIVADA.
+          // Un Excel del liquidador individual conserva la importación privada.
           o.tipoLiquidacion=esLiquidadorNormal?"PRIVADA":(upper(v[1]||"PRIVADA")==="OFICIAL"?"OFICIAL":"PRIVADA");
           o.fechaAutoAdmisorio=fechaCampoTDJImport(v[1]?.toString().toUpperCase()==="OFICIAL"?seg[tipoIdx+1]?.[1]:"");
           o.fechaProvidenciaDefinitiva=fechaCampoTDJImport(v[1]?.toString().toUpperCase()==="OFICIAL"?seg[tipoIdx+1]?.[2]:"");
@@ -2988,8 +3002,11 @@ async function importarExcelTDJ(){
       if(getMeta("NIT"))$("nitGlobal").value=String(getMeta("NIT")).replace(/\D/g,"");
       if(getMeta("RAZON SOCIAL"))$("razonGlobal").value=upper(getMeta("RAZON SOCIAL"));
 
-      // El tipo de liquidación de TDJ siempre se maneja como PRIVADA.
-      nuevas.forEach(o=>{o.tipoLiquidacion="PRIVADA";o.fechaAutoAdmisorio="";o.fechaProvidenciaDefinitiva="";});
+      // Un respaldo múltiple puede conservar el modo oficial solo sin cuota.
+      nuevas.forEach(o=>{
+        if(esLiquidadorNormal||!beneficioSinCuota(o))o.tipoLiquidacion="PRIVADA";
+        o.fechaAutoAdmisorio="";o.fechaProvidenciaDefinitiva="";
+      });
       obligaciones=nuevas.length?nuevas:[nuevaObligacion(1)];
       titulos=nuevosTitulos.length?nuevosTitulos:[];
       recuperarTasasTDJ(rows,titulos,obligaciones);

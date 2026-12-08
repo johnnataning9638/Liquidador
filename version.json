@@ -1,7 +1,7 @@
 {
-  "version": "16.33.306",
-  "previousVersion": "16.33.305",
-  "baseCommit": "f607525fe3877380bcef8886f2fecb9849560c28",
+  "version": "16.33.307",
+  "previousVersion": "16.33.306",
+  "baseCommit": "1fd81b67637448cf78c6525c45b0c1730a938b62",
   "date": "2026-12-08",
-  "change": "Beneficios 1419 y 0240 para obligaciones con solo sanción y cuota en blanco"
+  "change": "Aplicar pagos previos cuando solo existe sanción, en privada y oficial"
 }
