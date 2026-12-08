@@ -1,6 +1,7 @@
 // Orquestación exclusiva TDJ. Cada simulación es independiente, sin cursor global.
 // No cambia las fórmulas ni la proporcionalidad del motor compartido con DIAN.
 export {ordenarMovimientosCronologicos} from './prioridad-tdj.js?v=16.33.161';
+import {beneficioSinCuota} from './beneficio-solo-sancion-306.js?v=16.33.308';
 const esTDJ=p=>p?.esTDJ===true||Boolean(String(p?.tdj||'').trim());
 export function ajustarTDJParaPagosPosteriores(motor,datos,{soloTDJId}={}){
   const pagos=(datos.pagos||[]).map(p=>({...p}));
@@ -23,6 +24,10 @@ export function ajustarTDJParaPagosPosteriores(motor,datos,{soloTDJId}={}){
   if(!protegidos(sinActual)){actual.valor=0;return {...datos,pagos};}
   let lo=0,hi=nominal,mejor=0;
   while(lo<=hi){const mid=Math.floor((lo+hi)/2);if(protegidos(simular(mid))){mejor=mid;lo=mid+1;}else hi=mid-1;}
-  actual.valor=mejor>1000?Math.floor(mejor/1000)*1000:mejor;
+  // En el nuevo caso de solo sanción, conservar el abono exacto para no
+  // dejar saldo por redondeo cuando ya reservamos los pagos posteriores.
+  const tituloPrevioSoloSancion=esTDJ(actual)&&beneficioSinCuota(datos)
+    &&actual.fecha<String(datos.fechaSancion).slice(0,10);
+  actual.valor=!tituloPrevioSoloSancion&&mejor>1000?Math.floor(mejor/1000)*1000:mejor;
   return {...datos,pagos};
 }

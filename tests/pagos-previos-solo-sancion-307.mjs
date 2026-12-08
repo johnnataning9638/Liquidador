@@ -22,7 +22,7 @@ for(const [Motor,tipoLiquidacion] of [[MotorLiquidacion,'PRIVADA'],[MotorLiquida
   assert.deepEqual(r.detalle.map(d=>[d.aplicado.sancion,d.excedente]),[[380000,0],[25033000,967000],[0,321]]);
   assert.equal(r.sancion,0);
   const t=new Motor(cfg).calcular({...base,pagos:[{...pago('2026-07-07',700),esTDJ:true,tdj:'10001'}]});
-  assert.equal(t.detalle[0].aplicado.sancion,tipoLiquidacion==='OFICIAL'?700:0,'Conservar la regla previa de títulos');
+  assert.equal(t.detalle[0].aplicado.sancion,700,'Título previo en solo sanción, autorizado desde 308');
  }
 }
 console.log('Pagos de solo sanción 307: privada/oficial, cuota vacía, fechas y excedentes');

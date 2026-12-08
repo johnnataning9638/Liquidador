@@ -1,4 +1,4 @@
-import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.307";
+import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.308";
 import {favorabilidadAutomatica} from "./favorabilidad-2010.js?v=16.33.267";
 import {tasaArt48Automatico} from "./ley2155-art48.js?v=16.33.268";
 import {TIPO_688_50,IBC_688_POR_MES,esTipo68850,tasaIBC68850} from "./decreto-688-50.js?v=16.33.266";
@@ -1020,10 +1020,9 @@ export class MotorLiquidacion{
             && (pago.fecha>=fechaSancionReal || pagoPosteriorVencimientoOrdinario)
           );
 
-      // Solo sanción, sin cuota capturada: el pago ordinario previo también reduce
-      // el saldo. Los títulos y la elegibilidad de beneficios conservan su regla.
+      // Sin cuota de impuesto, los pagos y títulos previos también abonan a la
+      // sanción. No altera la elegibilidad ni las fechas de los beneficios.
       const abonoPrevioSoloSancion=pago.fecha<fechaSancionReal
-        && !pago.esTDJ && !String(pago.tdj||"").trim()
         && saldosVto.length===0 && beneficioSinCuota(datos);
 
       // ACTUALIZACIÓN INDEPENDIENTE DE SANCIÓN (Art. 867-1 E.T.).
@@ -1177,7 +1176,7 @@ export class MotorLiquidacion{
       if(esTDJMinimo){
         const valorTDJ=valorTDJMinimo;
         const interesesDisponibles=Math.max(0,Number(intCalc.liquidadoExacto ?? intCalc.liquidado ?? 0));
-        const sancionDisponible=sancionHabilitadaPorFecha?Math.max(0,Number(saldoSancion||0)):0;
+        const sancionDisponible=(sancionHabilitadaPorFecha||abonoPrevioSoloSancion)?Math.max(0,Number(saldoSancion||0)):0;
         const impuestoDisponible=()=>saldosVto.reduce((a,v)=>a+Math.max(0,Number(v.saldo||0)),0);
 
         let restante=valorTDJ;

@@ -1,7 +1,7 @@
 {
-  "version": "16.33.307",
-  "previousVersion": "16.33.306",
-  "baseCommit": "1fd81b67637448cf78c6525c45b0c1730a938b62",
+  "version": "16.33.308",
+  "previousVersion": "16.33.307",
+  "baseCommit": "ccce07bf005404ab7de3f0dcf306762d41da7a65",
   "date": "2026-12-08",
-  "change": "Aplicar pagos previos cuando solo existe sanción, en privada y oficial"
+  "change": "Aplicar títulos previos cuando solo existe sanción, con prioridad para los pagos"
 }
