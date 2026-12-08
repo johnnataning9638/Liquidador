@@ -23,6 +23,30 @@ if(version.version==='16.33.303'){
  console.log('Nota de responsabilidad y recursos: revisión 303 autorizada, motores y datos intactos');
  process.exit(0);
 }
+if(version.version==='16.33.311'){
+ const base='24f2d07f4053bc0830fccba57ad6131a0fda4828';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.equal(manifest.version,version.version);
+ assert.deepEqual(manifest.files,prior.files);
+ for(const file of manifest.files){
+  const source=fs.readFileSync(file);
+  const before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(!file.startsWith('datos/')&&file!=='js/supabase-config.js');
+  const actual=source.toString('utf8');
+  if(!['runtime-manifest.json','version.json'].includes(file)){
+    const priorText=before.toString('utf8');
+    const restored=actual.replaceAll('16.33.311','16.33.310');
+    assert.equal(restored,file==='js/tdj-core-16.33.143.js'
+      ? priorText.replace('Soporte Liquidación TDJ - Títulos</title>','Soporte Liquidación Múltiple</title>')
+      : file==='js/app.js'?priorText.replace('Soporte Liquidación DIAN</title>','Soporte Liquidación Individual</title>') : priorText,file+': solo título PDF o caché');
+  }
+  assert.equal(revertirVersiones286a299(actual,file),revertirVersiones286a299(before.toString('utf8'),file),file+': revisión 311 exacta');
+ }
+ console.log('Alcance 311: solo títulos de ventanas y caché; cálculos y datos conservados.');
+ process.exit(0);
+}
 if(version.version==='16.33.310'){
  const base='8b9676d8202788d4dae0fd1464dcbc0cc2841b57';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));

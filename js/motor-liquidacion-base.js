@@ -1,4 +1,4 @@
-import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.310";
+import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.311";
 import {favorabilidadAutomatica} from "./favorabilidad-2010.js?v=16.33.267";
 import {tasaArt48Automatico} from "./ley2155-art48.js?v=16.33.268";
 import {TIPO_688_50,IBC_688_POR_MES,esTipo68850,tasaIBC68850} from "./decreto-688-50.js?v=16.33.266";

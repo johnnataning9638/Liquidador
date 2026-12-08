@@ -33,7 +33,7 @@ try{
  const n=s=>Number(String(s||'').replace(/[^0-9-]/g,''));
  for(const multi of [false,true]){
   const k=s=>l(multi?'[data-k="'+s+'"]':'#'+s);
-  await page.goto(base+(multi?'/titulos.html':'/liquidacion.html')+(live?'?v=16.33.310':''));
+  await page.goto(base+(multi?'/titulos.html':'/liquidacion.html')+(live?'?v=16.33.311':''));
   await l(multi?'#estadoMotorTDJ.listo':'#estadoSistema.listo').waitFor({state:'attached',timeout:30000});
   await k('concepto').selectOption({label:(await k('concepto').locator('option').allTextContents()).find(x=>/RETENCI[ÓO]N/i.test(x))});
   await set(k('anio'),'2026');
@@ -81,6 +81,8 @@ try{
   await page.waitForFunction(()=>window.__pdf.length>0);
   const popup=await ctx.newPage();
   await popup.setContent(await page.evaluate(()=>window.__pdf));
+  const windowTitle=await popup.title();
+  assert.equal(windowTitle,multi?(old?"Soporte Liquidación TDJ - Títulos":"Soporte Liquidación Múltiple"):(old?"Soporte Liquidación DIAN":"Soporte Liquidación Individual"));
   const sections=await popup.locator('main.pdf-soporte > section.pdf-hoja').evaluateAll(els=>Object.fromEntries(els.map(el=>[
    el.querySelector('.pdf-titulo')?.textContent.trim(),{
     grid:Object.fromEntries([...el.querySelectorAll('.pdf-resumen-grid > div')].map(div=>[div.querySelector('b')?.textContent,div.querySelector('strong')?.textContent])),
