@@ -4,7 +4,7 @@ import {crearRespaldo,respaldoPDFExportable,prepararRespaldo} from "./importacio
 import {favorabilidadAutomatica} from "./favorabilidad-2010.js?v=16.33.268";
 import {TIPO_688_50} from "./decreto-688-50.js?v=16.33.266";
 import {cargarUVTConRespaldo,protegerMinimaUVT} from "./uvt-parametros.js?v=16.33.263";
-import {resultadoExcedentesSoporte} from "./excedentes-soporte.js?v=16.33.240";
+import {resultadoExcedentesSoporte} from "./excedentes-soporte.js?v=16.33.310";
 import {dinero,numeroDesdeTexto,truncarValorEntero,fechaISO,fechaVisible} from "./utilidades.js?v=16.33.161";
 import {importarDatosInteligente} from "./importador.js?v=16.33.161";
 import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.310";
