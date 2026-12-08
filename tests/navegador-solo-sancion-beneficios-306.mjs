@@ -5,7 +5,7 @@ import {ART4_OMISA_0240,ART4_CORRECCION_0240} from '../js/beneficio-solo-sancion
 import {TIPO_1419} from '../js/decreto-1419.js';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const dir=path.resolve(process.env.TEST_SITE_DIR||'dist');
-const b=await chromium.launch();
+const b=await chromium.launch(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN}:{});
 const live=process.env.TEST_BASE_URL;
 const url=live||'http://127.0.0.1:23432';
 const ctx=await b.newContext();
@@ -27,8 +27,8 @@ p.on('dialog',async d=>{dialogs.push(d.message());await d.accept();});
 p.on('pageerror',e=>errors.push(e.message));
 const l=s=>p.locator(s).first(),num=s=>Number(String(s||'').replace(/\D/g,''));
 const set=async(s,v)=>l(s).evaluate((el,v)=>{el.focus();el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.blur();},v);
-for(const modo of ['PRIVADA','OFICIAL','TDJ']){
- const tdj=modo==='TDJ';
+for(const modo of ['PRIVADA','OFICIAL','TDJ','TDJ OFICIAL']){
+ const tdj=modo.startsWith('TDJ');
  const casos=[
   [TIPO_1419.ART9,'10/08/2026','17/09/2026',1400000],
   [TIPO_1419.ART10_OMISO,'17/09/2026','17/09/2026',9900000],
@@ -37,8 +37,10 @@ for(const modo of ['PRIVADA','OFICIAL','TDJ']){
   [ART4_OMISA_0240,'13/03/2026','13/03/2026',9900000],
   [ART4_CORRECCION_0240,'30/04/2026','30/04/2026',9900000]
  ];
- if(tdj)casos.push([ART4_OMISA_0240,'13/03/2026','13/03/2026',9900000,true],[TIPO_1419.ART9,'10/08/2026','17/09/2026',1400000,true]);
- for(const [tipo,sancion,pago,saldo,esTitulo] of casos){
+ if(modo==='TDJ')casos.push([ART4_OMISA_0240,'13/03/2026','13/03/2026',9900000,true],[TIPO_1419.ART9,'10/08/2026','17/09/2026',1400000,true]);
+ if(modo==='TDJ OFICIAL')casos.length=0;
+ casos.push(['TASA DIAN','17/09/2026','07/07/2026',25033000,false,25413000,380000]);
+ for(const [tipo,sancion,pago,saldo,esTitulo,valorSancion=10000000,valorPago=100000] of casos){
   const k=s=>tdj?'[data-k="'+s+'"]':'#'+s;
   dialogs.length=0;
   await p.goto(url+(tdj?'/titulos.html':'/liquidacion.html'));
@@ -47,8 +49,11 @@ for(const modo of ['PRIVADA','OFICIAL','TDJ']){
   await l(k('periodo')).selectOption('1');
   await l(k('tieneSancion')).selectOption('SI');
   if(!tdj)await l('#tipoLiquidacion').selectOption(modo);
-  await set(k('valorSancion'),'10000000');
+  await set(k('valorSancion'),String(valorSancion));
   await set(tdj?'.obligacion-card .compact-grid .fecha-campo':'#fechaSancion',sancion);
+  if(tdj&&tipo==='TASA DIAN'){
+    await l('[data-modo-solo-sancion]').selectOption(modo==='TDJ OFICIAL'?'OFICIAL':'PRIVADA');
+  }
   assert.equal(await l(tdj?'.cuotas-mini .fecha-campo':'.fecha-vto').inputValue(),'');
   assert.equal(await l('[data-v="impuesto"]').inputValue(),'');
   if(esTitulo){
@@ -62,7 +67,7 @@ for(const modo of ['PRIVADA','OFICIAL','TDJ']){
   await l('[data-tab="pagos"]').click();
   if(!await p.locator(tdj?'.pagos-mini tbody tr':'#tablaPagos tbody tr').count())await l(tdj?'[data-action="agregar-pago"]':'#btnAgregarPago').click();
   await set(tdj?'.pagos-mini .fecha-campo':'.fecha-pago',pago);
-  await set(tdj?'[data-p="valor"]':'[data-k="valor"]','100000');
+  await set(tdj?'[data-p="valor"]':'[data-k="valor"]',String(valorPago));
   await l(tdj?'[data-p="tipo"]':'[data-k="tipo"]').selectOption(tipo);
   if(tdj)await l('[data-tab="titulos"]').click();
   }

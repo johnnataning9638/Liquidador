@@ -1,4 +1,4 @@
-import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.306";
+import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.307";
 import {favorabilidadAutomatica} from "./favorabilidad-2010.js?v=16.33.267";
 import {tasaArt48Automatico} from "./ley2155-art48.js?v=16.33.268";
 import {TIPO_688_50,IBC_688_POR_MES,esTipo68850,tasaIBC68850} from "./decreto-688-50.js?v=16.33.266";
@@ -1020,6 +1020,12 @@ export class MotorLiquidacion{
             && (pago.fecha>=fechaSancionReal || pagoPosteriorVencimientoOrdinario)
           );
 
+      // Solo sanción, sin cuota capturada: el pago ordinario previo también reduce
+      // el saldo. Los títulos y la elegibilidad de beneficios conservan su regla.
+      const abonoPrevioSoloSancion=pago.fecha<fechaSancionReal
+        && !pago.esTDJ && !String(pago.tdj||"").trim()
+        && saldosVto.length===0 && beneficioSinCuota(datos);
+
       // ACTUALIZACIÓN INDEPENDIENTE DE SANCIÓN (Art. 867-1 E.T.).
       // La sanción base es definitiva: primero se actualiza únicamente el
       // saldo pendiente, y después se procesa el pago. Nunca se reconstruye
@@ -1330,7 +1336,7 @@ export class MotorLiquidacion{
         // La sanción solo entra en la proporcionalidad cuando la regla de
         // imputación del pago la habilita. En SIMPLE 4-6 cuotas participa desde
         // el primer anticipo; en régimen ordinario respeta la fecha de sanción.
-        sancion:(sancionHabilitadaPorFecha||esPagoAnticipadoPrivado)?Math.max(0,saldoSancion):0
+        sancion:(sancionHabilitadaPorFecha||esPagoAnticipadoPrivado||abonoPrevioSoloSancion)?Math.max(0,saldoSancion):0
       };
 
       const aplicacionGlobal=this.aplicarProporcionalidad(
@@ -1418,7 +1424,7 @@ export class MotorLiquidacion{
       });
       const vtoSancion=vtosConSaldoRestante[0] ||
         (Number(saldoSancion||0)>0 ? baseProporcional[0] : null);
-      if((vtoSancion||(!saldosVto.length&&sancionHabilitadaPorFecha)) && Number(aplicacionGlobal.sancion||0)>0){
+      if((vtoSancion||(!saldosVto.length&&(sancionHabilitadaPorFecha||abonoPrevioSoloSancion))) && Number(aplicacionGlobal.sancion||0)>0){
         aplicadoSancion=Math.min(
           Math.max(0,saldoSancion),
           Number(aplicacionGlobal.sancion||0)

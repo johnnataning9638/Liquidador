@@ -1,3 +1,7 @@
+## 16.33.307
+
+- Abona los pagos anteriores a la fecha de sanción cuando no hay cuota de impuesto. Individual y múltiple, privada y oficial; sin cambiar títulos, validación de beneficios ni la fórmula de actualización.
+
 ## 16.33.306 · 2026-12-08
 
 - Habilita beneficios 1419 y 0240 para obligaciones con solo sanción y cuota en blanco. El funcionario verifica y elige mora, omisa o corrección. Conserva la actualización de sanción y el tratamiento con impuesto.

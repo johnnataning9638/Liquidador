@@ -1,6 +1,6 @@
-import {beneficioSinCuota, esArt3_0240} from "./beneficio-solo-sancion-306.js?v=16.33.306";
+import {beneficioSinCuota, esArt3_0240} from "./beneficio-solo-sancion-306.js?v=16.33.307";
 import {fechaISO,roundMil,diasEntre} from "./utilidades.js?v=16.33.122";
-import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.306";
+import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.307";
 import {requiereProyeccionBeneficio,calcularConProyeccionesBeneficio} from './proyeccion-beneficio-276.js?v=16.33.277';
 
 /**
@@ -262,6 +262,12 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
             && pago.fecha>=fechaSancionReal
           );
 
+      // Solo sanción, sin cuota capturada: el pago ordinario previo también reduce
+      // el saldo. Los títulos y la elegibilidad de beneficios conservan su regla.
+      const abonoPrevioSoloSancion=pago.fecha<fechaSancionReal
+        && !pago.esTDJ && !String(pago.tdj||"").trim()
+        && saldosVto.length===0 && beneficioSinCuota(datos);
+
       if((!articulo10Seleccionado||beneficioSinCuota(datos))&&saldoSancion>0&&fechaFirmezaSancion&&pago.fecha>fechaFirmezaSancion){
         const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,pago.fecha,{aniosAplicados:[...aniosActualizacionSancionAplicados]});
         if((saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))&&act.valor>saldoSancion)saldoSancion=act.valor;
@@ -389,7 +395,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       const vencimientosExigibles=saldosVto.filter(v=>pago.fecha>v.fecha||(Number(v.impuesto)===0&&sancionHabilitadaPorFecha));
       const impuestoExigible=vencimientosExigibles.reduce((a,v)=>a+Math.max(0,v.saldo),0);
       const interesesExigibles=intCalc.porVto.filter(x=>vencimientosExigibles.some(v=>v.id===x.id)).reduce((a,x)=>a+Math.max(0,Number(x.interes||0)),0);
-      const deudaProporcional={impuesto:impuestoExigible,intereses:interesesExigibles,sancion:sancionHabilitadaPorFecha?Math.max(0,saldoSancion):0};
+      const deudaProporcional={impuesto:impuestoExigible,intereses:interesesExigibles,sancion:(sancionHabilitadaPorFecha||abonoPrevioSoloSancion)?Math.max(0,saldoSancion):0};
       const aplicacionGlobal=this.aplicarProporcionalidad(Math.max(0,Number(pago.valor||0)),deudaProporcional);
       let impuestoRestante=Math.max(0,Number(aplicacionGlobal.impuesto||0));
       let interesesRestantes=Math.max(0,Number(aplicacionGlobal.intereses||0));
@@ -409,7 +415,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       const vtoSancion=sancionHabilitadaPorFecha
         ?(vencimientosExigibles.find(v=>v.id===idVtoSancion)||vencimientosExigibles[0]||null)
         :null;
-      if((vtoSancion||(!saldosVto.length&&sancionHabilitadaPorFecha))&&Number(aplicacionGlobal.sancion||0)>0){
+      if((vtoSancion||(!saldosVto.length&&(sancionHabilitadaPorFecha||abonoPrevioSoloSancion)))&&Number(aplicacionGlobal.sancion||0)>0){
         aplicadoSancion=Math.min(Math.max(0,saldoSancion),Number(aplicacionGlobal.sancion||0));
         saldoSancion=Math.max(0,saldoSancion-aplicadoSancion);
         const existente=vtoSancion&&aplicacionesVto.find(x=>x.id===vtoSancion.id);

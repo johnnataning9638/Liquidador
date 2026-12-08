@@ -68,6 +68,7 @@ jobs:
           node tests/solo-sancion-sin-cuotas-254.mjs
           node tests/solo-sancion-pagos-304.mjs
           node tests/solo-sancion-beneficios-306.mjs
+          node tests/pagos-previos-solo-sancion-307.mjs
           node tests/aviso-vencimiento-305.mjs
           node tests/presentacion-sancion-255.mjs
           node tests/alcance-presentacion-sancion-255.mjs
