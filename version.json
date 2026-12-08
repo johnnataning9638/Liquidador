@@ -1,7 +1,7 @@
 {
-  "version": "16.33.308",
-  "previousVersion": "16.33.307",
-  "baseCommit": "ccce07bf005404ab7de3f0dcf306762d41da7a65",
+  "version": "16.33.309",
+  "previousVersion": "16.33.308",
+  "baseCommit": "79030db12c4f826e11bdd7bab85538493c2bc90d",
   "date": "2026-12-08",
-  "change": "Aplicar títulos previos cuando solo existe sanción, con prioridad para los pagos"
+  "change": "Evitar que la simulación de un título se valide como pago en solo sanción"
 }

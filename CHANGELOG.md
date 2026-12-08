@@ -1,3 +1,7 @@
+## 16.33.309 · 2026-12-08
+
+- Distingue los títulos temporales en cero de las consultas de beneficios cuando solo hay sanción. Conserva la prioridad de pagos y las validaciones de fechas para pagos y títulos reales.
+
 ## 16.33.308 · 2026-12-08
 
 - Abona títulos anteriores a la fecha de sanción cuando no hay cuota de impuesto. Conserva la prioridad de pagos, las fórmulas de actualización y los requisitos de beneficios.

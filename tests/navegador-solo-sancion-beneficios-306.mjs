@@ -41,7 +41,8 @@ for(const modo of ['PRIVADA','OFICIAL','TDJ','TDJ OFICIAL']){
  if(modo==='TDJ OFICIAL')casos.length=0;
  casos.push(['TASA DIAN','17/09/2026','07/07/2026',25033000,false,25413000,380000]);
  casos.push(['TASA DIAN','18/09/2026','18/07/2026',18413000,true,25413000,7000000]);
- for(const [tipo,sancion,pago,saldo,esTitulo,valorSancion=10000000,valorPago=100000] of casos){
+ if(tdj)casos.push([TIPO_1419.ART10_CORRECCION,'18/09/2026','18/07/2026',16413000,true,25413000,7000000,true]);
+ for(const [tipo,sancion,pago,saldo,esTitulo,valorSancion=10000000,valorPago=100000,conReciboPosterior=false] of casos){
   const k=s=>tdj?'[data-k="'+s+'"]':'#'+s;
   dialogs.length=0;
   await p.goto(url+(tdj?'/titulos.html':'/liquidacion.html'));
@@ -52,11 +53,18 @@ for(const modo of ['PRIVADA','OFICIAL','TDJ','TDJ OFICIAL']){
   if(!tdj)await l('#tipoLiquidacion').selectOption(modo);
   await set(k('valorSancion'),String(valorSancion));
   await set(tdj?'.obligacion-card .compact-grid .fecha-campo':'#fechaSancion',sancion);
-  if(tdj&&tipo==='TASA DIAN'){
+  if(tdj&&(tipo==='TASA DIAN'||conReciboPosterior)){
     await l('[data-modo-solo-sancion]').selectOption(modo==='TDJ OFICIAL'?'OFICIAL':'PRIVADA');
   }
   assert.equal(await l(tdj?'.cuotas-mini .fecha-campo':'.fecha-vto').inputValue(),'');
   assert.equal(await l('[data-v="impuesto"]').inputValue(),'');
+  if(conReciboPosterior){
+    await l('[data-tab="pagos"]').click();
+    if(!await p.locator('.pagos-mini tbody tr').count())await l('[data-action="agregar-pago"]').click();
+    await set('.pagos-mini .fecha-campo','19/09/2026');
+    await set('[data-p="valor"]','2000000');
+    await l('[data-p="tipo"]').selectOption(TIPO_1419.ART10_CORRECCION);
+  }
   if(esTitulo&&tdj){
     await l('[data-tab="titulos"]').click();
     await l('#btnAgregarTitulo').click();

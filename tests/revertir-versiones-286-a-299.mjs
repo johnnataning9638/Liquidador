@@ -146,7 +146,28 @@ const hashes308={
   "titulos.html": "23d6e15d78daea8a1ff8e189d5c276ba5870406e79f47d2364b6799a2a746888",
   "version.json": "c46a2964ab80ff85a0243dc23d0783273f8b1541bc2e92fca982a63ea31793aa"
 };
+const hashes309={
+  "index.html": "8b00a8aaf3a666440002933ed94de46076cb00edc7972c3d22e01cf3b8a652ea",
+  "js/app.js": "932d35a8b1263a87c5c30d08834cf9ec40c484d733aee2e8d43cc577933af55b",
+  "js/importacion-web-pdf/pdf.js": "aef5076bae35b5c0469bb5223bbed7150ad62ec2e00c752ecf8243ef7304d005",
+  "js/importacion-web-pdf/ui.js": "dbb4dad4579e502af80b44944bdd738e087108f0637ba24cf36e1895bec2b066",
+  "js/motor-liquidacion-base.js": "12b906c200cedead3099a0a5414b18b444238b5f4b0d3285275e14194c513e46",
+  "js/motor-liquidacion-oficial.js": "f9adf781733c7ec929a702ab9b88a0a2d8100f69b01355b26658d88ac38199bb",
+  "js/motor-liquidacion.js": "5775b831e367cc23a061c20be6f909ce33a06562d2df5ef1a326a1c40c24c252",
+  "js/proyeccion-beneficio-276.js": "2c4545e9ca9a04bd731e65f5eb9bc7f553d34a5d327c06c812f5f71c0e628fe7",
+  "js/tdj-core-16.33.143.js": "9d5eb850ee98ae461eaa643332c1e99286e6afbda286d6afd846fc7c9924be80",
+  "js/tdj-pdf-cierre-16.33.189.js": "8ef2c0ecc30ce2b8ff620166b9f0283d8edf886ea6be81a2fd6ef4823c97b6df",
+  "js/tdj-prioridad-203.js": "8e75259fb9210c9cdd51e9a6933e47749a51e691a24c0e05a689a9604227d25c",
+  "js/tdj-tasa-bridge-16.33.174.js": "53f7eebaa34486ed8c2f3bb7945c832433ac5ccc3ccea67b7d57c43b8601664b",
+  "js/tdj-visual-beneficios.js": "a6d0ab16685d29785195986ba118ab80f1a4673ea67e855041ecc72eef69a6a3",
+  "js/tdj.js": "04d56e37b4e6a3629ad631a8aaa7c09559f6881ab64d165f519fa85cf19c025c",
+  "liquidacion.html": "56ed01380f2c7e0fc814634eccaf1d277536bf22e48d9f8fed8e5a213ae25373",
+  "runtime-manifest.json": "568ae60f239d3a60af63930555292f9e077702965f0a46ac1352da3ffabfd719",
+  "titulos.html": "769935593c250e82bdccda8be352b274eec528c3bfd466c8fb0411423e908916",
+  "version.json": "c735568f38a8fd71f0bdafba00ebbf84458af81f33c2dbd46393bdaaad2c5da7"
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes309[file]===createHash('sha256').update(source).digest('hex'))source=read('79030db12c4f826e11bdd7bab85538493c2bc90d',file);
   if(hashes308[file]===createHash('sha256').update(source).digest('hex'))source=read('ccce07bf005404ab7de3f0dcf306762d41da7a65',file);
   if(hashes307[file]===createHash('sha256').update(source).digest('hex'))source=read('1fd81b67637448cf78c6525c45b0c1730a938b62',file);
   if(hashes306[file]===createHash('sha256').update(source).digest('hex'))source=read('f607525fe3877380bcef8886f2fecb9849560c28',file);

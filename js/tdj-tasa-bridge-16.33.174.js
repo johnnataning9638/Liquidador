@@ -1,4 +1,4 @@
-import {beneficioSinCuota, datosSoloSancionTarjeta, erroresBeneficioSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.308";
+import {beneficioSinCuota, datosSoloSancionTarjeta, erroresBeneficioSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.309";
 // TDJ v16.33.174 — PUENTE DE TASA POR TÍTULO × OBLIGACIÓN + RESTRICCIONES + SECUENCIA MISMA FECHA.
 // CORRECCIÓN AISLADA: replica la secuencia DIAN sin consumir un TDJ posterior
 // para cerrar un remanente de hasta $1.000 cuando ya existe excedente real de
@@ -8,7 +8,7 @@ import {beneficioSinCuota, datosSoloSancionTarjeta, erroresBeneficioSoloSancion}
 import { MotorLiquidacion } from "./motor-liquidacion.js?v=16.33.161";
 import { MotorLiquidacionOficial } from "./motor-liquidacion-oficial.js?v=16.33.161";
 import {numeroDesdeTexto} from "./utilidades.js?v=16.33.161";
-import { validarSeleccion1419, esTipoDecreto1419 } from "./decreto-1419.js?v=16.33.308";
+import { validarSeleccion1419, esTipoDecreto1419 } from "./decreto-1419.js?v=16.33.309";
 import { fechaElegible1419TDJ } from "./tdj-tasas-203.js?v=16.33.205";
 
 (function(){

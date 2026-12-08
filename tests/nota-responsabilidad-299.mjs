@@ -23,6 +23,26 @@ if(version.version==='16.33.303'){
  console.log('Nota de responsabilidad y recursos: revisión 303 autorizada, motores y datos intactos');
  process.exit(0);
 }
+if(version.version==='16.33.309'){
+ const base='79030db12c4f826e11bdd7bab85538493c2bc90d';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.equal(manifest.version,version.version);
+ assert.deepEqual(manifest.files,prior.files);
+ const calculo=['js/proyeccion-beneficio-276.js','js/app.js','js/motor-liquidacion.js','js/motor-liquidacion-oficial.js','js/tdj-core-16.33.143.js'];
+ for(const file of manifest.files){
+  const source=fs.readFileSync(file);
+  const before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(!file.startsWith('datos/')&&file!=='js/supabase-config.js');
+  const actual=source.toString('utf8');
+  if(!calculo.includes(file)&&!['runtime-manifest.json','version.json'].includes(file))
+    assert.equal(actual.replaceAll('16.33.309','16.33.308'),before.toString('utf8'),file+': solo caché');
+  assert.equal(revertirVersiones286a299(actual,file),revertirVersiones286a299(before.toString('utf8'),file),file+': revisión 309 exacta');
+ }
+ console.log('Alcance 309: solo sanción sin impuesto y caché; datos conservados.');
+ process.exit(0);
+}
 if(version.version==='16.33.308'){
  const base='ccce07bf005404ab7de3f0dcf306762d41da7a65';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));

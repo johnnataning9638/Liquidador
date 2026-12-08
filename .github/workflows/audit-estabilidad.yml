@@ -70,6 +70,7 @@ jobs:
           node tests/solo-sancion-beneficios-306.mjs
           node tests/pagos-previos-solo-sancion-307.mjs
           node tests/titulos-previos-solo-sancion-308.mjs
+          node tests/tdj-no-consulta-309.mjs
           node tests/aviso-vencimiento-305.mjs
           node tests/presentacion-sancion-255.mjs
           node tests/alcance-presentacion-sancion-255.mjs
