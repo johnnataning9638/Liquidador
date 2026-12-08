@@ -1,3 +1,7 @@
+## 16.33.311 · 2026-12-08
+
+- Las ventanas de exportación PDF se titulan «Soporte Liquidación Individual» y «Soporte Liquidación Múltiple». Conservan el prefijo NIT, el contenido PDF y todos los cálculos.
+
 ## 16.33.310 · 2026-12-08
 
 - PDF múltiple: el resumen final suma excedentes de pagos y endoso autorizado por el resultado, sin duplicar títulos. PDF individual: el consolidado de pagos excluye títulos, conservados en su cuadro de endoso. Sin cambios de cálculo.

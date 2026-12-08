@@ -1,7 +1,7 @@
 {
-  "version": "16.33.310",
-  "previousVersion": "16.33.309",
-  "baseCommit": "8b9676d8202788d4dae0fd1464dcbc0cc2841b57",
+  "version": "16.33.311",
+  "previousVersion": "16.33.310",
+  "baseCommit": "24f2d07f4053bc0830fccba57ad6131a0fda4828",
   "date": "2026-12-08",
-  "change": "Separar excedentes de pagos y títulos en los PDF individual y múltiple"
+  "change": "Renombrar las ventanas de exportación PDF: Soporte Liquidación Individual y Soporte Liquidación Múltiple"
 }

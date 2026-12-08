@@ -1,7 +1,7 @@
-import {beneficioSinCuota, esArt3_0240} from "./beneficio-solo-sancion-306.js?v=16.33.310";
+import {beneficioSinCuota, esArt3_0240} from "./beneficio-solo-sancion-306.js?v=16.33.311";
 import {fechaISO,roundMil,diasEntre} from "./utilidades.js?v=16.33.122";
-import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.310";
-import {requiereProyeccionBeneficio,calcularConProyeccionesBeneficio} from './proyeccion-beneficio-276.js?v=16.33.310';
+import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.311";
+import {requiereProyeccionBeneficio,calcularConProyeccionesBeneficio} from './proyeccion-beneficio-276.js?v=16.33.311';
 
 /**
  * MOTOR DE LIQUIDACIÓN OFICIAL
