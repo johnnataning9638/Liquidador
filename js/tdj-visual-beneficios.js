@@ -1,3 +1,4 @@
+import {datosSoloSancionTarjeta, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.306";
 import {tasaArt45Reducida2021} from "./ley2155-art45-vista.js?v=16.33.281";
 import {favorabilidadAutomatica} from "./favorabilidad-2010.js?v=16.33.268";
 import {TIPO_688_50,tasaIBC68850} from "./decreto-688-50.js?v=16.33.266";
@@ -234,7 +235,7 @@ import {referenciaTimTDJ,filaTimVisualTDJ} from './tdj-tasa-vista-207.js?v=16.33
     select.className="tdj-beneficio-select";
     select.setAttribute("aria-label",`Tipo de tasa de la OBLIGACIÓN ${index+1}`);
     const actual=obtenerTipo(titleId,index);
-    select.innerHTML=TIPOS.map(x=>`<option value="${esc(x)}"${x===actual?" selected":""}>${esc(x)}</option>`).join("");
+    select.innerHTML=tiposSoloSancion(TIPOS,datosSoloSancionTarjeta(obtenerObligaciones()[index]),actual).map(x=>`<option value="${esc(x)}"${x===actual?" selected":""}>${esc(x)}</option>`).join("");
     select.addEventListener("change",()=>{
       const tipo=upper(select.value||"TASA DIAN")||"TASA DIAN";
       seleccionVisual.set(claveSeleccion(titleId,index),tipo);

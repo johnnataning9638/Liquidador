@@ -1,3 +1,4 @@
+import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.306";
 import {esConsultaBeneficio} from './proyeccion-beneficio-276.js?v=16.33.277';
 import {crearRespaldo,respaldoPDFExportable,prepararRespaldo} from "./importacion-web-pdf/respaldo.js?v=16.33.285";
 import {favorabilidadAutomatica} from "./favorabilidad-2010.js?v=16.33.268";
@@ -6,15 +7,15 @@ import {cargarUVTConRespaldo,protegerMinimaUVT} from "./uvt-parametros.js?v=16.3
 import {resultadoExcedentesSoporte} from "./excedentes-soporte.js?v=16.33.240";
 import {dinero,numeroDesdeTexto,truncarValorEntero,fechaISO,fechaVisible} from "./utilidades.js?v=16.33.161";
 import {importarDatosInteligente} from "./importador.js?v=16.33.161";
-import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.305";
-import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.305";
+import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.306";
+import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.306";
 import {ActualizadorSancion} from "./actualizacion-sancion.js?v=16.33.161";
 import {CalendarioTributario} from "./calendario-tributario.js?v=16.33.161";
 import {MotorNormativoHistorico} from "./motor-normativo-historico.js?v=16.33.161";
 import {importarDatosObligacionInteligente} from "./importador-obligacion.js?v=16.33.161";
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./supabase-config.js?v=16.33.161";
 import {leerXlsxPrimeraHoja,numExcel,fechaExcel,norm as normExcel} from "./importador-excel.js?v=16.33.222";
-import {TIPO_1419,esTipoDecreto1419,validarSeleccion1419} from "./decreto-1419.js?v=16.33.161";
+import {TIPO_1419,esTipoDecreto1419,validarSeleccion1419} from "./decreto-1419.js?v=16.33.306";
 import {ajustarTDJParaPagosPosteriores,ordenarMovimientosCronologicos} from "./prioridad-tdj-v132.js?v=16.33.161";
 import {esTituloDian,ajustarBeneficioTituloDian,tipoEfectivoTituloDian,filtrarReglasFechaTitulo1419} from "./tdj-fechas-dian-206.js?v=16.33.206";
 
@@ -312,7 +313,8 @@ async function cargarDatos(){
   if(estado){estado.className="indicador-parametros listo";estado.title="Parámetros cargados";estado.setAttribute("aria-label","Parámetros cargados");}
 }
 
-function opcionesTipo(actual){return TIPOS.map(t=>`<option value="${esc(t)}" ${actual===t?"selected":""}>${esc(t)}</option>`).join("");}
+function datosSoloSancionUI(){return {tieneSancion:$("tieneSancion").value,valorSancion:numeroDesdeTexto($("valorSancion").value),fechaSancion:$("fechaSancion").value,vencimientos:obligacionVencimientos};}
+function opcionesTipo(actual){return tiposSoloSancion(TIPOS,datosSoloSancionUI(),actual).map(t=>`<option value="${esc(t)}" ${actual===t?"selected":""}>${esc(t)}</option>`).join("");}
 function dineroCampo(id){const el=$(id);if(!el)return;const n=numeroDesdeTexto(el.value);el.value=n?dinero(n):"";}
 function fechaCampo(id){const el=$(id);if(!el)return "";const raw=String(el.value||"").trim();if(!raw)return "";const iso=fechaISO(raw);if(!iso){alert("Fecha no válida. Usa DD/MM/AA o DD/MM/AAAA.");el.value="";return "";}el.value=fechaVisible(iso);return iso;}
 function sincronizarFechaDual(textId,pickerId,onChange=()=>{}){
@@ -415,6 +417,7 @@ function leerFormulario(){
     // Para el PDF/Excel se deriva siempre de la CUOTA 1.
     fechaVencimientoDeclarar:fechaISO((obligacionVencimientos.find(v=>Number(v.numero)===1)||{}).fecha||""),
     fechaCorte,
+    cuotaImpuestoCapturada:obligacionVencimientos.some(v=>v.fecha||Number(v.impuesto||0)!==0),
     vencimientos:obligacionVencimientos
       .filter(v=>v.fecha&&(Number(v.impuesto)>0||($("tieneSancion").value==="SI"&&numeroDesdeTexto($("valorSancion").value)>0)))
       .map(v=>({...v,impuesto:Number(v.impuesto||0)})),
@@ -1651,7 +1654,7 @@ function erroresTipo1419Normal(tipo,pago){
   const fechas=obligacionVencimientos.filter(v=>v.fecha&&Number(v.impuesto)>0).map(v=>fechaISO(v.fecha)||"");
   const esTitulo=Boolean(String(pago?.tdj||"").trim());
   return filtrarReglasFechaTitulo1419(validarSeleccion1419({
-    tipo,fechasVencimiento:fechas,
+    tipo,fechasVencimiento:fechas,soloSancionSinCuota:beneficioSinCuota(datosSoloSancionUI()),
     fechaPresentacion:fechaISO($("fechaSancion").value||""),
     fechaPago:esTitulo?"":fechaISO(pago?.fecha||""),
     fechaTitulo:esTitulo?fechaISO(pago?.fecha||""):"",esTitulo
@@ -1740,7 +1743,7 @@ function validarVigenciaBeneficiosUI(d){
       fechaBeneficioInvalida=true;
     }
     errores.push(...filtrarReglasFechaTitulo1419(validarSeleccion1419({
-      tipo:p.tipo,
+      tipo:p.tipo,soloSancionSinCuota:beneficioSinCuota(d),
       fechasVencimiento:(d.vencimientos||[]).filter(v=>Number(v.impuesto)>0).map(v=>fechaISO(v.fecha)||""),
       fechaPresentacion:d.fechaPresentacionDeclaracion1419,
       fechaPago:esTitulo?"":p.fecha,
@@ -2299,6 +2302,7 @@ async function importarExcelNormal(){
 }
 
 function configurarBase(){
+  document.querySelector('[data-tab="pagos"]')?.addEventListener("click",()=>{sincronizarPagosDesdeDOM();renderPagos();});
   ["razonSocial"].forEach(id=>$(id).addEventListener("input",e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();try{e.target.setSelectionRange(pos,pos)}catch{}}));
   $("nit").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"");renderCalendario();});
   $("anio").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"");habilitarSancion();renderCalendario();});

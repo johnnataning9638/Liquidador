@@ -1,3 +1,4 @@
+import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.306";
 import {esConsultaBeneficio} from './proyeccion-beneficio-276.js?v=16.33.277';
 import {crearRespaldo,respaldoPDFExportable,prepararRespaldo} from "./importacion-web-pdf/respaldo.js?v=16.33.285";
 import {TIPO_688_50} from "./decreto-688-50.js?v=16.33.266";
@@ -6,13 +7,13 @@ import {crearRenderSancionTDJ,esSoloSancionSinPagosTDJ,estilosSancionTDJ} from "
 import {titulosSinAplicacionSoporte} from "./excedentes-soporte.js?v=16.33.240";
 import {tipoTasaTDJ,filasTasasTDJ,recuperarTasasTDJ,claveTasaTDJ,fechaElegible1419TDJ} from "./tdj-tasas-203.js?v=16.33.268";
 import {dinero, numeroDesdeTexto, truncarValorEntero, fechaISO, fechaVisible} from "./utilidades.js?v=16.33.161";
-import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.305";
+import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.306";
 import {importarDatosInteligente} from "./importador.js?v=16.33.161";
 import {importarDatosObligacionInteligente} from "./importador-obligacion.js?v=16.33.161";
-import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.305";
+import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.306";
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./supabase-config.js?v=16.33.161";
 import {leerXlsxPrimeraHoja,numExcel,fechaExcel,norm as normImportacionTDJ} from "./importador-excel.js?v=16.33.161";
-import {TIPO_1419,esTipoDecreto1419,validarSeleccion1419} from "./decreto-1419.js?v=16.33.161";
+import {TIPO_1419,esTipoDecreto1419,validarSeleccion1419} from "./decreto-1419.js?v=16.33.306";
 import {ajustarTDJParaPagosPosteriores,ordenarMovimientosCronologicos} from "./tdj-prioridad-203.js?v=16.33.233";
 import {extraerRegistrosTDJTexto, esDocumentoFuenteTDJ} from "./tdj-importador.js?v=16.33.161";
 
@@ -304,8 +305,8 @@ function refrescarTasasPagos(){
   });
 }
 
-function opcionesTipoTDJ(actual="TASA DIAN"){
-  return TIPOS.map(x=>`<option value="${esc(x)}" ${upper(actual||"TASA DIAN")==upper(x)?"selected":""}>${esc(x)}</option>`).join("");
+function opcionesTipoTDJ(actual="TASA DIAN",o){
+  return tiposSoloSancion(TIPOS,o,actual).map(x=>`<option value="${esc(x)}" ${upper(actual||"TASA DIAN")==upper(x)?"selected":""}>${esc(x)}</option>`).join("");
 }
 function ordenarTitulosCronologicamente(){
   titulos.sort((a,b)=>String(a.fecha||"9999-12-31").localeCompare(String(b.fecha||"9999-12-31")) || Number(a._orden||0)-Number(b._orden||0));
@@ -315,7 +316,7 @@ function ordenarTitulosCronologicamente(){
 function validarTipo1419TDJ(tipo,o,pago,{esTitulo=false}={}){
   const fechas=(o?.vencimientos||[]).filter(v=>v.fecha&&Number(v.impuesto)>0).map(v=>fechaISO(v.fecha)||"");
   const errores=validarSeleccion1419({
-    tipo,fechasVencimiento:fechas,
+    tipo,fechasVencimiento:fechas,soloSancionSinCuota:beneficioSinCuota(o),
     fechaPresentacion:o?.fechaSancion||"",
     fechaPago:esTitulo?"":pago?.fecha||"",
     fechaTitulo:esTitulo?pago?.fecha||"":"",esTitulo
@@ -550,7 +551,7 @@ function renderPagosEn(sec,o){
   o.pagos.forEach((p,i)=>{
     const tr=document.createElement('tr');
     const tasa=tasaParaPagoTDJ(p);
-    tr.innerHTML=`<td class="numero-fila">${i+1}</td><td><input data-p="recibo" value="${esc(p.recibo||"")}" inputmode="numeric" placeholder="Nº RECIBO"></td><td>${campoFecha(`pago-${p.id}`,p.fecha)}</td><td><input data-p="valor" class="money" inputmode="numeric" value="${p.valor?dinero(p.valor):""}" placeholder="$ 0"></td><td><select data-p="tipo" tabindex="-1">${opcionesTipoTDJ(p.tipo||"TASA DIAN")}</select></td><td class="tasa-pago">${textoTasaPagoTDJ(p,o)}</td><td><input data-p="observacion" value="${esc(upper(p.observacion||""))}" placeholder="OBSERVACIÓN" tabindex="-1"></td><td><button class="peligro" data-pdel tabindex="-1">Eliminar</button></td>`;
+    tr.innerHTML=`<td class="numero-fila">${i+1}</td><td><input data-p="recibo" value="${esc(p.recibo||"")}" inputmode="numeric" placeholder="Nº RECIBO"></td><td>${campoFecha(`pago-${p.id}`,p.fecha)}</td><td><input data-p="valor" class="money" inputmode="numeric" value="${p.valor?dinero(p.valor):""}" placeholder="$ 0"></td><td><select data-p="tipo" tabindex="-1">${opcionesTipoTDJ(p.tipo||"TASA DIAN",o)}</select></td><td class="tasa-pago">${textoTasaPagoTDJ(p,o)}</td><td><input data-p="observacion" value="${esc(upper(p.observacion||""))}" placeholder="OBSERVACIÓN" tabindex="-1"></td><td><button class="peligro" data-pdel tabindex="-1">Eliminar</button></td>`;
     tr.querySelectorAll('[data-p]').forEach(el=>el.addEventListener('change',()=>{
       const k=el.dataset.p;
       invalidarResultadoTDJ();
@@ -779,6 +780,7 @@ function validarDatos(){
   sincronizarCapturaManualTDJ();
   sincronizarCapturaManualTDJ();
   for(const o of obligaciones){
+    o.cuotaImpuestoCapturada=o.vencimientos.some(v=>v.fecha||Number(v.impuesto||0)!==0);
     o.vencimientos=o.vencimientos.filter(v=>v.fecha&&(Number(v.impuesto)>0||(o.tieneSancion==="SI"&&Number(o.valorSancion||0)>0)));
     // CONCEPTO / IMPUESTO, AÑO GRAVABLE Y PERÍODO SON DATOS NO BLOQUEANTES.
     // El motor continúa con el proceso y conserva la información disponible.
@@ -868,7 +870,7 @@ function conceptoMotor(concepto){
 }
 function datosMotor(o,pagos,fechaCorte,opciones={}){
   const fechaSancion=o.fechaSancion||o.vencimientos[0]?.fecha||"";
-  return {__tdjContextoExplicito203:true,obligacionId:o.id,__tdjObligacionId:o.id,__tdjObligacionIndex:obligaciones.findIndex(x=>x.id===o.id),nit:$("nitGlobal").value.replace(/\D/g,""),razonSocial:upper($("razonGlobal").value),anio:Number(o.anio),concepto:conceptoMotor(o.concepto),periodo:o.periodo,tipoLiquidacion:upper(o.tipoLiquidacion||"PRIVADA"),fechaAutoAdmisorio:o.fechaAutoAdmisorio||"",fechaProvidenciaDefinitiva:o.fechaProvidenciaDefinitiva||"",fechaCorte:fechaCorte||hoyISO(),vencimientos:o.vencimientos,tieneSancion:o.tieneSancion,valorSancion:Number(o.valorSancion||0),fechaSancion,fechaPresentacionDeclaracion1419:fechaSancion,beneficioTributario:o.beneficioTributario||"NINGUNO",permitirBeneficioFueraVigencia:Boolean(opciones.permitirBeneficioFueraVigencia),pagos};
+  return {__tdjContextoExplicito203:true,obligacionId:o.id,__tdjObligacionId:o.id,__tdjObligacionIndex:obligaciones.findIndex(x=>x.id===o.id),nit:$("nitGlobal").value.replace(/\D/g,""),razonSocial:upper($("razonGlobal").value),anio:Number(o.anio),concepto:conceptoMotor(o.concepto),periodo:o.periodo,tipoLiquidacion:upper(o.tipoLiquidacion||"PRIVADA"),fechaAutoAdmisorio:o.fechaAutoAdmisorio||"",fechaProvidenciaDefinitiva:o.fechaProvidenciaDefinitiva||"",fechaCorte:fechaCorte||hoyISO(),vencimientos:o.vencimientos,cuotaImpuestoCapturada:o.cuotaImpuestoCapturada,tieneSancion:o.tieneSancion,valorSancion:Number(o.valorSancion||0),fechaSancion,fechaPresentacionDeclaracion1419:fechaSancion,beneficioTributario:o.beneficioTributario||"NINGUNO",permitirBeneficioFueraVigencia:Boolean(opciones.permitirBeneficioFueraVigencia),pagos};
 }
 function motorParaObligacion(o){
   return upper(o?.tipoLiquidacion||"PRIVADA")==="OFICIAL" && motorOficial ? motorOficial : motor;
@@ -1108,9 +1110,10 @@ function aplicarTitulos(observacionesBeneficio1419=[]){
         const todosAjustados=[...pagosBase,...anteriores,pagoActual];
         todosAjustados.sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))||Number(a.ordenInterno||0)-Number(b.ordenInterno||0)||Number(a.numero||0)-Number(b.numero||0));
 
-        const elegibilidadTasaTitulo=esTipoDecreto1419(tipoTasaObligacion)
-          ?validarTipo1419TDJ(tipoTasaObligacion,o,t,{esTitulo:true})
-          :[];
+        const elegibilidadTasaTitulo=[...(esTipoDecreto1419(tipoTasaObligacion)
+          ?validarTipo1419TDJ(tipoTasaObligacion,o,t,{esTitulo:true}) : []),
+          ...erroresBeneficioSoloSancion(o,pagoActual)];
+        if(beneficioSinCuota(o)&&elegibilidadTasaTitulo.length)throw new Error(elegibilidadTasaTitulo.join(" "));
         if(elegibilidadTasaTitulo.length){
           const aviso=`OBLIGACIÓN ${o.numero} — ${tipoTasaObligacion}: NO CUMPLE OTRAS CONDICIONES PARA EL TDJ ${t.tdj||t.numero} (${fechaVisible(t.fecha)}). ${elegibilidadTasaTitulo.join(" ")} Verifique los requisitos de la obligación.`;
           observacionesBeneficio1419.push(aviso);
