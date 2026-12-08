@@ -23,6 +23,28 @@ if(version.version==='16.33.303'){
  console.log('Nota de responsabilidad y recursos: revisión 303 autorizada, motores y datos intactos');
  process.exit(0);
 }
+if(version.version==='16.33.306'){
+ const base='f607525fe3877380bcef8886f2fecb9849560c28';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ const nuevo='js/beneficio-solo-sancion-306.js';
+ assert.equal(manifest.version,version.version);
+ assert.deepEqual(manifest.files.filter(f=>f!==nuevo),prior.files);
+ assert.equal(manifest.files.filter(f=>f===nuevo).length,1);
+ for(const file of manifest.files){
+  if(file===nuevo)continue;
+  const source=fs.readFileSync(file);
+  const before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(!file.startsWith('datos/')&&file!=='js/supabase-config.js',file+': datos protegidos');
+  const actual=source.toString('utf8');
+  const reconstruido=revertirVersiones286a299(actual,file);
+  assert.notEqual(reconstruido,actual,file+': revisión 306 exacta');
+  assert.equal(reconstruido,revertirVersiones286a299(before.toString('utf8'),file),file+': equivalente histórico exacto');
+ }
+ console.log('Alcance 306: cambios de solo sanción delimitados; datos y recursos anteriores conservados.');
+ process.exit(0);
+}
 if(version.version==='16.33.305'){
  const base='6b1388d7545901855e9993d2ba55f2b1299913ba';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
