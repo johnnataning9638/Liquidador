@@ -82,22 +82,22 @@
   ],
   "protected": {
     "js/actualizacion-sancion.js": "7f1a014970e1caf3debdb441ad6e1a113a2160e281eee7ab47e5286e30ebea39",
-    "js/app.js": "0fb70c7e8465119e2d75fc71d476e3a9783c4055f60cc4aa608d94295e4b4426",
+    "js/app.js": "532c6589565c590f9b3c4709bbdaba83be31c7609f542dba4698b2fb97b65a93",
     "js/calendario-tributario.js": "ad61817b907f4dd83206cba41a1ffdb8392a73ca233cd67879db5858c4fb4ee3",
-    "js/decreto-1419.js": "048cd31e60bb4742b2af201b3041a9736b4197c2375c0bf05c282653bd197c85",
+    "js/decreto-1419.js": "7fdcab7b941332b33ee5636b0be646230ed154a7ca5f277e0368cd2a95cd0237",
     "js/export-dian-tdj-control-16.33.178.js": "89d6dea548cc7eb5da27c9bb47d82bdeb8be99eb058d54675bcb802e9fc5c26d",
     "js/importador-excel.js": "07646b3a040312e2efe13e95ceab0643b703a5555c4f4eb7970ebc80a047c785",
     "js/importador-obligacion.js": "6d4e18e5b790d21ed5ea252ade93ad91fcae7d753c467e077ec3290dbc81672f",
     "js/importador.js": "787baa1e68f0d4e8c3377486f1c452e195d6e0ae7995250692498224308bc955",
-    "js/motor-liquidacion-base.js": "02c811bd63559e2e4c836d561d4f17d0e184ef01786d4a71834a31d1751dc94d",
-    "js/motor-liquidacion-oficial.js": "98797b755de4ea835477137b0942af9dc06911018f56d601bdc4b41b2f35f2d5",
-    "js/motor-liquidacion.js": "701d6963d7c64fe2af6f5f6a556248eca9a2866ccd687e0fdda3e29d144c89c4",
+    "js/motor-liquidacion-base.js": "958ba4b394b8d8776ce9101b81fa3f0e7fad2f35e5158957d5c275a199223256",
+    "js/motor-liquidacion-oficial.js": "6fdfaad31a00ea3c952b10720a6488c3da817a79d71e782e61f325686c01ada6",
+    "js/motor-liquidacion.js": "bcab1e0ae53c2e081a2f3feefa477c36bcb748d9e05c981191619e9865bc8f42",
     "js/motor-normativo-historico.js": "a9b985ddfbe85aa9a470769a39c0e2cc1ae5b07b4290ccc53a47d168c1f96044",
     "js/prioridad-tdj-v132.js": "3a8fda712cc0d4b145f2256bf0e44afae213e310aade155e1be88899c9169233",
     "js/prioridad-tdj.js": "9f430172543b0743197c44dcb758f0831a9ae5f14ed1549576821296f0765b97",
     "js/supabase-config.js": "d949cbcf5249a1407c8e69293ced4358d4d88844f19baf2446fb80c237ff7bca",
     "js/tdj-beneficio-contexto-16.33.194.js": "3ac01b1df2ed987e4c99539eaa594c164e628c20cee5913ba410197cc7dce2fb",
-    "js/tdj-core-16.33.143.js": "576b555d16dc035b75e1bb7c146b1dfb31e2e61400ac72160c1a4e215f9615e6",
+    "js/tdj-core-16.33.143.js": "ae2bcf8a3306b695af5ac821575ae3208c3710f8f7f3b2b127f22e2931a85b7c",
     "js/tdj-fecha-corte-sin-pagos-16.33.193.js": "35a2f0dd46278a79295dbc26fd26fcf40e70f635768385bf60d34117682ddef6",
     "js/tdj-fechas-dian-206.js": "513e08e55c88907bb92f7027d1bb33b8ec0d48c244ed18a7fd7de98f8e59af55",
     "js/tdj-import-beneficio-16.33.192.js": "90f263a692a9985a96de492b2331a61b06cbdceccf756b062fe6f0df008a1912",
@@ -106,26 +106,26 @@
     "js/tdj-obligacion-contexto-16.33.197.js": "814b361712a5533f3b254761c8d9ec761c23e10b4891b4e63adbfb8d5e8eaa83",
     "js/tdj-obligacion-identity-16.33.195.js": "e8071b851753d47d64bbd91432290ba9a9864ac2e836a60e5a4881a7e3089b44",
     "js/tdj-pdf-cierre-16.33.188.js": "91f7147a500367ee50b3a3845c33b0d0e8e07d3544e79ae903b896a005d4f228",
-    "js/tdj-pdf-cierre-16.33.189.js": "24ad6845c6dbfd4fb85124143c59bd74ee86eb0fe6a4be3944a0044cb41ca21b",
+    "js/tdj-pdf-cierre-16.33.189.js": "7cb321457fdd1e50ce0c86b818ca0d6c8a11014d3317dca9c321dbb458fe3087",
     "js/tdj-pegado-unico-209.js": "509e5f88e4fb47133ce59966c829cfe8254875f27092985fce735cc5d3f06053",
     "js/tdj-prioridad-203.js": "5b4394a448498e192ad4bf806012175f5296535071264c4749147d921481c91d",
     "js/tdj-secuencia-guard-16.33.185.js": "cc2e81461bf674433c8cc4be005fe0ac7c7d441880dd613e7791283f933649e1",
-    "js/tdj-tasa-bridge-16.33.174.js": "10160298aa8227ec3677a0ca064699fd03dd565f5e5bf50fdb9b2241607f81d8",
+    "js/tdj-tasa-bridge-16.33.174.js": "a820c550e2b539918be03ed7fc7cb9817f00a88c1bf3b06399865a7043b79b15",
     "js/tdj-tasa-vista-207.js": "0e0bf240844b7943f8a6008b5b7bed493b5a38aa7a7ecf82700086602774fc32",
     "js/tdj-tasas-203.js": "47dc793da713544b70c30ba5c42416539059ffd12c7fe3bbe6b41463a87c4cc5",
-    "js/tdj-visual-beneficios.js": "5f14fdf704c1a72ac2c352fd4e4e047f046bb9139a88c2abb58b4441b8fb0360",
+    "js/tdj-visual-beneficios.js": "256ca560bb0062df3f2076b3d8cddf73c3bcbe7ae46f3329e2693042bb641681",
     "js/utilidades.js": "2dd81359c5962e39c9936084a707f532426ad6143efe41a7ff8c77baf4d4d3bf"
   },
   "notes": "Sufijos históricos identifican capas activas. Cambios de cálculo autorizados delimitados por pruebas de alcance y conservación.",
   "authorizedPresentationChanges": {
     "js/app.js": {
       "baselineHash": "d4dfeae9b52c795081c0dde7f0053a8ccd9aaf6326350367e3239c26e9205436",
-      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.306: ocultar avisos de calendario y versionado",
+      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado",
       "previousReleaseHash": "98b06ed07420c468afcc2c56d2146251e5e2e57218a4b0c0791361bd03979d6d"
     },
     "js/tdj-core-16.33.143.js": {
       "baselineHash": "7ff00afcf2b554545da639987031ad31ce4e45cdd19978d893c9c9601e966336",
-      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.306: solo caché",
+      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: solo caché",
       "previousReleaseHash": "2e90d2414b598d24b97cfea5a54a5f53193a0f57759ef149e872cb155d3608bf"
     },
     "js/tdj-pegado-unico-209.js": {
@@ -138,8 +138,8 @@
     },
     "js/tdj-visual-beneficios.js": {
       "baselineHash": "7335afacead8672878eedaba3e1b5907e23aaa32db0421a194f51208f12cbc9e",
-      "reason": "16.33.268: Ley 2155 art45 y art48, versión visible, integridad con reversión trazable",
-      "previousReleaseHash": "441458d0f737529f88f4454588f9892532d40eabcad5c786d79488457055b015"
+      "reason": "16.33.268: Ley 2155 art45 y art48, versión visible, integridad con reversión trazable; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.",
+      "previousReleaseHash": "5f14fdf704c1a72ac2c352fd4e4e047f046bb9139a88c2abb58b4441b8fb0360"
     },
     "js/tdj-pdf-cierre-16.33.188.js": {
       "baselineHash": "d7a61a5fe04ebb370f0067516db939daa4018553440a56e0389c2fec7165c51c",
@@ -148,8 +148,8 @@
     },
     "js/tdj-pdf-cierre-16.33.189.js": {
       "baselineHash": "81201dabb9997d5221f6556bf2569d5ca11c5066e6bce3b3d68e642f87f848f8",
-      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.306: solo caché",
-      "previousReleaseHash": "08f49029c20d6486785ece68e6dab381a631f06591adf50f04a2e74babe87e2b"
+      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.",
+      "previousReleaseHash": "24ad6845c6dbfd4fb85124143c59bd74ee86eb0fe6a4be3944a0044cb41ca21b"
     },
     "js/importador.js": {
       "baselineHash": "33bb0580f7bdb8ecd6afcda22821aefca9fc080dcd57519665a4da811fecb38a",
@@ -160,33 +160,43 @@
       "baselineHash": "9a085bb621d05eb40c071d139134678e72980eed44ce1929ccb3aac9483fe926",
       "reason": "16.33.267: contexto de vencimiento y pago para IBC+2 automático; cálculo por cuota y vistas coherentes, cambios reversibles",
       "previousReleaseHash": "9a085bb621d05eb40c071d139134678e72980eed44ce1929ccb3aac9483fe926"
+    },
+    "js/decreto-1419.js": {
+      "baselineHash": "048cd31e60bb4742b2af201b3041a9736b4197c2375c0bf05c282653bd197c85",
+      "reason": "16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.",
+      "previousReleaseHash": "048cd31e60bb4742b2af201b3041a9736b4197c2375c0bf05c282653bd197c85"
+    },
+    "js/tdj-tasa-bridge-16.33.174.js": {
+      "baselineHash": "10160298aa8227ec3677a0ca064699fd03dd565f5e5bf50fdb9b2241607f81d8",
+      "reason": "16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.",
+      "previousReleaseHash": "10160298aa8227ec3677a0ca064699fd03dd565f5e5bf50fdb9b2241607f81d8"
     }
   },
   "authorizedCalculationChanges": {
     "js/motor-liquidacion.js": {
       "baselineHash": "601604752e4ba8840c5c8d5840a4f1f07da7b47b75db49d22ac99daad76b11fe",
-      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.306: solo caché",
-      "previousReleaseHash": "615e23f4f7930b0ca935d6ecc5fb428a53c457daed066bac3a761293042183b6"
+      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.",
+      "previousReleaseHash": "701d6963d7c64fe2af6f5f6a556248eca9a2866ccd687e0fdda3e29d144c89c4"
     },
     "js/motor-liquidacion-base.js": {
       "baselineHash": "0dd491fad6a30104d15b26dc2d218256325294b427aab9307fc51d45e23c3ff5",
-      "reason": "2026-11-05: habilitar imputación proporcional de sanción en pagos posteriores al vencimiento de cuotas ordinarias (1-3), incluso anteriores a presentación; rama SIMPLE (4-6) y reglas de actualización intactas; 16.33.301: proporcionalidad anticipada privada ordinaria exclusivamente; 16.33.304: preservar saldo exclusivo de sanción sin nueva actualización anual",
-      "previousReleaseHash": "ede2c9449916d215c1671494b5e42935f929fbffd7321429bc5783d6b7def2fe"
+      "reason": "2026-11-05: habilitar imputación proporcional de sanción en pagos posteriores al vencimiento de cuotas ordinarias (1-3), incluso anteriores a presentación; rama SIMPLE (4-6) y reglas de actualización intactas; 16.33.301: proporcionalidad anticipada privada ordinaria exclusivamente; 16.33.304: preservar saldo exclusivo de sanción sin nueva actualización anual; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.",
+      "previousReleaseHash": "02c811bd63559e2e4c836d561d4f17d0e184ef01786d4a71834a31d1751dc94d"
     },
     "js/motor-liquidacion-oficial.js": {
       "baselineHash": "7d6d51053cd4fc89c6d89253e499269f85750b9156dcce4a724763831ae6035a",
-      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.304: preservar saldo exclusivo de sanción sin nueva actualización anual; 16.33.306: solo caché",
-      "previousReleaseHash": "9a4eab14ed1a8d368ae2078996c67acec0b011b140c2ca8689edf1104941c03d"
+      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.304: preservar saldo exclusivo de sanción sin nueva actualización anual; 16.33.305: solo caché; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.",
+      "previousReleaseHash": "98797b755de4ea835477137b0942af9dc06911018f56d601bdc4b41b2f35f2d5"
     },
     "js/app.js": {
       "baselineHash": "d4dfeae9b52c795081c0dde7f0053a8ccd9aaf6326350367e3239c26e9205436",
-      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.306: ocultar avisos de calendario y versionado",
-      "previousReleaseHash": "98b06ed07420c468afcc2c56d2146251e5e2e57218a4b0c0791361bd03979d6d"
+      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.",
+      "previousReleaseHash": "0fb70c7e8465119e2d75fc71d476e3a9783c4055f60cc4aa608d94295e4b4426"
     },
     "js/tdj-core-16.33.143.js": {
       "baselineHash": "7ff00afcf2b554545da639987031ad31ce4e45cdd19978d893c9c9601e966336",
-      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.306: solo caché",
-      "previousReleaseHash": "2e90d2414b598d24b97cfea5a54a5f53193a0f57759ef149e872cb155d3608bf"
+      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.",
+      "previousReleaseHash": "576b555d16dc035b75e1bb7c146b1dfb31e2e61400ac72160c1a4e215f9615e6"
     }
   }
 }
