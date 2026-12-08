@@ -17,7 +17,7 @@ const run=(attrs,support,details=[])=>{
  const values={};
  const ctx={
   gridItem:(label,value)=>{values[label]=value;return '';},
-  uniq:a=>[...new Set(a)],esc:String,moneyFmt:String,dateText:String,note:()=>'',
+  clean:v=>String(v??"").trim(),uniq:a=>[...new Set(a)],esc:String,moneyFmt:String,dateText:String,note:()=>'',
   sectionPage:(doc,title,body)=>({title,body}),
  };
  vm.runInNewContext(extract('resumenLiquidacion','resumenPagos')+';this.run=resumenLiquidacion;',ctx);
@@ -26,7 +26,7 @@ const run=(attrs,support,details=[])=>{
  assert.ok(result.body.includes('RESUMEN DE ACTUALIZACIONES DE SANCIÓN'));
  return values;
 };
-const detail={clave:'RENTA|2025|1',saldoTotal:8220000,sancionSaldo:0,excedentePago:0,intereses:470000,actualizaciones:[],reducciones:[],article:{querySelectorAll:()=>[]}};
+const detail={clave:'RENTA|2025|1',valorPago:1000000,saldoTotal:8220000,sancionSaldo:0,excedentePago:0,intereses:470000,actualizaciones:[],reducciones:[],article:{querySelectorAll:()=>[]}};
 let values=run({'data-saldo-obligaciones':'7801000','data-saldo-sancion':'668000'},{},[detail]);
 assert.equal(values['SALDO TOTAL FINAL'],7801000);
 assert.equal(values['SANCIÓN FINAL'],668000);

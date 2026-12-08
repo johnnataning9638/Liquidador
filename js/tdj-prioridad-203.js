@@ -1,7 +1,7 @@
 // Orquestación exclusiva TDJ. Cada simulación es independiente, sin cursor global.
 // No cambia las fórmulas ni la proporcionalidad del motor compartido con DIAN.
 export {ordenarMovimientosCronologicos} from './prioridad-tdj.js?v=16.33.161';
-import {beneficioSinCuota} from './beneficio-solo-sancion-306.js?v=16.33.309';
+import {beneficioSinCuota} from './beneficio-solo-sancion-306.js?v=16.33.310';
 const esTDJ=p=>p?.esTDJ===true||Boolean(String(p?.tdj||'').trim());
 export function ajustarTDJParaPagosPosteriores(motor,datos,{soloTDJId}={}){
   const pagos=(datos.pagos||[]).map(p=>({...p}));

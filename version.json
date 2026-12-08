@@ -1,7 +1,7 @@
 {
-  "version": "16.33.309",
-  "previousVersion": "16.33.308",
-  "baseCommit": "79030db12c4f826e11bdd7bab85538493c2bc90d",
+  "version": "16.33.310",
+  "previousVersion": "16.33.309",
+  "baseCommit": "8b9676d8202788d4dae0fd1464dcbc0cc2841b57",
   "date": "2026-12-08",
-  "change": "Evitar que la simulación de un título se valide como pago en solo sanción"
+  "change": "Separar excedentes de pagos y títulos en los PDF individual y múltiple"
 }
