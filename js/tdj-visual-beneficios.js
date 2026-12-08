@@ -1,4 +1,4 @@
-import {datosSoloSancionTarjeta, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.307";
+import {datosSoloSancionTarjeta, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.308";
 import {tasaArt45Reducida2021} from "./ley2155-art45-vista.js?v=16.33.281";
 import {favorabilidadAutomatica} from "./favorabilidad-2010.js?v=16.33.268";
 import {TIPO_688_50,tasaIBC68850} from "./decreto-688-50.js?v=16.33.266";

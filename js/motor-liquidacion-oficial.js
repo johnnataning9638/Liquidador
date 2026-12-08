@@ -1,6 +1,6 @@
-import {beneficioSinCuota, esArt3_0240} from "./beneficio-solo-sancion-306.js?v=16.33.307";
+import {beneficioSinCuota, esArt3_0240} from "./beneficio-solo-sancion-306.js?v=16.33.308";
 import {fechaISO,roundMil,diasEntre} from "./utilidades.js?v=16.33.122";
-import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.307";
+import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.308";
 import {requiereProyeccionBeneficio,calcularConProyeccionesBeneficio} from './proyeccion-beneficio-276.js?v=16.33.277';
 
 /**
@@ -262,10 +262,9 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
             && pago.fecha>=fechaSancionReal
           );
 
-      // Solo sanción, sin cuota capturada: el pago ordinario previo también reduce
-      // el saldo. Los títulos y la elegibilidad de beneficios conservan su regla.
+      // Sin cuota de impuesto, los pagos y títulos previos también abonan a la
+      // sanción. No altera la elegibilidad ni las fechas de los beneficios.
       const abonoPrevioSoloSancion=pago.fecha<fechaSancionReal
-        && !pago.esTDJ && !String(pago.tdj||"").trim()
         && saldosVto.length===0 && beneficioSinCuota(datos);
 
       if((!articulo10Seleccionado||beneficioSinCuota(datos))&&saldoSancion>0&&fechaFirmezaSancion&&pago.fecha>fechaFirmezaSancion){

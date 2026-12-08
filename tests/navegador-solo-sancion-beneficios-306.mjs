@@ -40,6 +40,7 @@ for(const modo of ['PRIVADA','OFICIAL','TDJ','TDJ OFICIAL']){
  if(modo==='TDJ')casos.push([ART4_OMISA_0240,'13/03/2026','13/03/2026',9900000,true],[TIPO_1419.ART9,'10/08/2026','17/09/2026',1400000,true]);
  if(modo==='TDJ OFICIAL')casos.length=0;
  casos.push(['TASA DIAN','17/09/2026','07/07/2026',25033000,false,25413000,380000]);
+ casos.push(['TASA DIAN','18/09/2026','18/07/2026',18413000,true,25413000,7000000]);
  for(const [tipo,sancion,pago,saldo,esTitulo,valorSancion=10000000,valorPago=100000] of casos){
   const k=s=>tdj?'[data-k="'+s+'"]':'#'+s;
   dialogs.length=0;
@@ -56,16 +57,17 @@ for(const modo of ['PRIVADA','OFICIAL','TDJ','TDJ OFICIAL']){
   }
   assert.equal(await l(tdj?'.cuotas-mini .fecha-campo':'.fecha-vto').inputValue(),'');
   assert.equal(await l('[data-v="impuesto"]').inputValue(),'');
-  if(esTitulo){
+  if(esTitulo&&tdj){
     await l('[data-tab="titulos"]').click();
     await l('#btnAgregarTitulo').click();
     await set('#tablaTitulos [data-t="tdj"]','306000001');
     await set('#tablaTitulos .fecha-campo',pago);
-    await set('#tablaTitulos [data-t="valor"]','100000');
+    await set('#tablaTitulos [data-t="valor"]',String(valorPago));
     await l('#tablaTitulos .tdj-beneficio-select').selectOption(tipo);
   }else{
   await l('[data-tab="pagos"]').click();
   if(!await p.locator(tdj?'.pagos-mini tbody tr':'#tablaPagos tbody tr').count())await l(tdj?'[data-action="agregar-pago"]':'#btnAgregarPago').click();
+  if(esTitulo)await set('[data-k="tdj"]','308000001');
   await set(tdj?'.pagos-mini .fecha-campo':'.fecha-pago',pago);
   await set(tdj?'[data-p="valor"]':'[data-k="valor"]',String(valorPago));
   await l(tdj?'[data-p="tipo"]':'[data-k="tipo"]').selectOption(tipo);

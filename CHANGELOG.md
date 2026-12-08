@@ -1,3 +1,7 @@
+## 16.33.308 · 2026-12-08
+
+- Abona títulos anteriores a la fecha de sanción cuando no hay cuota de impuesto. Conserva la prioridad de pagos, las fórmulas de actualización y los requisitos de beneficios.
+
 ## 16.33.307
 
 - Abona los pagos anteriores a la fecha de sanción cuando no hay cuota de impuesto. Individual y múltiple, privada y oficial; sin cambiar títulos, validación de beneficios ni la fórmula de actualización.
