@@ -36,7 +36,8 @@ export function validarSeleccion1419({
   fechaPresentacion = "",
   fechaPago = "",
   fechaTitulo = "",
-  esTitulo = false
+  esTitulo = false,
+  soloSancionSinCuota = false
 } = {}) {
   if (!esTipoDecreto1419(tipo)) return [];
   const errores = [];
@@ -44,14 +45,17 @@ export function validarSeleccion1419({
   const tieneVencidaAlCorte = vencimientos.some(f => f <= DECRETO_1419.fechaCorteObligacion);
   const todasVencidasAlCorte = vencimientos.length > 0 && vencimientos.every(f => f <= DECRETO_1419.fechaCorteObligacion);
 
-  if ((esArticulo9_1419(tipo) || esArticulo10Omiso1419(tipo)) && !tieneVencidaAlCorte) {
+  if (!soloSancionSinCuota && (esArticulo9_1419(tipo) || esArticulo10Omiso1419(tipo)) && !tieneVencidaAlCorte) {
     errores.push("La obligación no tiene vencimiento en mora al 10/08/2026.");
   }
-  if (esArticulo10Omiso1419(tipo) && !todasVencidasAlCorte) {
+  if (!soloSancionSinCuota && esArticulo10Omiso1419(tipo) && !todasVencidasAlCorte) {
     errores.push("Para el artículo 10, la fecha de vencimiento para declarar debe ser el 10/08/2026 o anterior.");
   }
 
   if (esArticulo9_1419(tipo)) {
+    if (soloSancionSinCuota && (!fechaPresentacion || fechaPresentacion > DECRETO_1419.fechaCorteObligacion)) {
+      errores.push("Para el artículo 9 la sanción debe estar en mora al 10/08/2026.");
+    }
     if (esTitulo) {
       if (!fechaTitulo) errores.push("Registre la fecha de constitución del título.");
       else if (fechaTitulo >= DECRETO_1419.fechaCorteTituloExclusiva) {

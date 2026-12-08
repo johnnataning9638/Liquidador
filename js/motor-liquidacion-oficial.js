@@ -1,5 +1,6 @@
+import {beneficioSinCuota, esArt3_0240} from "./beneficio-solo-sancion-306.js?v=16.33.306";
 import {fechaISO,roundMil,diasEntre} from "./utilidades.js?v=16.33.122";
-import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.305";
+import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.306";
 import {requiereProyeccionBeneficio,calcularConProyeccionesBeneficio} from './proyeccion-beneficio-276.js?v=16.33.277';
 
 /**
@@ -261,7 +262,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
             && pago.fecha>=fechaSancionReal
           );
 
-      if(!articulo10Seleccionado&&saldoSancion>0&&fechaFirmezaSancion&&pago.fecha>fechaFirmezaSancion){
+      if((!articulo10Seleccionado||beneficioSinCuota(datos))&&saldoSancion>0&&fechaFirmezaSancion&&pago.fecha>fechaFirmezaSancion){
         const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,pago.fecha,{aniosAplicados:[...aniosActualizacionSancionAplicados]});
         if((saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))&&act.valor>saldoSancion)saldoSancion=act.valor;
         if(act.tramos?.length){
@@ -276,6 +277,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
 
       if(sancionHabilitadaPorFecha&&!primerBeneficio1419Usado&&especial.reduceSancion&&
          (String(pago.tipo||"").toUpperCase().includes("DECRETO 1419") ||
+          (beneficioSinCuota(datos)&&esArt3_0240(pago.tipo)) ||
           String(pago.tipo||"").toUpperCase().includes("ART. 45 LEY 2155"))&&saldoSancion>0){
         const esArt45=String(pago.tipo||"").toUpperCase().includes("ART. 45 LEY 2155");
         const anioMinima=esArt45?2021:(Number(fechaSancion.slice(0,4))||Number(datos.anio||0));
@@ -434,7 +436,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       const corte=calcularInteresesAntesPago({fecha:fechaCorte,valor:0,tipo:"TASA DIAN"});
       saldoIntereses=roundMil(corte.liquidado);
       const actualizacion={aplicada:false,fechaCorte,tramos:[],actualizacionTotal:0,saldoAntes:roundMil(saldoSancion),saldoDespues:roundMil(saldoSancion)};
-      if(saldoSancion>0&&fechaFirmezaSancion&&fechaCorte>fechaFirmezaSancion&&!articulo10Seleccionado){
+      if(saldoSancion>0&&fechaFirmezaSancion&&fechaCorte>fechaFirmezaSancion&&(!articulo10Seleccionado||beneficioSinCuota(datos))){
         const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,fechaCorte,{aniosAplicados:[...aniosActualizacionSancionAplicados]});
         if(saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))saldoSancion=act.valor;
         for(const t of act.tramos||[])if(t.aplicado)aniosActualizacionSancionAplicados.add(Number(t.anio));

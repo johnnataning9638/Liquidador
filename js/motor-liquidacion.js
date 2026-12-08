@@ -1,4 +1,5 @@
-import {MotorLiquidacion as MotorLiquidacionBase} from "./motor-liquidacion-base.js?v=16.33.305";
+import {beneficioSinCuota} from "./beneficio-solo-sancion-306.js?v=16.33.306";
+import {MotorLiquidacion as MotorLiquidacionBase} from "./motor-liquidacion-base.js?v=16.33.306";
 import {requiereProyeccionBeneficio,calcularConProyeccionesBeneficio} from './proyeccion-beneficio-276.js?v=16.33.277';
 
 const iso=v=>String(v||"").slice(0,10);
@@ -81,7 +82,7 @@ export class MotorLiquidacion extends MotorLiquidacionBase{
       const fechaVto=iso(v?.fecha||v?.fechaVto);
       return fechaVto&&iso(pagoActual?.fecha)>fechaVto&&n(v?.impuesto??v?.valor)>0;
     });
-    if(esArt4Ordinario&&!pagoPosteriorCuota){
+    if(esArt4Ordinario&&!pagoPosteriorCuota&&!beneficioSinCuota(datos)){
       return super.aplicarProporcionalidad(pago,{...deuda,sancion:0});
     }
 

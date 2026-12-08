@@ -1,3 +1,7 @@
+## 16.33.306 · 2026-12-08
+
+- Habilita beneficios 1419 y 0240 para obligaciones con solo sanción y cuota en blanco. El funcionario verifica y elige mora, omisa o corrección. Conserva la actualización de sanción y el tratamiento con impuesto.
+
 ## 16.33.305 — 2026-12-06
 - DIAN individual: ocultar avisos informativos del calendario cuando no haya fecha disponible; conservar consulta válida, fechas importadas, validaciones, motores y TDJ. Reversión: 6b1388d.
 
