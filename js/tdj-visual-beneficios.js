@@ -1,4 +1,5 @@
-import {datosSoloSancionTarjeta, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.311";
+import {textoValorConfirmado} from "./operaciones-valores.js?v=16.33.313";
+import {datosSoloSancionTarjeta, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.313";
 import {tasaArt45Reducida2021} from "./ley2155-art45-vista.js?v=16.33.281";
 import {favorabilidadAutomatica} from "./favorabilidad-2010.js?v=16.33.268";
 import {TIPO_688_50,tasaIBC68850} from "./decreto-688-50.js?v=16.33.266";
@@ -178,8 +179,8 @@ import {referenciaTimTDJ,filaTimVisualTDJ} from './tdj-tasa-vista-207.js?v=16.33
       box.title="TDJ fuera de ventanas Decreto 1419: hasta 09/08/2026 o 17/09/2026–19/11/2026. Se aplica TASA DIAN.";
     }
     const card=obtenerObligaciones()[index];
-    const vencimientos=[...(card?.querySelectorAll('.cuotas-mini tbody tr')||[])].map(tr=>({fecha:fechaISOVisual(tr.querySelector('.fecha-campo')?.value),impuesto:Number(String(tr.querySelector('[data-v="impuesto"]')?.value||'').replace(/[^0-9-]/g,''))}));
-    const contexto={vencimientos,valorPago:Number(String(fila?.querySelector('[data-t="valor"]')?.value||'').replace(/[^0-9-]/g,''))};
+    const vencimientos=[...(card?.querySelectorAll('.cuotas-mini tbody tr')||[])].map(tr=>({fecha:fechaISOVisual(tr.querySelector('.fecha-campo')?.value),impuesto:Number(String(textoValorConfirmado(tr.querySelector('[data-v="impuesto"]'))).replace(/[^0-9-]/g,''))}));
+    const contexto={vencimientos,valorPago:Number(String(textoValorConfirmado(fila?.querySelector('[data-t="valor"]'))).replace(/[^0-9-]/g,''))};
     const tasa=tasaPorFechaLocal(fecha,tipo,contexto);
     if(tipo==="ART. 45 LEY 2155"&&tasa==null){
       box.textContent=fecha?"TASA ART. 45: FUERA DE TABLA":"TASA ART. 45: INGRESE FECHA TDJ";

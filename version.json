@@ -1,7 +1,7 @@
 {
-  "version": "16.33.312",
-  "previousVersion": "16.33.311",
-  "baseCommit": "016824d90cccf87299dbe5f65a7147288b1d64cc",
+  "version": "16.33.313",
+  "previousVersion": "16.33.312",
+  "baseCommit": "f4e6d0041cde69f9946a49a7c29ce8968c6ca4ce",
   "date": "2026-12-09",
-  "change": "Resolver operaciones aritméticas al confirmar cuotas, pagos y títulos de ambos módulos"
+  "change": "Editar operaciones confirmadas al volver al importe e incluir el valor de sanción"
 }

@@ -1,5 +1,5 @@
 {
-  "version": "16.33.312",
+  "version": "16.33.313",
   "files": [
     "beneficios.css",
     "datos/beneficios.json",
@@ -83,7 +83,7 @@
   ],
   "protected": {
     "js/actualizacion-sancion.js": "7f1a014970e1caf3debdb441ad6e1a113a2160e281eee7ab47e5286e30ebea39",
-    "js/app.js": "cdd801bc1ee9d79c8cc50ed7dbc77a0de39f3607477bdfdb2e8b3f64047b9636",
+    "js/app.js": "448851e9366038dbe57a28165ef19eb3c6fd175f18162fd8bd2b7fc146359a3a",
     "js/calendario-tributario.js": "ad61817b907f4dd83206cba41a1ffdb8392a73ca233cd67879db5858c4fb4ee3",
     "js/decreto-1419.js": "7fdcab7b941332b33ee5636b0be646230ed154a7ca5f277e0368cd2a95cd0237",
     "js/export-dian-tdj-control-16.33.178.js": "89d6dea548cc7eb5da27c9bb47d82bdeb8be99eb058d54675bcb802e9fc5c26d",
@@ -98,10 +98,10 @@
     "js/prioridad-tdj.js": "9f430172543b0743197c44dcb758f0831a9ae5f14ed1549576821296f0765b97",
     "js/supabase-config.js": "d949cbcf5249a1407c8e69293ced4358d4d88844f19baf2446fb80c237ff7bca",
     "js/tdj-beneficio-contexto-16.33.194.js": "3ac01b1df2ed987e4c99539eaa594c164e628c20cee5913ba410197cc7dce2fb",
-    "js/tdj-core-16.33.143.js": "80ef92459d4c7fc57786e2bc804af286d9fb23a82270a22a3e4481bbc31987b1",
+    "js/tdj-core-16.33.143.js": "a9a438379878a2ea90baa53a5e52b4fb6bcde510a02cd3e249b77999214a03e0",
     "js/tdj-fecha-corte-sin-pagos-16.33.193.js": "35a2f0dd46278a79295dbc26fd26fcf40e70f635768385bf60d34117682ddef6",
     "js/tdj-fechas-dian-206.js": "513e08e55c88907bb92f7027d1bb33b8ec0d48c244ed18a7fd7de98f8e59af55",
-    "js/tdj-import-beneficio-16.33.192.js": "90f263a692a9985a96de492b2331a61b06cbdceccf756b062fe6f0df008a1912",
+    "js/tdj-import-beneficio-16.33.192.js": "ef11c318468cf4c46e6d6e2593f086f43fcd006f1fc648ff78ba09032be9b3a8",
     "js/tdj-importador.js": "28aa1cb797abadf39b98e078a5f5adfba774570630d24197213dffe1f9462e4b",
     "js/tdj-obligacion-contexto-16.33.196.js": "95153e69db47d038693c4ff02f584cd6611c62c0a08b90e2dd21dbc891f76689",
     "js/tdj-obligacion-contexto-16.33.197.js": "814b361712a5533f3b254761c8d9ec761c23e10b4891b4e63adbfb8d5e8eaa83",
@@ -111,23 +111,23 @@
     "js/tdj-pegado-unico-209.js": "509e5f88e4fb47133ce59966c829cfe8254875f27092985fce735cc5d3f06053",
     "js/tdj-prioridad-203.js": "279c0ae49ad78ffc03cb698627bd672f837459d859b8fdc8a6908be6235aa950",
     "js/tdj-secuencia-guard-16.33.185.js": "cc2e81461bf674433c8cc4be005fe0ac7c7d441880dd613e7791283f933649e1",
-    "js/tdj-tasa-bridge-16.33.174.js": "aebce5d8aa13a0777b7e59061b768c5b4b3df7ca72849774486a5c2eb4008b1e",
+    "js/tdj-tasa-bridge-16.33.174.js": "561d7a1be6e3b8825f470d45121ead07f5ece1904078a27e827a79dfaba4dfca",
     "js/tdj-tasa-vista-207.js": "0e0bf240844b7943f8a6008b5b7bed493b5a38aa7a7ecf82700086602774fc32",
     "js/tdj-tasas-203.js": "47dc793da713544b70c30ba5c42416539059ffd12c7fe3bbe6b41463a87c4cc5",
-    "js/tdj-visual-beneficios.js": "8514736ff477ab2dad1143f78afdf3a32f59a84de7e34f9a03fc75e9865627c4",
+    "js/tdj-visual-beneficios.js": "1f4de772c212d436cab69bb2a533d9703119258cbc419ee1bbac20ca9ccfc73b",
     "js/utilidades.js": "2dd81359c5962e39c9936084a707f532426ad6143efe41a7ff8c77baf4d4d3bf"
   },
   "notes": "Sufijos históricos identifican capas activas. Cambios de cálculo autorizados delimitados por pruebas de alcance y conservación.",
   "authorizedPresentationChanges": {
     "js/app.js": {
       "baselineHash": "d4dfeae9b52c795081c0dde7f0053a8ccd9aaf6326350367e3239c26e9205436",
-      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: consolidación de excedentes exclusiva del PDF; 16.33.311: solo título de ventana del PDF individual y referencias de caché. 16.33.312: operaciones de captura delimitadas a los campos de valor.",
-      "previousReleaseHash": "02ba5d40af45b6500f99e01e3885d6ecc5cd013f3907423811294cef6d55cf77"
+      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: consolidación de excedentes exclusiva del PDF; 16.33.311: solo título de ventana del PDF individual y referencias de caché. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación.",
+      "previousReleaseHash": "cdd801bc1ee9d79c8cc50ed7dbc77a0de39f3607477bdfdb2e8b3f64047b9636"
     },
     "js/tdj-core-16.33.143.js": {
       "baselineHash": "7ff00afcf2b554545da639987031ad31ce4e45cdd19978d893c9c9601e966336",
-      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.307: pagos anteriores y modo oficial múltiple únicamente sin cuota de impuesto.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: solo título de ventana del PDF múltiple. 16.33.312: operaciones de captura delimitadas a los campos de valor.",
-      "previousReleaseHash": "2476ded5f1700a9ce96e8c181978fed9929003f48b7f6a679de7158e8e1c7048"
+      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.307: pagos anteriores y modo oficial múltiple únicamente sin cuota de impuesto.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: solo título de ventana del PDF múltiple. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación.",
+      "previousReleaseHash": "80ef92459d4c7fc57786e2bc804af286d9fb23a82270a22a3e4481bbc31987b1"
     },
     "js/tdj-pegado-unico-209.js": {
       "baselineHash": "f2633e7de992c4825ed13d0b7dbfbdedbcd036584652829b35f0182b488db785",
@@ -139,8 +139,8 @@
     },
     "js/tdj-visual-beneficios.js": {
       "baselineHash": "7335afacead8672878eedaba3e1b5907e23aaa32db0421a194f51208f12cbc9e",
-      "reason": "16.33.268: Ley 2155 art45 y art48, versión visible, integridad con reversión trazable; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: referencias de caché.",
-      "previousReleaseHash": "1a730e1ec20cb25117dd5b35dfc4203e1e578ed34a4ef99538d90c11a3b88f0c"
+      "reason": "16.33.268: Ley 2155 art45 y art48, versión visible, integridad con reversión trazable; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: referencias de caché. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación.",
+      "previousReleaseHash": "8514736ff477ab2dad1143f78afdf3a32f59a84de7e34f9a03fc75e9865627c4"
     },
     "js/tdj-pdf-cierre-16.33.188.js": {
       "baselineHash": "d7a61a5fe04ebb370f0067516db939daa4018553440a56e0389c2fec7165c51c",
@@ -169,8 +169,13 @@
     },
     "js/tdj-tasa-bridge-16.33.174.js": {
       "baselineHash": "10160298aa8227ec3677a0ca064699fd03dd565f5e5bf50fdb9b2241607f81d8",
-      "reason": "16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: referencias de caché.",
-      "previousReleaseHash": "da10b7da0d5512b9b3abc8f25d942b304993cee33476f01aeb9a5426881a70f2"
+      "reason": "16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: referencias de caché. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación.",
+      "previousReleaseHash": "aebce5d8aa13a0777b7e59061b768c5b4b3df7ca72849774486a5c2eb4008b1e"
+    },
+    "js/tdj-import-beneficio-16.33.192.js": {
+      "baselineHash": "90f263a692a9985a96de492b2331a61b06cbdceccf756b062fe6f0df008a1912",
+      "previousReleaseHash": "90f263a692a9985a96de492b2331a61b06cbdceccf756b062fe6f0df008a1912",
+      "reason": "16.33.313: leer el importe confirmado del campo de pago sin alterar la lógica de fecha de referencia."
     }
   },
   "authorizedCalculationChanges": {
@@ -191,13 +196,13 @@
     },
     "js/app.js": {
       "baselineHash": "d4dfeae9b52c795081c0dde7f0053a8ccd9aaf6326350367e3239c26e9205436",
-      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: consolidación de excedentes exclusiva del PDF; 16.33.311: referencias de caché. 16.33.312: operaciones de captura delimitadas a los campos de valor.",
-      "previousReleaseHash": "02ba5d40af45b6500f99e01e3885d6ecc5cd013f3907423811294cef6d55cf77"
+      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: consolidación de excedentes exclusiva del PDF; 16.33.311: referencias de caché. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación.",
+      "previousReleaseHash": "cdd801bc1ee9d79c8cc50ed7dbc77a0de39f3607477bdfdb2e8b3f64047b9636"
     },
     "js/tdj-core-16.33.143.js": {
       "baselineHash": "7ff00afcf2b554545da639987031ad31ce4e45cdd19978d893c9c9601e966336",
-      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: pagos anteriores y modo oficial múltiple únicamente sin cuota de impuesto.; 16.33.308: referencia versionada a prioridad con monto exacto para solo sanción.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: solo título de ventana del PDF múltiple. 16.33.312: operaciones de captura delimitadas a los campos de valor.",
-      "previousReleaseHash": "2476ded5f1700a9ce96e8c181978fed9929003f48b7f6a679de7158e8e1c7048"
+      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: pagos anteriores y modo oficial múltiple únicamente sin cuota de impuesto.; 16.33.308: referencia versionada a prioridad con monto exacto para solo sanción.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: solo título de ventana del PDF múltiple. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación.",
+      "previousReleaseHash": "80ef92459d4c7fc57786e2bc804af286d9fb23a82270a22a3e4481bbc31987b1"
     },
     "js/tdj-prioridad-203.js": {
       "baselineHash": "5b4394a448498e192ad4bf806012175f5296535071264c4749147d921481c91d",

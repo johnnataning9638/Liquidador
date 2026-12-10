@@ -23,6 +23,26 @@ if(version.version==='16.33.303'){
  console.log('Nota de responsabilidad y recursos: revisión 303 autorizada, motores y datos intactos');
  process.exit(0);
 }
+if(version.version==='16.33.313'){
+ const base='f4e6d0041cde69f9946a49a7c29ce8968c6ca4ce';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.equal(manifest.version,version.version);
+ assert.deepEqual(manifest.files,prior.files);
+ const allowed=new Set(["index.html", "js/tdj.js", "liquidacion.html", "runtime-manifest.json", "titulos.html", "version.json", "js/app.js", "js/tdj-core-16.33.143.js", "js/operaciones-valores.js", "js/beneficio-solo-sancion-306.js", "js/tdj-tasa-bridge-16.33.174.js", "js/tdj-visual-beneficios.js", "js/tdj-import-beneficio-16.33.192.js"]);
+ for(const file of prior.files){
+  const source=fs.readFileSync(file);
+  const before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(allowed.has(file),file+': cambio fuera de alcance');
+  assert.equal(revertirVersiones286a299(source.toString('utf8'),file),revertirVersiones286a299(before.toString('utf8'),file),file+': revisión 313 exacta');
+ }
+ const beneficio='js/beneficio-solo-sancion-306.js';
+ const reglas=s=>s.slice(s.indexOf('// La clasificación'),s.indexOf('export function datosSoloSancionTarjeta'));
+ assert.equal(reglas(fs.readFileSync(beneficio,'utf8')),reglas(execFileSync('git',['show',base+':'+beneficio],{encoding:'utf8'})),'Reglas de beneficio intactas; solo cambia la lectura de la tarjeta');
+ console.log('Alcance 313: edición y lectura de importes; motores y datos intactos byte por byte.');
+ process.exit(0);
+}
 if(version.version==='16.33.312'){
  const base='016824d90cccf87299dbe5f65a7147288b1d64cc';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));

@@ -1,3 +1,4 @@
+import {textoValorConfirmado} from "./operaciones-valores.js?v=16.33.313";
 import {leerXlsxPrimeraHoja,norm as normImportacionTDJ} from "./importador-excel.js?v=16.33.192";
 
 /*
@@ -177,7 +178,7 @@ import {leerXlsxPrimeraHoja,norm as normImportacionTDJ} from "./importador-excel
       sec.querySelectorAll(".pagos-mini tbody tr").forEach(tr=>{
         const fecha=iso(tr.querySelector(".fecha-campo")?.value||"")||iso(tr.querySelector(".fecha-native")?.value||"");
         if(!fecha)return;
-        const valor=String(tr.querySelector('[data-p="valor"]')?.value||"").replace(/[^\d]/g,"");
+        const valor=String(textoValorConfirmado(tr.querySelector('[data-p="valor"]'))).replace(/[^\d]/g,"");
         const recibo=String(tr.querySelector('[data-p="recibo"]')?.value||"").trim();
         if(Number(valor)>0||!recibo)fechas.push(fecha);
       });

@@ -1,3 +1,7 @@
+## 16.33.313 · 2026-12-09
+
+- Cuotas, pagos, títulos y sanción muestran la operación editable al enfocar el campo en ambos módulos. Al confirmar vuelven a mostrar el importe; los cálculos, exportaciones y guardados reciben el valor numérico. Las operaciones se conservan en la sesión de captura, no se guardan en los soportes.
+
 ## 16.33.312 · 2026-12-09
 
 - Cuotas, pagos y títulos de ambos módulos aceptan cadenas de suma, resta, multiplicación y división al presionar Enter o salir del campo. Los importes normales y el motor mantienen su comportamiento.

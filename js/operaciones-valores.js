@@ -55,46 +55,109 @@ export function calcularOperacionValor(valor,{entero=false}={}){
   return (n<0n&&(unidades||fraccion)?"-":"")+unidades+decimales;
 }
 
-export function habilitarOperacionesValor(campo,{entero=false}={}){
-  // En móvil se necesita el teclado con símbolos aritméticos.
+// La expresión es estado de interfaz: no se guarda en el motor ni en archivos.
+const operaciones=new WeakMap();
+const lecturas=new WeakMap();
+
+function guardarOperacion(registro,clave,operacion){
+  let campos=operaciones.get(registro);
+  if(!campos){campos=new Map();operaciones.set(registro,campos);}
+  campos.set(clave,operacion);
+}
+
+export function olvidarOperacionValor(registro,clave){
+  if(!registro)return;
+  if(clave===undefined)operaciones.delete(registro);
+  else operaciones.get(registro)?.delete(clave);
+}
+
+export function textoValorConfirmado(campo){
+  return (campo&&lecturas.get(campo)?.())??campo?.value??"";
+}
+
+export function habilitarOperacionesValor(campo,{entero=false,registro=campo,clave=""}={}){
   campo.inputMode="text";
-  campo.title="Puedes escribir una operación (+, -, *, /) y confirmar con Enter o al salir.";
-  let anterior=campo.value, mostrarCero=false, edicion=0;
-  campo.addEventListener("focus",()=>{anterior=campo.value;});
-  campo.addEventListener("input",e=>{
+  campo.title="Confirma la operación con Enter o al salir. Vuelve al campo para editarla.";
+  let anterior=campo.value, previa, edicion=0, interno=false, directa=false, escrita=false;
+  const coincide=(op)=>op&&(campo.value===op.formato||campo.value===op.resultado||
+    (campo.value===""&&op.resultado==="0"));
+  const formatoCero=()=>{if(operaciones.get(registro)?.get(clave)?.resultado==="0"&&campo.value==="")campo.value=dinero(0);};
+  formatoCero();
+  lecturas.set(campo,()=>esOperacionValor(campo.value)?anterior:campo.value);
+  campo.addEventListener("focus",()=>{
     edicion++;
-    mostrarCero=false;
-    if(esOperacionValor(campo.value))e.stopImmediatePropagation();
+    const guardada=operaciones.get(registro)?.get(clave);
+    previa=coincide(guardada)?guardada:undefined;
+    if(guardada&&!previa)olvidarOperacionValor(registro,clave);
+    anterior=previa?.formato??campo.value;
+    directa=false;
+    escrita=false;
+    if(previa){
+      campo.value=previa.expresion;
+      campo.setSelectionRange(campo.value.length,campo.value.length);
+    }
+  });
+  campo.addEventListener("input",e=>{
+    if(interno)return;
+    edicion++;
+    escrita=true;
+    directa=!esOperacionValor(campo.value);
+    if(!directa)e.stopImmediatePropagation();
   },true);
 
   function confirmar(e){
-    if(!esOperacionValor(campo.value))return false;
-    let normalizado,error;
-    try{normalizado=calcularOperacionValor(campo.value,{entero});}
-    catch(err){normalizado=anterior;error=err.message;}
-    campo.value=normalizado;
-    if(e.type!=="change"){
+    if(interno)return false;
+    const expresion=campo.value;
+    if(!esOperacionValor(expresion)){
+      if(directa&&(e.type!=="keydown"||e.key==="Enter")){
+        olvidarOperacionValor(registro,clave);
+        previa=undefined;
+        directa=false;
+        anterior=campo.value;
+      }
+      return false;
+    }
+    // Mirar la operación sin modificarla no invalida una liquidación previa.
+    if(!escrita&&previa?.expresion===expresion){
+      campo.value=anterior;
+      if(e.type==="change")e.stopImmediatePropagation();
+      return true;
+    }
+    let resultado, error;
+    try{resultado=calcularOperacionValor(expresion,{entero});}
+    catch(err){error=err.message;}
+    if(error){
+      if(previa)guardarOperacion(registro,clave,previa);
+      else olvidarOperacionValor(registro,clave);
+      campo.value=anterior;
+    }else{
+      previa={expresion,resultado,formato:dinero(Number(resultado))};
+      guardarOperacion(registro,clave,previa);
+      campo.value=resultado;
+      anterior=previa.formato;
+    }
+    directa=false;
+    const visible=campo.value, revision=edicion, guardada=previa;
+    // Se vuelven a emitir los eventos tradicionales, pero solo con el importe.
+    // También alcanza a los lectores de tablas instalados en fase de captura.
+    if(e.type==="change")e.stopImmediatePropagation();
+    interno=true;
+    try{
       campo.dispatchEvent(new Event("input",{bubbles:true}));
       campo.dispatchEvent(new Event("change",{bubbles:true}));
-    }
-    if(error){
-      alert("No se pudo calcular la operación. "+error+" Se conservó el valor anterior.");
-    }else{
-      anterior=normalizado;
-      mostrarCero=normalizado==="0";
-      // Los eventos existentes conservan sus reglas y su formato; solo
-      // mostramos explícitamente el cero calculado, no los vacíos normales.
-      const revision=edicion;
-      setTimeout(()=>{
-        if(revision===edicion&&(campo.value===normalizado||(mostrarCero&&campo.value==="")))campo.value=dinero(Number(normalizado));
-      },0);
-    }
+    }finally{interno=false;}
+    if(error)alert("No se pudo calcular la operación. "+error+" Se conservó el valor anterior.");
+    if(guardada)setTimeout(()=>{
+      if(revision!==edicion||operaciones.get(registro)?.get(clave)!==guardada)return;
+      if(campo.value===visible||(guardada.resultado==="0"&&campo.value===""))campo.value=guardada.formato;
+    },0);
     return true;
   }
   campo.addEventListener("change",confirmar,true);
   campo.addEventListener("blur",e=>{
     confirmar(e);
-    if(mostrarCero)setTimeout(()=>{if(mostrarCero&&!campo.value)campo.value=dinero(0);},0);
+    const revision=edicion;
+    setTimeout(()=>{if(revision===edicion)formatoCero();},0);
   },true);
   campo.addEventListener("keydown",e=>{
     if(e.isComposing||(e.key!=="Enter"&&e.key!=="Tab"))return;
