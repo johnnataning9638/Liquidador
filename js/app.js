@@ -1,5 +1,5 @@
-import {habilitarOperacionesValor} from "./operaciones-valores.js?v=16.33.312";
-import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.311";
+import {habilitarOperacionesValor,olvidarOperacionValor,textoValorConfirmado} from "./operaciones-valores.js?v=16.33.313";
+import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.313";
 import {esConsultaBeneficio} from './proyeccion-beneficio-276.js?v=16.33.311';
 import {crearRespaldo,respaldoPDFExportable,prepararRespaldo} from "./importacion-web-pdf/respaldo.js?v=16.33.285";
 import {favorabilidadAutomatica} from "./favorabilidad-2010.js?v=16.33.268";
@@ -314,7 +314,7 @@ async function cargarDatos(){
   if(estado){estado.className="indicador-parametros listo";estado.title="Parámetros cargados";estado.setAttribute("aria-label","Parámetros cargados");}
 }
 
-function datosSoloSancionUI(){return {tieneSancion:$("tieneSancion").value,valorSancion:numeroDesdeTexto($("valorSancion").value),fechaSancion:$("fechaSancion").value,vencimientos:obligacionVencimientos};}
+function datosSoloSancionUI(){return {tieneSancion:$("tieneSancion").value,valorSancion:numeroDesdeTexto(textoValorConfirmado($("valorSancion"))),fechaSancion:$("fechaSancion").value,vencimientos:obligacionVencimientos};}
 function opcionesTipo(actual){return tiposSoloSancion(TIPOS,datosSoloSancionUI(),actual).map(t=>`<option value="${esc(t)}" ${actual===t?"selected":""}>${esc(t)}</option>`).join("");}
 function dineroCampo(id){const el=$(id);if(!el)return;const n=numeroDesdeTexto(el.value);el.value=n?dinero(n):"";}
 function fechaCampo(id){const el=$(id);if(!el)return "";const raw=String(el.value||"").trim();if(!raw)return "";const iso=fechaISO(raw);if(!iso){alert("Fecha no válida. Usa DD/MM/AA o DD/MM/AAAA.");el.value="";return "";}el.value=fechaVisible(iso);return iso;}
@@ -374,7 +374,7 @@ function sincronizarPagosDesdeDOM(){
     if(!p)return;
     tr.querySelectorAll("[data-k]").forEach(el=>{
       const k=el.dataset.k;
-      if(k==="valor")p.valor=truncarValorEntero(numeroDesdeTexto(el.value));
+      if(k==="valor")p.valor=truncarValorEntero(numeroDesdeTexto(textoValorConfirmado(el)));
       else if(k==="tipo")p.tipo=upper(el.value);
       else p[k]=upper(el.value);
     });
@@ -420,10 +420,10 @@ function leerFormulario(){
     fechaCorte,
     cuotaImpuestoCapturada:obligacionVencimientos.some(v=>v.fecha||Number(v.impuesto||0)!==0),
     vencimientos:obligacionVencimientos
-      .filter(v=>v.fecha&&(Number(v.impuesto)>0||($("tieneSancion").value==="SI"&&numeroDesdeTexto($("valorSancion").value)>0)))
+      .filter(v=>v.fecha&&(Number(v.impuesto)>0||($("tieneSancion").value==="SI"&&numeroDesdeTexto(textoValorConfirmado($("valorSancion")))>0)))
       .map(v=>({...v,impuesto:Number(v.impuesto||0)})),
     tieneSancion:upper($("tieneSancion").value),
-    valorSancion:numeroDesdeTexto($("valorSancion").value),
+    valorSancion:numeroDesdeTexto(textoValorConfirmado($("valorSancion"))),
     fechaSancion:fechaISO($("fechaSancion").value),
     fechaPresentacionDeclaracion1419:fechaISO($("fechaSancion").value||""),
     beneficioTributario:upper($("beneficioTributario")?.value||"NINGUNO"),
@@ -507,7 +507,7 @@ function renderVencimientos(){
     const n=Number(v.numero)||idx+1;
     const tr=document.createElement("tr");
     tr.innerHTML=`<td>${idx+1}</td><td><input data-v="periodo" value="${esc(v.periodo??n)}" inputmode="text"></td><td>${campoFechaHtml({idText:`fechaVto-${v.id}`,idPicker:`fechaVtoPicker-${v.id}`,value:v.fecha,clase:"fecha-vto"})}</td><td><input data-v="impuesto" class="money" inputmode="numeric" value="${v.impuesto?dinero(v.impuesto):""}" placeholder="$ 0"></td><td><button class="secundario" data-clear="1">Eliminar</button></td>`;
-    habilitarOperacionesValor(tr.querySelector('[data-v="impuesto"]'));
+    habilitarOperacionesValor(tr.querySelector('[data-v="impuesto"]'),{registro:v});
     tr.querySelectorAll("[data-v]").forEach(el=>el.addEventListener("change",()=>{
       const key=el.dataset.v;
       const x=obligacionVencimientos.find(z=>z.id===v.id);
@@ -522,7 +522,7 @@ function renderVencimientos(){
     tr.querySelector("[data-clear]").addEventListener("click",()=>{
       if(obligacionVencimientos.length<=1){
         const x=obligacionVencimientos[0];
-        if(x){x.fecha="";x.impuesto=0;x.periodo=1;}
+        if(x){olvidarOperacionValor(x);x.fecha="";x.impuesto=0;x.periodo=1;}
       }else{
         obligacionVencimientos=obligacionVencimientos.filter(x=>x.id!==v.id);
         // Renumeración visual/secuencial de las cuotas restantes.
@@ -568,12 +568,12 @@ function renderPagos(){
     ajustarBeneficioTituloDian(p);
     const tr=document.createElement("tr"),tasa=tasaParaPago(p);
     tr.innerHTML=`<td>${i+1}</td><td><input data-k="tdj" value="${esc(p.tdj||"")}"></td><td><input data-k="recibo" value="${esc(p.recibo||"")}"></td><td>${campoFechaHtml({idText:`fechaPago-${p.id}`,idPicker:`fechaPagoPicker-${p.id}`,value:p.fecha,clase:"fecha-pago"})}</td><td><input data-k="valor" class="money" inputmode="numeric" value="${p.valor?dinero(p.valor):""}" placeholder="$ 0"></td><td><select data-k="tipo">${opcionesTipo(p.tipo)}</select></td><td>${tasa==null?"SIN DATOS":(tasa*100).toFixed(3)+"%"}</td><td><input data-k="observacion" value="${esc(p.observacion||"")}"></td><td><button class="peligro" data-del="1">Eliminar</button></td>`;
-    habilitarOperacionesValor(tr.querySelector('[data-k="valor"]'),{entero:true});
+    habilitarOperacionesValor(tr.querySelector('[data-k="valor"]'),{entero:true,registro:p});
     tr.querySelectorAll("[data-k]").forEach(el=>{
       const sincronizar=(validarTipo=false)=>{
         const k=el.dataset.k;
         if(k==="valor"){
-          p.valor=truncarValorEntero(numeroDesdeTexto(el.value));
+          p.valor=truncarValorEntero(numeroDesdeTexto(textoValorConfirmado(el)));
           actualizarTasaVisiblePago(tr,p);
         }
         else if(k==="tipo"){
@@ -615,12 +615,17 @@ function agregarPago(p={}){
   renderPagos();
 }
 
+function ponerValorSancionImportado(valor){
+  const campo=$("valorSancion");
+  olvidarOperacionValor(campo);
+  campo.value=valor;
+}
 function capturarSancionUI(){
   const tiene=$("tieneSancion");
   if(!tiene)return;
   estadoSancionUI={
     tiene:tiene.value||"",
-    valor:$("valorSancion")?.value||"",
+    valor:textoValorConfirmado($("valorSancion")),
     fecha:$("fechaSancion")?.value||""
   };
 }
@@ -1880,6 +1885,7 @@ async function limpiarDatosPestanaNormal(){
   if(limpiando)return;
   limpiando=true;
   try{
+    olvidarOperacionValor($("valorSancion"));
     estadoSancionUI={tiene:"",valor:"",fecha:"",origen:""};
     const sancion=$("tieneSancion");
     if(sancion){sancion.value="";delete sancion.dataset.tabValue;}
@@ -1916,6 +1922,7 @@ async function limpiar(){
   // estado usado por las pestañas: HTMLFormElement.reset() o limpiar
   // valores no restablece por sí solo la propiedad disabled de los controles.
   // Esto evita que una obligación anterior deje bloqueados los campos de sanción.
+  olvidarOperacionValor($("valorSancion"));
   estadoSancionUI={tiene:"",valor:"",fecha:"",origen:""};
   const sancion=$("tieneSancion");
   if(sancion){sancion.value="";delete sancion.dataset.tabValue;}
@@ -1949,7 +1956,7 @@ function aplicarImportacion(obj){
   if(obj.periodo)$("periodo").value=obj.periodo;
 
   if(obj.tieneSancion)$("tieneSancion").value=upper(obj.tieneSancion)==="SI"?"SI":"NO";
-  if(obj.valorSancion)$("valorSancion").value=dinero(obj.valorSancion);
+  if(obj.valorSancion)ponerValorSancionImportado(dinero(obj.valorSancion));
   if(obj.fechaSancion){const iso=fechaISO(obj.fechaSancion);$("fechaSancion").value=fechaVisible(iso);if($("fechaSancionPicker"))$("fechaSancionPicker").value=iso;}
   if(obj.beneficioTributario&&$("beneficioTributario"))$("beneficioTributario").value=upper(obj.beneficioTributario);
   if(obj.fechaActuacionBeneficio&&$("fechaActuacionBeneficio"))$("fechaActuacionBeneficio").value=fechaVisible(obj.fechaActuacionBeneficio);
@@ -2140,7 +2147,7 @@ async function importarExcelNormal(){
       const end=marcas.length>1?marcas[1]:rows.length;
       const seg=start>=0?rows.slice(start+1,end):rows;
       const info=seg.findIndex(r=>normExcel(r?.[0])==="CONCEPTO");
-      if(info>=0){const v=seg[info+1]||[];if(v[0])$("concepto").value=upper(v[0]);if(v[1])$("anio").value=String(v[1]).replace(/\D/g,"");if(v[2]!=null)$("periodo").value=String(v[2]);if(v[3])$("tieneSancion").value=upper(v[3]).startsWith("SI")?"SI":"NO";if(v[4]!=null)$("valorSancion").value=dinero(truncarValorEntero(numExcel(v[4])));if(v[6])establecerFechaCampoExcel("fechaSancion",v[6]);if(v[7]&&$("beneficioTributario"))$("beneficioTributario").value=upper(v[7]);if(v[8]&&$("tipoTasa"))$("tipoTasa").value=upper(v[8]);}
+      if(info>=0){const v=seg[info+1]||[];if(v[0])$("concepto").value=upper(v[0]);if(v[1])$("anio").value=String(v[1]).replace(/\D/g,"");if(v[2]!=null)$("periodo").value=String(v[2]);if(v[3])$("tieneSancion").value=upper(v[3]).startsWith("SI")?"SI":"NO";if(v[4]!=null)ponerValorSancionImportado(dinero(truncarValorEntero(numExcel(v[4]))));if(v[6])establecerFechaCampoExcel("fechaSancion",v[6]);if(v[7]&&$("beneficioTributario"))$("beneficioTributario").value=upper(v[7]);if(v[8]&&$("tipoTasa"))$("tipoTasa").value=upper(v[8]);}
       const vh=seg.findIndex(r=>normExcel(r?.[0])==="Nº"&&normExcel(r?.[2])==="FECHA VENCIMIENTO"&&normExcel(r?.[3])==="IMPUESTO DECLARADO");
       const venc=[];if(vh>=0){for(let i=vh+1;i<seg.length;i++){const r=seg[i],srow=normExcel(r.filter(Boolean).join(" | "));if(!srow)break;if(/^(PAGOS REGISTRADOS|IMPUTACION POR|DETALLE DE INTERESES|ACTUALIZACION DE SANCION)/.test(srow))break;const f=fechaExcel(r[2]),imp=truncarValorEntero(numExcel(r[3]));if(f&&imp>0)venc.push({id:`VTO-IMP-${i}`,numero:Number(r[0])||venc.length+1,periodo:r[1]??venc.length+1,fecha:f,impuesto:imp});}}
       const ph=seg.findIndex(r=>normExcel(r?.[0])==="Nº"&&normExcel(r?.[1])==="RECIBO"&&normExcel(r?.[2])==="FECHA"&&normExcel(r?.[3])==="VALOR"&&normExcel(r?.[4])==="TIPO");
@@ -2233,7 +2240,7 @@ async function importarExcelNormal(){
       for(const t of titulos)t.tipo=tasaPorTituloPrimera.get(t.tdj)||tasaPrimeraObligacion;
       for(const t of titulos)pagosImport.push({id:crypto.randomUUID(),tdj:t.tdj,recibo:"",fecha:t.fecha,valor:truncarValorEntero(t.valor),tipo:t.tipo||"TASA DIAN",observacion:t.observacion||""});
       if(get("TIPO DE LIQUIDACIÓN")&&$("tipoLiquidacion"))$("tipoLiquidacion").value=upper(get("TIPO DE LIQUIDACIÓN")).includes("OFICIAL")?"OFICIAL":"PRIVADA";
-      if(venc.length||motor.esSoloSancion({tieneSancion:$("tieneSancion").value,valorSancion:numeroDesdeTexto($("valorSancion").value),fechaSancion:$("fechaSancion").value}))obligacionVencimientos=venc;
+      if(venc.length||motor.esSoloSancion({tieneSancion:$("tieneSancion").value,valorSancion:numeroDesdeTexto(textoValorConfirmado($("valorSancion"))),fechaSancion:$("fechaSancion").value}))obligacionVencimientos=venc;
       pagos=pagosImport;
       renderMetadatosConcepto();renderVencimientos();renderPagos();habilitarSancion();actualizarCamposTipoLiquidacion();renderCalendario();renderBeneficio();
       actualizarEstadoIndicador("listo",`Excel TDJ importado en Liquidador normal · 1 obligación · ${titulos.length} título(s) convertido(s) en pago(s) · ${pagosImport.length} pago(s) total(es)`);
@@ -2279,7 +2286,7 @@ async function importarExcelNormal(){
     const tieneSancionImport=datosCanonicos?.tieneSancion||get("TIENE SANCIÓN");
     const valorSancionImport=datosCanonicos?.valorSancion??get("VALOR SANCIÓN");
     if(tieneSancionImport)$("tieneSancion").value=upper(tieneSancionImport).startsWith("SI")?"SI":"NO";
-    if(valorSancionImport!==""&&valorSancionImport!=null)$("valorSancion").value=dinero(truncarValorEntero(numExcel(valorSancionImport)));
+    if(valorSancionImport!==""&&valorSancionImport!=null)ponerValorSancionImportado(dinero(truncarValorEntero(numExcel(valorSancionImport))));
     if(get("FECHA DE PRESENTACIÓN"))establecerFechaCampoExcel("fechaSancion",get("FECHA DE PRESENTACIÓN"));
     if(datosCanonicos?.fechaSancion)establecerFechaCampoExcel("fechaSancion",datosCanonicos.fechaSancion);
     else if(get("FECHA SANCIÓN"))establecerFechaCampoExcel("fechaSancion",get("FECHA SANCIÓN"));
@@ -2298,7 +2305,7 @@ async function importarExcelNormal(){
       ["VALOR PAGO","VALOR","VALOR DEL PAGO","IMPORTE","VALOR PAGADO"]
     ]);
     const pagosImport=leerPagosFlexNormal(rows,ph);
-    if(venc.length||motor.esSoloSancion({tieneSancion:$("tieneSancion").value,valorSancion:numeroDesdeTexto($("valorSancion").value),fechaSancion:$("fechaSancion").value}))obligacionVencimientos=venc;
+    if(venc.length||motor.esSoloSancion({tieneSancion:$("tieneSancion").value,valorSancion:numeroDesdeTexto(textoValorConfirmado($("valorSancion"))),fechaSancion:$("fechaSancion").value}))obligacionVencimientos=venc;
     pagos=pagosImport;
     renderMetadatosConcepto();renderVencimientos();renderPagos();habilitarSancion();actualizarCamposTipoLiquidacion();renderCalendario();renderBeneficio();
     actualizarEstadoIndicador("listo",`Excel importado correctamente · ${venc.length} vencimiento(s) · ${pagosImport.filter(x=>x.valor>0).length} pago(s)`);
@@ -2307,6 +2314,7 @@ async function importarExcelNormal(){
 }
 
 function configurarBase(){
+  habilitarOperacionesValor($("valorSancion"));
   document.querySelector('[data-tab="pagos"]')?.addEventListener("click",()=>{sincronizarPagosDesdeDOM();renderPagos();});
   ["razonSocial"].forEach(id=>$(id).addEventListener("input",e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();try{e.target.setSelectionRange(pos,pos)}catch{}}));
   $("nit").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"");renderCalendario();});
@@ -2422,7 +2430,7 @@ let procedenciaWebPDF273=null;
 export function contextoImportacionWebPDF273(){
  const meta=procedenciaWebPDF273?.vencimientos===obligacionVencimientos?procedenciaWebPDF273:{};
  return {nit:$("nit").value.replace(/\D/g,''),razonSocial:$("razonSocial").value,concepto:$("concepto").value,anio:$("anio").value,periodo:$("periodo").value,
-  tieneSancion:$("tieneSancion").value,valorSancion:numeroDesdeTexto($("valorSancion").value),fechaSancion:fechaISO($("fechaSancion").value)||'',
+  tieneSancion:$("tieneSancion").value,valorSancion:numeroDesdeTexto(textoValorConfirmado($("valorSancion"))),fechaSancion:fechaISO($("fechaSancion").value)||'',
   vencimientos:structuredClone(obligacionVencimientos),pagos:structuredClone(pagos),numeroObligacion:meta.numeroObligacion||'',sancionFuente:meta.sancionFuente||null};
 }
 export function aplicarImportacionWebPDF273(fuente){
@@ -2430,7 +2438,7 @@ export function aplicarImportacionWebPDF273(fuente){
  const {datos:d,resumen}=prepararWebPDF273(contextoImportacionWebPDF273(),fuente);
  if(![...$("concepto").options].some(o=>o.value===d.concepto))throw Error('Este impuesto no está disponible en el liquidador.');
  ['nit','razonSocial','concepto','anio','periodo','tieneSancion'].forEach(k=>$(k).value=String(d[k]??''));
- $("valorSancion").value=d.valorSancion?dinero(d.valorSancion):'';
+ ponerValorSancionImportado(d.valorSancion?dinero(d.valorSancion):'');
  $("fechaSancion").value=fechaVisible(d.fechaSancion||'');$("fechaSancionPicker").value=d.fechaSancion||'';
  obligacionVencimientos=d.vencimientos.map((v,i)=>({...v,id:v.id||`WPDF-VTO-${i+1}`,periodo:v.periodo||String(v.numero)}));
  pagos=d.pagos.map((p,i)=>({...p,id:p.id||`WPDF-PAGO-${Date.now()}-${i}`,observacion:p.observacion||'',tdj:p.tdj||''}));
@@ -2448,7 +2456,7 @@ export function aplicarRespaldoPDF(fuente,confirmar){
   if(![...$("concepto").options].some(op=>op.value===o.concepto))throw Error('Este impuesto no está disponible en el liquidador.');
   sincronizarPagosDesdeDOM();
   if(($("nit").value||$("razonSocial").value||obligacionVencimientos.some(v=>v.impuesto)||
-      pagos.some(p=>p.fecha||p.valor)||numeroDesdeTexto($("valorSancion").value))&&!confirmar())return null;
+      pagos.some(p=>p.fecha||p.valor)||numeroDesdeTexto(textoValorConfirmado($("valorSancion"))))&&!confirmar())return null;
 
   for(const k of ['nit','razonSocial'])$(k).value=respaldo[k];
   for(const k of ['concepto','anio','periodo','tipoLiquidacion','perfilContribuyente','periodicidadObligacion','tieneSancion','beneficioTributario']){
@@ -2461,7 +2469,7 @@ export function aplicarRespaldoPDF(fuente,confirmar){
   for(const k of ['obligacionFormalCumplida','aceptaGlosas','informaDian','resolucionReconsideracion']){
     if($(k))$(k).value=o[k]?'SI':'NO';
   }
-  $("valorSancion").value=o.valorSancion?dinero(o.valorSancion):'';
+  ponerValorSancionImportado(o.valorSancion?dinero(o.valorSancion):'');
   obligacionVencimientos=o.vencimientos.map(v=>({...v,id:crypto.randomUUID()}));
   pagos=[...o.pagos,...respaldo.titulos.map(t=>({...t,tipo:t.tiposObligacion[0]||t.tipo||o.tipoTasa||'TASA DIAN'}))]
     .map(p=>({...p,id:crypto.randomUUID(),tipo:p.tipo||'TASA DIAN'}));

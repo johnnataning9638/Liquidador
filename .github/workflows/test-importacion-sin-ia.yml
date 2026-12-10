@@ -33,7 +33,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends poppler-utils
           pdftotext -v
       - name: Verificar operaciones en cuotas, pagos y títulos
-        run: TEST_SITE_DIR=dist node tests/navegador-operaciones-valores-312.mjs
+        run: |
+          TEST_SITE_DIR=dist node tests/navegador-operaciones-valores-312.mjs
+          TEST_SITE_DIR=dist node tests/navegador-operaciones-editables-313.mjs
       - name: Verificar sanciones mínimas DIAN 2006–2026 en ambos módulos
         run: TEST_SITE_DIR=dist node tests/navegador-sanciones-minimas-261.mjs
       - name: Verificar fórmula oficial, PDF, Excel y reimportación

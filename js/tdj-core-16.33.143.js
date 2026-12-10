@@ -1,5 +1,5 @@
-import {habilitarOperacionesValor} from "./operaciones-valores.js?v=16.33.312";
-import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.311";
+import {habilitarOperacionesValor,olvidarOperacionValor,textoValorConfirmado} from "./operaciones-valores.js?v=16.33.313";
+import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.313";
 import {esConsultaBeneficio} from './proyeccion-beneficio-276.js?v=16.33.311';
 import {crearRespaldo,respaldoPDFExportable,prepararRespaldo} from "./importacion-web-pdf/respaldo.js?v=16.33.285";
 import {TIPO_688_50} from "./decreto-688-50.js?v=16.33.266";
@@ -94,7 +94,7 @@ function hayTitulosTDJ(){
   return [...filas].some(tr=>{
     const tdj=String(tr.querySelector('[data-t="tdj"]')?.value||"").trim();
     const fecha=fechaISO(tr.querySelector('.fecha-campo')?.value||"")||fechaISO(tr.querySelector('.fecha-native')?.value||"");
-    const valor=numeroDesdeTexto(tr.querySelector('[data-t="valor"]')?.value||"");
+    const valor=numeroDesdeTexto(textoValorConfirmado(tr.querySelector('[data-t="valor"]')));
     return Boolean(tdj||fecha||Number(valor)>0);
   });
 }
@@ -392,6 +392,7 @@ function renderObligaciones(){
       }
     }));
     const campoValorSancion=sec.querySelector('[data-k="valorSancion"]');
+    habilitarOperacionesValor(campoValorSancion,{registro:o});
     campoValorSancion.addEventListener("input",e=>{o.valorSancion=numeroDesdeTexto(e.target.value);});
     campoValorSancion.addEventListener("blur",e=>{o.valorSancion=numeroDesdeTexto(e.target.value);e.target.value=o.valorSancion?dinero(o.valorSancion):"";});
     sec.querySelector('[data-modo-solo-sancion]').addEventListener('change',e=>{
@@ -428,7 +429,7 @@ function renderPagos(){
   });
   actualizarSelectoresImportacion();
 }
-function syncObligacion(sec,o){sec.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;if(k==="valorSancion")o[k]=numeroDesdeTexto(el.value);else o[k]=k==="anio"?Number(el.value||0):upper(el.value);});actualizarCamposSancion(sec,o);}
+function syncObligacion(sec,o){sec.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;if(k==="valorSancion")o[k]=numeroDesdeTexto(textoValorConfirmado(el));else o[k]=k==="anio"?Number(el.value||0):upper(el.value);});actualizarCamposSancion(sec,o);}
 function actualizarCamposSancion(sec,o){const si=sec.querySelector('[data-k="tieneSancion"]')?.value==="SI";["valorSancion","fechaSancion"].forEach(k=>{const el=sec.querySelector(`[data-k="${k}"]`)||sec.querySelector(`#fs-${o.id}`);if(el)el.disabled=!si;});}
 function configurarTabCuota(tr,tbody){
   // FLUJO DE CAPTURA SOLICITADO:
@@ -466,11 +467,11 @@ function renderCuotasEn(sec,o){
   o.vencimientos.sort((a,b)=>Number(a.numero)-Number(b.numero)).forEach((v,i)=>{
     const tr=document.createElement('tr');tr.dataset.vtoId=v.id;
     tr.innerHTML=`<td>${i+1}</td><td><input data-v="periodo" tabindex="-1" value="${esc(v.periodo??i+1)}"></td><td>${campoFecha(`vto-${v.id}`,v.fecha)}</td><td><input data-v="impuesto" class="money" inputmode="numeric" value="${v.impuesto?dinero(v.impuesto):""}" placeholder="$ 0"></td><td><button class="secundario" data-vdel tabindex="-1">Eliminar</button></td>`;
-    habilitarOperacionesValor(tr.querySelector('[data-v="impuesto"]'));
+    habilitarOperacionesValor(tr.querySelector('[data-v="impuesto"]'),{registro:v});
     tr.querySelector('[data-v="periodo"]').addEventListener('change',e=>v.periodo=upper(e.target.value));
     tr.querySelector('[data-v="impuesto"]').addEventListener('blur',e=>{v.impuesto=numeroDesdeTexto(e.target.value);e.target.value=v.impuesto?dinero(v.impuesto):"";});
     montarFechaDual(tr.querySelector(`#vto-${v.id}`).parentElement,iso=>v.fecha=iso);
-    tr.querySelector('[data-vdel]').addEventListener('click',()=>{if(o.vencimientos.length===1){v.fecha="";v.impuesto=0;}else{o.vencimientos=o.vencimientos.filter(x=>x.id!==v.id);o.vencimientos.forEach((x,j)=>{x.numero=j+1;if(!x.periodo)x.periodo=j+1;});}renderObligaciones();});
+    tr.querySelector('[data-vdel]').addEventListener('click',()=>{if(o.vencimientos.length===1){olvidarOperacionValor(v);v.fecha="";v.impuesto=0;}else{o.vencimientos=o.vencimientos.filter(x=>x.id!==v.id);o.vencimientos.forEach((x,j)=>{x.numero=j+1;if(!x.periodo)x.periodo=j+1;});}renderObligaciones();});
     tbody.appendChild(tr);
     configurarTabCuota(tr,tbody);
   });
@@ -545,7 +546,7 @@ function configurarTabTitulo(tr,tbody){
     const t=titulos.find(x=>x.id===tr.dataset.tituloId);
     if(t){
       const valor=tr.querySelector('[data-t="valor"]');
-      const n=truncarValorEntero(numeroDesdeTexto(valor?.value||t.valor));
+      const n=truncarValorEntero(numeroDesdeTexto(textoValorConfirmado(valor)||t.valor));
       t.valor=n;
       if(valor)valor.value=n?dinero(n):'';
     }
@@ -569,7 +570,7 @@ function renderPagosEn(sec,o){
     const tr=document.createElement('tr');
     const tasa=tasaParaPagoTDJ(p);
     tr.innerHTML=`<td class="numero-fila">${i+1}</td><td><input data-p="recibo" value="${esc(p.recibo||"")}" inputmode="numeric" placeholder="Nº RECIBO"></td><td>${campoFecha(`pago-${p.id}`,p.fecha)}</td><td><input data-p="valor" class="money" inputmode="numeric" value="${p.valor?dinero(p.valor):""}" placeholder="$ 0"></td><td><select data-p="tipo" tabindex="-1">${opcionesTipoTDJ(p.tipo||"TASA DIAN",o)}</select></td><td class="tasa-pago">${textoTasaPagoTDJ(p,o)}</td><td><input data-p="observacion" value="${esc(upper(p.observacion||""))}" placeholder="OBSERVACIÓN" tabindex="-1"></td><td><button class="peligro" data-pdel tabindex="-1">Eliminar</button></td>`;
-    habilitarOperacionesValor(tr.querySelector('[data-p="valor"]'),{entero:true});
+    habilitarOperacionesValor(tr.querySelector('[data-p="valor"]'),{entero:true,registro:o,clave:p.id});
     tr.querySelectorAll('[data-p]').forEach(el=>el.addEventListener('change',()=>{
       const k=el.dataset.p;
       invalidarResultadoTDJ();
@@ -591,7 +592,7 @@ function renderPagosEn(sec,o){
       const celda=tr.querySelector('.tasa-pago');if(celda)celda.textContent=textoTasaPagoTDJ(p,o);
     });
     montarFechaDual(tr.querySelector(`#pago-${p.id}`).parentElement,v=>{invalidarResultadoTDJ();p.fecha=v;if(esTipoDecreto1419(p.tipo))rechazarTipo1419TDJ(p.tipo,p,tr.querySelector('[data-p="tipo"]'),o);ordenarPagosCronologicamente(o);const tasaActual=tasaParaPagoTDJ(p);const celda=tr.querySelector('.tasa-pago');if(celda)celda.textContent=textoTasaPagoTDJ(p,o);});
-    tr.querySelector('[data-pdel]').addEventListener('click',()=>{invalidarResultadoTDJ();o.pagos=o.pagos.filter(x=>x.id!==p.id);ordenarPagosCronologicamente(o);renderPagos();});
+    tr.querySelector('[data-pdel]').addEventListener('click',()=>{invalidarResultadoTDJ();olvidarOperacionValor(o,p.id);o.pagos=o.pagos.filter(x=>x.id!==p.id);ordenarPagosCronologicamente(o);renderPagos();});
     tbody.appendChild(tr);
     configurarTabPago(tr,tbody);
   });
@@ -617,7 +618,7 @@ async function importarObligacionGlobal(){
     if(obj.concepto)o.concepto=CONCEPTOS.find(x=>upper(x)===upper(obj.concepto))||"OTROS";if(obj.anio)o.anio=Number(obj.anio);if(obj.periodo&&Number(obj.periodo)>=1&&Number(obj.periodo)<=12)o.periodo=String(Number(obj.periodo));
     if(obj.nit&&!$("nitGlobal").value)$("nitGlobal").value=obj.nit;if(obj.razonSocial&&!$("razonGlobal").value)$("razonGlobal").value=upper(obj.razonSocial);
     if(Array.isArray(obj.cuotas)&&obj.cuotas.length)o.vencimientos=obj.cuotas.map((x,i)=>({id:uid("VTO"),numero:i+1,periodo:String(i+1),fecha:fechaISO(x.fecha)||"",impuesto:Number(x.impuesto||0)}));
-    if(obj.tieneSancion)o.tieneSancion=upper(obj.tieneSancion);if(obj.valorSancion!=null)o.valorSancion=Number(obj.valorSancion||0);if(obj.fechaSancion)o.fechaSancion=fechaISO(obj.fechaSancion);
+    if(obj.tieneSancion)o.tieneSancion=upper(obj.tieneSancion);if(obj.valorSancion!=null){olvidarOperacionValor(o,"");o.valorSancion=Number(obj.valorSancion||0);}if(obj.fechaSancion)o.fechaSancion=fechaISO(obj.fechaSancion);
     $("resultadoImportacionObligacionTDJ").textContent=`Importación asignada a OBLIGACIÓN ${o.numero}${obj.cuotas?.length?` · ${obj.cuotas.length} cuota(s) reconocida(s)`:""}.`;$("importarObligacionTexto").value="";renderObligaciones();
   }catch(e){setStatus("LISTO","ok");alert(e.message||"No fue posible procesar la importación.");}
 }
@@ -639,7 +640,7 @@ async function procesarImportacionObligacion(o,sec){
     let base=importarDatosObligacionInteligente(text);let obj=base;
     if(obj.concepto)o.concepto=CONCEPTOS.find(x=>upper(x)===upper(obj.concepto))||"OTROS";if(obj.anio)o.anio=Number(obj.anio);if(obj.periodo && Number(obj.periodo)>=1 && Number(obj.periodo)<=12)o.periodo=String(Number(obj.periodo));if(obj.nit&&!( $("nitGlobal").value))$("nitGlobal").value=obj.nit;if(obj.razonSocial&&!$("razonGlobal").value)$("razonGlobal").value=upper(obj.razonSocial);
     if(Array.isArray(obj.cuotas)&&obj.cuotas.length){o.vencimientos=obj.cuotas.map((x,i)=>({id:uid("VTO"),numero:i+1,periodo:String(i+1),fecha:fechaISO(x.fecha)||"",impuesto:Number(x.impuesto||0)}));}
-    if(obj.tieneSancion)o.tieneSancion=upper(obj.tieneSancion);if(obj.valorSancion)o.valorSancion=Number(obj.valorSancion);if(obj.fechaSancion)o.fechaSancion=fechaISO(obj.fechaSancion);
+    if(obj.tieneSancion)o.tieneSancion=upper(obj.tieneSancion);if(obj.valorSancion){olvidarOperacionValor(o,"");o.valorSancion=Number(obj.valorSancion);}if(obj.fechaSancion)o.fechaSancion=fechaISO(obj.fechaSancion);
     sec.querySelector('[data-import-result]').textContent=`Importación asignada a OBLIGACIÓN ${o.numero}${obj.cuotas?.length?` · ${obj.cuotas.length} cuota(s) reconocida(s)`:""}.`;
     renderObligaciones();
   }catch(e){setStatus("LISTO","ok");alert(e.message||"No fue posible procesar la importación.");}
@@ -673,7 +674,7 @@ function renderTitulos(){
     const tr=document.createElement('tr');
     tr.dataset.tituloId=t.id;
     tr.innerHTML=`<td>${i+1}</td><td><input data-t="tdj" autocomplete="off" value="${esc(t.tdj||"")}" placeholder="TDJ Nº"></td><td>${campoFecha(`tdj-${t.id}`,t.fecha)}</td><td><input data-t="valor" autocomplete="off" class="money" inputmode="numeric" value="${t.valor?dinero(t.valor):""}" placeholder="$ 0"></td><td><input data-t="observacion" autocomplete="off" value="${esc(upper(t.observacion||""))}" placeholder="OBSERVACIÓN"></td><td><button class="peligro" data-del>Eliminar</button></td>`;
-    habilitarOperacionesValor(tr.querySelector('[data-t="valor"]'),{entero:true});
+    habilitarOperacionesValor(tr.querySelector('[data-t="valor"]'),{entero:true,registro:tabla,clave:t.id});
     const sincronizarCampoTitulo=el=>{
       const k=el.dataset.t;
       invalidarResultadoTDJ();
@@ -715,6 +716,7 @@ function renderTitulos(){
     configurarTabTitulo(tr,tbody);
     tr.querySelector('[data-del]').addEventListener('click',()=>{
       invalidarResultadoTDJ();
+      olvidarOperacionValor(tabla,t.id);
       titulos=titulos.filter(x=>x.id!==t.id);
       renderTitulos();
     });
@@ -752,7 +754,7 @@ function sincronizarPagosVisiblesTDJ(){
       const fechaText=tr.querySelector('.fecha-campo');
       const fechaPicker=tr.querySelector('.fecha-native');
       if(recibo)p.recibo=String(recibo.value||'').trim();
-      if(valor)p.valor=truncarValorEntero(numeroDesdeTexto(valor.value));
+      if(valor)p.valor=truncarValorEntero(numeroDesdeTexto(textoValorConfirmado(valor)));
       if(tipo)p.tipo=upper(tipo.value||p.tipo||'TASA DIAN');
       if(obs)p.observacion=upper(obs.value||'');
       const f=fechaISO(fechaText?.value||'')||fechaISO(fechaPicker?.value||'')||fechaISO(p.fecha||'');
@@ -845,7 +847,7 @@ function validarDatos(){
     const fechaPicker=tr.querySelector('.fecha-native');
     if(tdj)t.tdj=upper(tdj.value||"");
     if(valor){
-      const v=truncarValorEntero(numeroDesdeTexto(valor.value));
+      const v=truncarValorEntero(numeroDesdeTexto(textoValorConfirmado(valor)));
       if(Number.isFinite(v))t.valor=v;
     }
     if(obs)t.observacion=upper(obs.value||"");
@@ -905,7 +907,7 @@ function sincronizarCapturaManualTDJ(){
       let v=o.vencimientos.find(x=>x.id===tr.dataset.vtoId);
       if(!v){v={id:tr.dataset.vtoId,numero:o.vencimientos.length+1,periodo:o.vencimientos.length+1,fecha:"",impuesto:0};o.vencimientos.push(v);}
       const fecha=fechaISO(tr.querySelector(".fecha-campo")?.value||tr.querySelector(".fecha-native")?.value||"");
-      const impuesto=numeroDesdeTexto(tr.querySelector('[data-v="impuesto"]')?.value||"");
+      const impuesto=numeroDesdeTexto(textoValorConfirmado(tr.querySelector('[data-v="impuesto"]')));
       const periodo=tr.querySelector('[data-v="periodo"]')?.value;
       if(fecha)v.fecha=fecha;
       v.impuesto=Number.isFinite(impuesto)?impuesto:0;
@@ -915,7 +917,7 @@ function sincronizarCapturaManualTDJ(){
     sec.querySelectorAll("[data-pago-id]").forEach(tr=>{
       const p=o.pagos.find(x=>x.id===tr.dataset.pagoId); if(!p)return;
       const fecha=fechaISO(tr.querySelector(".fecha-campo")?.value||tr.querySelector(".fecha-native")?.value||"");
-      const valor=numeroDesdeTexto(tr.querySelector('[data-p="valor"]')?.value||"");
+      const valor=numeroDesdeTexto(textoValorConfirmado(tr.querySelector('[data-p="valor"]')));
       const recibo=tr.querySelector('[data-p="recibo"]')?.value;
       if(fecha)p.fecha=fecha;
       p.valor=Number.isFinite(valor)?truncarValorEntero(valor):0;
@@ -925,7 +927,7 @@ function sincronizarCapturaManualTDJ(){
   document.querySelectorAll("#tablaTitulos tbody tr").forEach(tr=>{
     const t=titulos.find(x=>x.id===tr.dataset.tituloId); if(!t)return;
     const fecha=fechaISO(tr.querySelector(".fecha-campo")?.value||tr.querySelector(".fecha-native")?.value||"");
-    const valor=numeroDesdeTexto(tr.querySelector('[data-t="valor"]')?.value||"");
+    const valor=numeroDesdeTexto(textoValorConfirmado(tr.querySelector('[data-t="valor"]')));
     const numero=tr.querySelector('[data-t="tdj"]')?.value;
     if(fecha)t.fecha=fecha;
     t.valor=Number.isFinite(valor)?truncarValorEntero(valor):0;
@@ -949,7 +951,7 @@ function sincronizarTitulosVisiblesTDJ(actualizarUI=true){
     const fechaText=tr.querySelector('.fecha-campo');
     const fechaPicker=tr.querySelector('.fecha-native');
     if(tdj)t.tdj=upper(tdj.value||"");
-    if(valor)t.valor=truncarValorEntero(numeroDesdeTexto(valor.value));
+    if(valor)t.valor=truncarValorEntero(numeroDesdeTexto(textoValorConfirmado(valor)));
     if(obs)t.observacion=upper(obs.value||"");
     t.tasasPorObligacion={...t.tasasPorObligacion};
     [...tr.querySelectorAll('.tdj-beneficio-visual select')].forEach((select,oi)=>{
@@ -2808,6 +2810,7 @@ async function importarExcelTDJ(){
           o.anio=Number(v[1]||0)||"";
           o.periodo=v[2]??"";
           o.tieneSancion=upper(v[3]||"NO").startsWith("SI")?"SI":"NO";
+          olvidarOperacionValor(o,"");
           o.valorSancion=truncarValorEntero(numExcel(v[4]));
           o.fechaSancion=fechaCampoTDJImport(v[6]);
           o.beneficioTributario=upper(v[7]||"NINGUNO");

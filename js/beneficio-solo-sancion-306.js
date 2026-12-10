@@ -1,3 +1,4 @@
+import {textoValorConfirmado} from "./operaciones-valores.js?v=16.33.313";
 // La clasificación es explícita: el funcionario verifica los requisitos de la
 // declaración original/omisa fuera de la cuota de impuesto, que no existe.
 import {fechaISO,numeroDesdeTexto} from './utilidades.js';
@@ -45,9 +46,9 @@ export function erroresBeneficioSoloSancion(d,p){
 
 export function datosSoloSancionTarjeta(c){
   const valor=(selector)=>c?.querySelector(selector)?.value||'';
-  return {tieneSancion:valor('[data-k="tieneSancion"]'),valorSancion:numeroDesdeTexto(valor('[data-k="valorSancion"]')),
+  return {tieneSancion:valor('[data-k="tieneSancion"]'),valorSancion:numeroDesdeTexto(textoValorConfirmado(c?.querySelector('[data-k="valorSancion"]'))),
     fechaSancion:valor('.compact-grid .fecha-campo'),vencimientos:[...(c?.querySelectorAll('.cuotas-mini tbody tr')||[])].map(tr=>({
       fecha:tr.querySelector('.fecha-campo')?.value||tr.querySelector('.fecha-native')?.value,
-      impuesto:numeroDesdeTexto(tr.querySelector('[data-v="impuesto"]')?.value||'')
+      impuesto:numeroDesdeTexto(textoValorConfirmado(tr.querySelector('[data-v="impuesto"]')))
   }))};
 }

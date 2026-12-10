@@ -218,7 +218,23 @@ const hashes312={
   "titulos.html": "67feb8167cdde161795c39d5b9c21ce8517cb7723d6153ec1523406351a92fd1",
   "version.json": "5c67fe1404bc2590870448bd3c3023d247cbef91698ac83d6b7259d6006c65d9"
 };
+const hashes313={
+  "index.html": "a3a9c8faf2fde7a2c605413b36ace4b66c627b6859f03cb113b3aae8093970d6",
+  "js/app.js": "448851e9366038dbe57a28165ef19eb3c6fd175f18162fd8bd2b7fc146359a3a",
+  "js/beneficio-solo-sancion-306.js": "a86da209369f0b6b7918014882403f0f3f90a8370d1039277336fc13cf379a78",
+  "js/operaciones-valores.js": "02344bc0e3151b8385d5ef17f009238dd61571aba6b7b6dc36d9c625cc1e60c1",
+  "js/tdj-core-16.33.143.js": "a9a438379878a2ea90baa53a5e52b4fb6bcde510a02cd3e249b77999214a03e0",
+  "js/tdj-import-beneficio-16.33.192.js": "ef11c318468cf4c46e6d6e2593f086f43fcd006f1fc648ff78ba09032be9b3a8",
+  "js/tdj-tasa-bridge-16.33.174.js": "561d7a1be6e3b8825f470d45121ead07f5ece1904078a27e827a79dfaba4dfca",
+  "js/tdj-visual-beneficios.js": "1f4de772c212d436cab69bb2a533d9703119258cbc419ee1bbac20ca9ccfc73b",
+  "js/tdj.js": "6938d7c23d0739ba8c2f3beec73c8fff3f4f53c9bfb35f9dc587cad155c5e2a5",
+  "liquidacion.html": "08922e07f179341543485b4b420811ec89098911e3c04d29bc6de1638e2b20c7",
+  "runtime-manifest.json": "f2923cb4b4bbd0780cb42b0e7533e21bd0aea8b7ebbf8bcdee1c06d41a550dd2",
+  "titulos.html": "7d795da73ada394adc2055e3e2a36310224ba053f37450215f1abaa668c0492f",
+  "version.json": "2e24fa7586503236709b640e4a6330f2069129076432353373fa6fb1578f385a"
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes313[file]===createHash('sha256').update(source).digest('hex'))source=read('f4e6d0041cde69f9946a49a7c29ce8968c6ca4ce',file);
   if(hashes312[file]===createHash('sha256').update(source).digest('hex'))source=read('016824d90cccf87299dbe5f65a7147288b1d64cc',file);
   if(hashes311[file]===createHash('sha256').update(source).digest('hex'))source=read('24f2d07f4053bc0830fccba57ad6131a0fda4828',file);
   if(hashes310[file]===createHash('sha256').update(source).digest('hex'))source=read('8b9676d8202788d4dae0fd1464dcbc0cc2841b57',file);

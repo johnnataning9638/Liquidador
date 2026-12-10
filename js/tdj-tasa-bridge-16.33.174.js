@@ -1,4 +1,5 @@
-import {beneficioSinCuota, datosSoloSancionTarjeta, erroresBeneficioSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.311";
+import {textoValorConfirmado} from "./operaciones-valores.js?v=16.33.313";
+import {beneficioSinCuota, datosSoloSancionTarjeta, erroresBeneficioSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.313";
 // TDJ v16.33.174 — PUENTE DE TASA POR TÍTULO × OBLIGACIÓN + RESTRICCIONES + SECUENCIA MISMA FECHA.
 // CORRECCIÓN AISLADA: replica la secuencia DIAN sin consumir un TDJ posterior
 // para cerrar un remanente de hasta $1.000 cuando ya existe excedente real de
@@ -21,7 +22,7 @@ import { fechaElegible1419TDJ } from "./tdj-tasas-203.js?v=16.33.205";
   const VAL=el=>String(el?.value??el?.getAttribute?.("data-value")??el?.getAttribute?.("value")??"").trim();
   const filas=()=>[...document.querySelectorAll("#tablaTitulos tbody tr")];
   const fila=id=>filas().find(tr=>tr.dataset.tituloId===String(id||""))||null;
-  const titulos=()=>filas().map((tr,i)=>({index:i,id:tr.dataset.tituloId||"",tdj:UPPER(tr.querySelector('[data-t="tdj"]')?.value||""),fecha:ISO(VAL(tr.querySelector('.fecha-campo'))||VAL(tr.querySelector('.fecha-native'))||""),valor:NUM(tr.querySelector('[data-t="valor"]')?.value||"")}));
+  const titulos=()=>filas().map((tr,i)=>({index:i,id:tr.dataset.tituloId||"",tdj:UPPER(tr.querySelector('[data-t="tdj"]')?.value||""),fecha:ISO(VAL(tr.querySelector('.fecha-campo'))||VAL(tr.querySelector('.fecha-native'))||""),valor:NUM(textoValorConfirmado(tr.querySelector('[data-t="valor"]')))}));
   const cards=()=>[...document.querySelectorAll('#listaObligaciones > .obligacion-card')];
   const campo=(c,k)=>VAL(c?.querySelector(`[data-k="${k}"]`));
   function fechaSancion(c){const ss=['[data-k="fechaSancion"]','[data-k="fechaPresentacion"]','[data-k*="fechaSancion"]','[data-k*="fechaPresentacion"]','[name="fechaSancion"]','[name="fechaPresentacion"]','[id="fechaSancion"]','[id="fechaPresentacion"]'];for(const s of ss){const v=ISO(VAL(c?.querySelector(s)));if(v)return v;}const l=[...(c?.querySelectorAll("label")||[])].find(x=>/FECHA\s*(DE\s*)?SANCI[ÓO]N|FECHA\s*(DE\s*)?PRESENTACI[ÓO]N/i.test(x.textContent||""));return l?ISO(VAL(l.querySelector("input,select,textarea"))):"";}
