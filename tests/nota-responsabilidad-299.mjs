@@ -23,6 +23,31 @@ if(version.version==='16.33.303'){
  console.log('Nota de responsabilidad y recursos: revisión 303 autorizada, motores y datos intactos');
  process.exit(0);
 }
+if(version.version==='16.33.312'){
+ const base='016824d90cccf87299dbe5f65a7147288b1d64cc';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ const helper='js/operaciones-valores.js';
+ assert.equal(manifest.version,version.version);
+ assert.deepEqual(manifest.files.filter(f=>f!==helper),prior.files);
+ assert.equal(manifest.files.filter(f=>f===helper).length,1);
+ const allowed=new Set(['index.html','liquidacion.html','titulos.html','js/tdj.js','js/app.js','js/tdj-core-16.33.143.js','runtime-manifest.json','version.json']);
+ for(const file of prior.files){
+  const source=fs.readFileSync(file);
+  const before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(allowed.has(file),file+': cambio fuera de alcance');
+  const actual=source.toString('utf8');
+  if(!['runtime-manifest.json','version.json'].includes(file)){
+   const entradas=actual.split('\n').filter(line=>line.includes('habilitarOperacionesValor'));
+   assert.equal(entradas.length,file==='js/app.js'?3:file==='js/tdj-core-16.33.143.js'?4:0,file);
+   assert.equal(actual.split('\n').filter(line=>!line.includes('habilitarOperacionesValor')).join('\n').replaceAll('16.33.312','16.33.311'),before.toString('utf8'),file+': solo captura y caché');
+  }
+  assert.equal(revertirVersiones286a299(actual,file),revertirVersiones286a299(before.toString('utf8'),file),file+': revisión 312 exacta');
+ }
+ console.log('Alcance 312: solo captura de importes, motores y datos intactos byte por byte.');
+ process.exit(0);
+}
 if(version.version==='16.33.311'){
  const base='24f2d07f4053bc0830fccba57ad6131a0fda4828';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));

@@ -1,3 +1,4 @@
+import {habilitarOperacionesValor} from "./operaciones-valores.js?v=16.33.312";
 import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.311";
 import {esConsultaBeneficio} from './proyeccion-beneficio-276.js?v=16.33.311';
 import {crearRespaldo,respaldoPDFExportable,prepararRespaldo} from "./importacion-web-pdf/respaldo.js?v=16.33.285";
@@ -506,6 +507,7 @@ function renderVencimientos(){
     const n=Number(v.numero)||idx+1;
     const tr=document.createElement("tr");
     tr.innerHTML=`<td>${idx+1}</td><td><input data-v="periodo" value="${esc(v.periodo??n)}" inputmode="text"></td><td>${campoFechaHtml({idText:`fechaVto-${v.id}`,idPicker:`fechaVtoPicker-${v.id}`,value:v.fecha,clase:"fecha-vto"})}</td><td><input data-v="impuesto" class="money" inputmode="numeric" value="${v.impuesto?dinero(v.impuesto):""}" placeholder="$ 0"></td><td><button class="secundario" data-clear="1">Eliminar</button></td>`;
+    habilitarOperacionesValor(tr.querySelector('[data-v="impuesto"]'));
     tr.querySelectorAll("[data-v]").forEach(el=>el.addEventListener("change",()=>{
       const key=el.dataset.v;
       const x=obligacionVencimientos.find(z=>z.id===v.id);
@@ -566,6 +568,7 @@ function renderPagos(){
     ajustarBeneficioTituloDian(p);
     const tr=document.createElement("tr"),tasa=tasaParaPago(p);
     tr.innerHTML=`<td>${i+1}</td><td><input data-k="tdj" value="${esc(p.tdj||"")}"></td><td><input data-k="recibo" value="${esc(p.recibo||"")}"></td><td>${campoFechaHtml({idText:`fechaPago-${p.id}`,idPicker:`fechaPagoPicker-${p.id}`,value:p.fecha,clase:"fecha-pago"})}</td><td><input data-k="valor" class="money" inputmode="numeric" value="${p.valor?dinero(p.valor):""}" placeholder="$ 0"></td><td><select data-k="tipo">${opcionesTipo(p.tipo)}</select></td><td>${tasa==null?"SIN DATOS":(tasa*100).toFixed(3)+"%"}</td><td><input data-k="observacion" value="${esc(p.observacion||"")}"></td><td><button class="peligro" data-del="1">Eliminar</button></td>`;
+    habilitarOperacionesValor(tr.querySelector('[data-k="valor"]'),{entero:true});
     tr.querySelectorAll("[data-k]").forEach(el=>{
       const sincronizar=(validarTipo=false)=>{
         const k=el.dataset.k;
