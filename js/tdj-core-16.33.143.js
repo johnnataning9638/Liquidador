@@ -1,3 +1,4 @@
+import {habilitarOperacionesValor} from "./operaciones-valores.js?v=16.33.312";
 import {beneficioSinCuota, erroresBeneficioSoloSancion, tiposSoloSancion} from "./beneficio-solo-sancion-306.js?v=16.33.311";
 import {esConsultaBeneficio} from './proyeccion-beneficio-276.js?v=16.33.311';
 import {crearRespaldo,respaldoPDFExportable,prepararRespaldo} from "./importacion-web-pdf/respaldo.js?v=16.33.285";
@@ -465,6 +466,7 @@ function renderCuotasEn(sec,o){
   o.vencimientos.sort((a,b)=>Number(a.numero)-Number(b.numero)).forEach((v,i)=>{
     const tr=document.createElement('tr');tr.dataset.vtoId=v.id;
     tr.innerHTML=`<td>${i+1}</td><td><input data-v="periodo" tabindex="-1" value="${esc(v.periodo??i+1)}"></td><td>${campoFecha(`vto-${v.id}`,v.fecha)}</td><td><input data-v="impuesto" class="money" inputmode="numeric" value="${v.impuesto?dinero(v.impuesto):""}" placeholder="$ 0"></td><td><button class="secundario" data-vdel tabindex="-1">Eliminar</button></td>`;
+    habilitarOperacionesValor(tr.querySelector('[data-v="impuesto"]'));
     tr.querySelector('[data-v="periodo"]').addEventListener('change',e=>v.periodo=upper(e.target.value));
     tr.querySelector('[data-v="impuesto"]').addEventListener('blur',e=>{v.impuesto=numeroDesdeTexto(e.target.value);e.target.value=v.impuesto?dinero(v.impuesto):"";});
     montarFechaDual(tr.querySelector(`#vto-${v.id}`).parentElement,iso=>v.fecha=iso);
@@ -567,6 +569,7 @@ function renderPagosEn(sec,o){
     const tr=document.createElement('tr');
     const tasa=tasaParaPagoTDJ(p);
     tr.innerHTML=`<td class="numero-fila">${i+1}</td><td><input data-p="recibo" value="${esc(p.recibo||"")}" inputmode="numeric" placeholder="Nº RECIBO"></td><td>${campoFecha(`pago-${p.id}`,p.fecha)}</td><td><input data-p="valor" class="money" inputmode="numeric" value="${p.valor?dinero(p.valor):""}" placeholder="$ 0"></td><td><select data-p="tipo" tabindex="-1">${opcionesTipoTDJ(p.tipo||"TASA DIAN",o)}</select></td><td class="tasa-pago">${textoTasaPagoTDJ(p,o)}</td><td><input data-p="observacion" value="${esc(upper(p.observacion||""))}" placeholder="OBSERVACIÓN" tabindex="-1"></td><td><button class="peligro" data-pdel tabindex="-1">Eliminar</button></td>`;
+    habilitarOperacionesValor(tr.querySelector('[data-p="valor"]'),{entero:true});
     tr.querySelectorAll('[data-p]').forEach(el=>el.addEventListener('change',()=>{
       const k=el.dataset.p;
       invalidarResultadoTDJ();
@@ -670,6 +673,7 @@ function renderTitulos(){
     const tr=document.createElement('tr');
     tr.dataset.tituloId=t.id;
     tr.innerHTML=`<td>${i+1}</td><td><input data-t="tdj" autocomplete="off" value="${esc(t.tdj||"")}" placeholder="TDJ Nº"></td><td>${campoFecha(`tdj-${t.id}`,t.fecha)}</td><td><input data-t="valor" autocomplete="off" class="money" inputmode="numeric" value="${t.valor?dinero(t.valor):""}" placeholder="$ 0"></td><td><input data-t="observacion" autocomplete="off" value="${esc(upper(t.observacion||""))}" placeholder="OBSERVACIÓN"></td><td><button class="peligro" data-del>Eliminar</button></td>`;
+    habilitarOperacionesValor(tr.querySelector('[data-t="valor"]'),{entero:true});
     const sincronizarCampoTitulo=el=>{
       const k=el.dataset.t;
       invalidarResultadoTDJ();

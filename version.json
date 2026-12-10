@@ -1,7 +1,7 @@
 {
-  "version": "16.33.311",
-  "previousVersion": "16.33.310",
-  "baseCommit": "24f2d07f4053bc0830fccba57ad6131a0fda4828",
-  "date": "2026-12-08",
-  "change": "Renombrar las ventanas de exportación PDF: Soporte Liquidación Individual y Soporte Liquidación Múltiple"
+  "version": "16.33.312",
+  "previousVersion": "16.33.311",
+  "baseCommit": "016824d90cccf87299dbe5f65a7147288b1d64cc",
+  "date": "2026-12-09",
+  "change": "Resolver operaciones aritméticas al confirmar cuotas, pagos y títulos de ambos módulos"
 }

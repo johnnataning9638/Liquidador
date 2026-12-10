@@ -208,7 +208,18 @@ const hashes311={
   "titulos.html": "cf4cbfadf808e4b14a19c6549b27227fd1f1dae9ecb782e33f01c5082e547bd7",
   "version.json": "c0343a3fa819480a52c066cf7bfa39f193ac94cf4fe3fc63a5d64c10d82c47d4"
 };
+const hashes312={
+  "index.html": "f444041094db74f02535269e6a4fefdb634a067640b86b80690b32205714f926",
+  "js/app.js": "cdd801bc1ee9d79c8cc50ed7dbc77a0de39f3607477bdfdb2e8b3f64047b9636",
+  "js/tdj-core-16.33.143.js": "80ef92459d4c7fc57786e2bc804af286d9fb23a82270a22a3e4481bbc31987b1",
+  "js/tdj.js": "fe0b01504b6a216ad2a0090eebe258b13811f545e8f6c93a45d46f465bf1ec98",
+  "liquidacion.html": "df46b64af64d2873ba9c93fe879ee4cd2bf5ed4d4b48d97483d2c292ce792a6b",
+  "runtime-manifest.json": "6557a4bc46e5bd9097e8b27a9e9a5ed4a192a2ba263ad0a8fd2316d46a199994",
+  "titulos.html": "67feb8167cdde161795c39d5b9c21ce8517cb7723d6153ec1523406351a92fd1",
+  "version.json": "5c67fe1404bc2590870448bd3c3023d247cbef91698ac83d6b7259d6006c65d9"
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes312[file]===createHash('sha256').update(source).digest('hex'))source=read('016824d90cccf87299dbe5f65a7147288b1d64cc',file);
   if(hashes311[file]===createHash('sha256').update(source).digest('hex'))source=read('24f2d07f4053bc0830fccba57ad6131a0fda4828',file);
   if(hashes310[file]===createHash('sha256').update(source).digest('hex'))source=read('8b9676d8202788d4dae0fd1464dcbc0cc2841b57',file);
   if(hashes309[file]===createHash('sha256').update(source).digest('hex'))source=read('79030db12c4f826e11bdd7bab85538493c2bc90d',file);

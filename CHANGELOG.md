@@ -1,3 +1,7 @@
+## 16.33.312 · 2026-12-09
+
+- Cuotas, pagos y títulos de ambos módulos aceptan cadenas de suma, resta, multiplicación y división al presionar Enter o salir del campo. Los importes normales y el motor mantienen su comportamiento.
+
 ## 16.33.311 · 2026-12-08
 
 - Las ventanas de exportación PDF se titulan «Soporte Liquidación Individual» y «Soporte Liquidación Múltiple». Conservan el prefijo NIT, el contenido PDF y todos los cálculos.
