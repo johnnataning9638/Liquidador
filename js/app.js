@@ -1475,10 +1475,10 @@ function estilosPdf(){
   html,body{margin:0;padding:0;background:#fff;color:#17324d;font-family:Arial,Helvetica,sans-serif}
   body{font-size:11pt}
   .pdf-soporte{width:100%;padding:0;margin:0}
-  .pdf-hoja{width:100%;height:253mm;min-height:253mm;page-break-after:always;break-after:page;overflow:hidden}
+  .pdf-hoja{width:100%;height:auto;min-height:0;page-break-after:always;break-after:page;overflow:visible}
   .pdf-hoja:last-child{page-break-after:auto;break-after:auto}
-  .pdf-pagina{width:100%;height:100%;display:block}
-  .pdf-liquidacion{width:100%;height:100%;min-height:0;overflow:hidden;border:1px solid #8aa0b2;background:#fff;break-inside:avoid;page-break-inside:avoid}
+  .pdf-pagina{width:100%;height:auto;display:block}
+  .pdf-liquidacion{width:100%;height:auto;min-height:0;overflow:hidden;border:1px solid #8aa0b2;background:#fff;break-inside:auto;page-break-inside:auto}
   .pdf-marca{display:grid;grid-template-columns:18mm 1fr 30mm;align-items:center;border-bottom:1px solid #7f9aae;background:#f5f8fa;height:10mm}
   .pdf-logo{font-weight:700;color:#007f9e;font-size:11pt;text-align:center;padding:1mm;border-right:1px solid #9aadb9}
   .pdf-titulo{text-align:center;font-weight:700;font-size:11pt;letter-spacing:.1px;padding:1mm}
@@ -1498,14 +1498,14 @@ function estilosPdf(){
   .pdf-celda strong{font-size:11pt}
   .pdf-observaciones{min-height:8mm}
   .pdf-beneficio{margin:1.5mm 2mm;padding:1.5mm;border:1px solid #9fb4c5;background:#eef5f9;font-size:9pt;color:#17324a;white-space:nowrap;overflow:hidden}
-  .pdf-intereses{margin:1.5mm 2mm;border:1px solid #8da6b7;break-inside:avoid;page-break-inside:avoid}
+  .pdf-intereses{margin:1.5mm 2mm;border:1px solid #8da6b7;break-inside:auto;page-break-inside:auto}
   .pdf-intereses h3{margin:0;padding:1.5mm;background:#dceaf4;color:#17324d;font-size:11pt}
   .pdf-intereses table{width:100%;border-collapse:collapse;table-layout:fixed}
   .pdf-intereses th,.pdf-intereses td{border:1px solid #b4c4cf;padding:1.25mm;text-align:right;font-size:9pt;line-height:1.05;white-space:nowrap}
   .pdf-intereses th:first-child,.pdf-intereses td:first-child{text-align:center}
   .pdf-intereses thead th{background:#eef4f8;font-size:8.5pt}
   .pdf-intereses tfoot th{background:#e8f1f6;font-weight:700;font-size:9pt}
-  .pdf-suspension-intereses{margin:1.5mm 2mm;border:1px solid #8da6b7;break-inside:avoid;page-break-inside:avoid}
+  .pdf-suspension-intereses{margin:1.5mm 2mm;border:1px solid #8da6b7;break-inside:auto;page-break-inside:auto}
   .pdf-suspension-intereses h3{font-size:9.5pt;margin:0;padding:1.25mm;background:#dceaf4;color:#17324d}
   .pdf-suspension-descripcion{padding:1.1mm 1.5mm;font-size:7.8pt;line-height:1.1;background:#f8fbfc;border-bottom:1px solid #b7c4cc}
   .pdf-suspension-resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm;padding:1.2mm;background:#fff}
@@ -1530,7 +1530,7 @@ function estilosPdf(){
   .pdf-aplicaciones th,.pdf-aplicaciones td{border:1px solid #b7c4cc;padding:1.1mm;font-size:8.5pt;line-height:1.05}
   .pdf-nota{text-align:center;font-weight:700;padding:1mm;font-size:8pt}
   .pdf-excedente{margin:1.5mm 2mm;padding:1.25mm 1.5mm;border:1px solid #c58a1a;background:#fff6d8;color:#7a5200;font-size:9pt}
-  .pdf-actualizacion-sancion{margin:1.5mm 2mm;border:1px solid #8da6b7;break-inside:avoid;page-break-inside:avoid}
+  .pdf-actualizacion-sancion{margin:1.5mm 2mm;border:1px solid #8da6b7;break-inside:auto;page-break-inside:auto}
   .pdf-actualizacion-sancion h3{font-size:9.5pt;margin:0;padding:1.25mm;background:#edf3f6}
   .pdf-actualizacion-sancion table{width:100%;border-collapse:collapse;table-layout:fixed}
   .pdf-actualizacion-sancion th,.pdf-actualizacion-sancion td{border:1px solid #b7c4cc;padding:1mm;font-size:7.5pt;line-height:1.02;text-align:right;white-space:nowrap}
@@ -1538,14 +1538,14 @@ function estilosPdf(){
   .pdf-actualizacion-sancion thead th{background:#eef4f8;font-size:7.2pt}
   .pdf-actualizacion-sancion tfoot th{background:#e8f1f6;font-weight:700}
   .pdf-actualizacion-descripcion{padding:1mm 1.5mm;font-size:7.5pt;line-height:1.05;background:#f8fbfc;border-bottom:1px solid #b7c4cc}
-  .pdf-bloque{margin:2mm;border:1px solid #c58a1a;background:#fffdf7;break-inside:avoid;page-break-inside:avoid}
+  .pdf-bloque{margin:2mm;border:1px solid #c58a1a;background:#fffdf7;break-inside:auto;page-break-inside:auto}
   .pdf-bloque h2{margin:0;padding:1.5mm 2mm;background:#fff6d8;color:#7a5200;font-size:11pt;border-bottom:1px solid #c58a1a}
   .pdf-bloque table{width:100%;border-collapse:collapse;table-layout:fixed}
   .pdf-bloque th,.pdf-bloque td{border:1px solid #c9a45a;padding:1.25mm;font-size:8.5pt;line-height:1.05;text-align:right;white-space:nowrap}
   .pdf-bloque th:first-child,.pdf-bloque td:first-child{text-align:center}
   .pdf-bloque thead th{background:#fff9e8;font-size:8pt}
   .pdf-bloque tfoot th{background:#fff0c2;font-weight:700}
-  .pdf-excedentes-finales{margin:2mm;border:1px solid #c58a1a;break-inside:avoid;page-break-inside:avoid}
+  .pdf-excedentes-finales{margin:2mm;border:1px solid #c58a1a;break-inside:auto;page-break-inside:auto}
   .pdf-excedentes-finales h3{font-size:9.5pt;margin:0;padding:1.25mm;background:#fff6d8;color:#7a5200}
   .pdf-excedentes-finales table{width:100%;border-collapse:collapse;table-layout:fixed}
   .pdf-excedentes-finales th,.pdf-excedentes-finales td{border:1px solid #c9a45a;padding:1mm;font-size:8pt;line-height:1.02;text-align:right;white-space:nowrap}
@@ -1567,11 +1567,20 @@ function estilosPdf(){
   @media print{
     html,body{width:210mm;background:#fff!important}
     .pdf-soporte{display:block!important;width:100%!important}
-    .pdf-hoja{display:block!important;width:100%!important;height:246.2mm!important;min-height:246.2mm!important;page-break-after:always!important;break-after:page!important}
+    .pdf-hoja{display:block!important;width:100%!important;height:auto!important;min-height:0!important;page-break-after:always!important;break-after:page!important}
     .pdf-hoja:last-child{page-break-after:auto!important;break-after:auto!important}
-    .pdf-pagina{display:block!important;width:100%!important;height:100%!important}
-    .pdf-liquidacion{display:block!important;visibility:visible!important;width:100%!important;height:100%!important}
-  }`;
+    .pdf-pagina{display:block!important;width:100%!important;height:auto!important}
+    .pdf-liquidacion{display:block!important;visibility:visible!important;width:100%!important;height:auto!important}
+  }
+  /* Paginación del soporte: fragmentar contenedores, nunca ocultar filas. */
+  .pdf-soporte .pdf-hoja,.pdf-soporte .pdf-pagina,.pdf-soporte .pdf-liquidacion{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important}
+  .pdf-soporte .pdf-bloque,.pdf-soporte .pdf-pago-completo,.pdf-soporte .pdf-intereses,.pdf-soporte .pdf-suspension-intereses,.pdf-soporte .pdf-actualizacion-sancion,.pdf-soporte .pdf-aplicaciones,.pdf-soporte .pdf-excedentes-finales,.pdf-soporte .pdf-pago,.pdf-soporte .pdf-resumen-final{overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important}
+  .pdf-soporte table{break-inside:auto!important;page-break-inside:auto!important}
+  .pdf-soporte thead{display:table-header-group!important}
+  .pdf-soporte tfoot{display:table-row-group!important}
+  .pdf-soporte tr,.pdf-soporte .pdf-marca,.pdf-soporte .pdf-datos,.pdf-soporte .pdf-obligacion,.pdf-soporte .pdf-suspension-resumen,.pdf-soporte .pdf-resumen-grid{break-inside:avoid;page-break-inside:avoid}
+  .pdf-soporte h2,.pdf-soporte h3,.pdf-soporte .pdf-pago-titulo{break-after:avoid;page-break-after:avoid}
+`;
 }
 
 function bloquePdfSinPagos(d,r){
