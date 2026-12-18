@@ -1,3 +1,8 @@
+## 16.33.315 · 2026-12-17
+
+- PDF individual y múltiple: los resúmenes de liquidación, excedentes, títulos y avisos comparten hoja cuando caben. Se preserva el salto inicial y la paginación dinámica para tablas extensas, sin cambios de cálculos ni estructura de detalle.
+- Reversión: commit base 60d0b511ccb1cc8c60c04debaa0b50d6b177539f.
+
 ## 16.33.314 · 2026-12-17
 
 - PDF individual y múltiple: altura dinámica y continuación de tablas en páginas sucesivas, sin recortar filas ni repetir totales. Se mantienen las plantillas, distribución, encabezados, colores, cálculos y la exportación Excel.

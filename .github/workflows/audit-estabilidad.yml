@@ -122,7 +122,9 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Verificar todas las filas de PDF individual y múltiple
-        run: node tests/pdf-paginacion-314.mjs
+        run: |
+          node tests/pdf-paginacion-314.mjs
+          node tests/pdf-cierre-315.mjs
 
   live-tdj-smoke:
     needs: syntax-and-integrity
