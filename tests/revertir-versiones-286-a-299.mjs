@@ -244,7 +244,7 @@ const hashes314={
   "js/tdj-core-16.33.143.js": "bafbaaba3f5f0412198310dfb72f36925223560349c464c7de01a01239a3e4a1",
   "js/tdj-pdf-cierre-16.33.188.js": "6878f38aad73cfbd443cfc4aeace62653bb91c4959569264ae1529714229e76f",
   "js/tdj-pdf-cierre-16.33.189.js": "a6f4a724ed8b3e59445fe6380b634abd90ebc8f7a29898720b2d8515138127aa",
-  "js/tdj.js": "f4b62ac3038ccf38fab28ef48944f294d921ed1a5cb56960561210fea09cc815"
+  "js/tdj.js": "45bc08838b8f1420367ecb6286926eb237ecee304a4c9200f5e3268ea1e790c7"
 };
 export function revertirVersiones286a299(source,file){
   if(hashes314[file]===createHash('sha256').update(source).digest('hex'))source=read('904cce7afaee83a5113ac01216fb68d0bf01a421',file);
