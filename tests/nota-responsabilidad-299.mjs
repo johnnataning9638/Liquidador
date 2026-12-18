@@ -23,6 +23,36 @@ if(version.version==='16.33.303'){
  console.log('Nota de responsabilidad y recursos: revisión 303 autorizada, motores y datos intactos');
  process.exit(0);
 }
+if(version.version==='16.33.314'){
+ const base='904cce7afaee83a5113ac01216fb68d0bf01a421';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.equal(manifest.version,version.version);
+ assert.deepEqual(manifest.files,prior.files);
+ const css=new Map([
+  ['js/app.js',/function estilosPdf\(\)\{\s*return `[\s\S]*?`;/],
+  ['js/tdj-core-16.33.143.js',/const css=`\s*@page[\s\S]*?`;/],
+  ['js/tdj-pdf-cierre-16.33.188.js',/style.textContent=`[\s\S]*?`;/],
+  ['js/tdj-pdf-cierre-16.33.189.js',/const CSS=`[\s\S]*?`;/]
+ ]);
+ const allowed=new Set([...css.keys(),'js/tdj.js','index.html','liquidacion.html','titulos.html','runtime-manifest.json','version.json']);
+ for(const file of manifest.files){
+  const source=fs.readFileSync(file);
+  const before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(allowed.has(file),file+': cambio fuera de alcance');
+  const actual=source.toString('utf8'),previous=before.toString('utf8');
+  if(css.has(file)){
+   assert.match(actual,css.get(file));assert.match(previous,css.get(file));
+   assert.equal(actual.replace(css.get(file),'CSS').replace('tdj-pdf-cierre-16.33.188.js?v=16.33.314','tdj-pdf-cierre-16.33.188.js?v=16.33.311'),previous.replace(css.get(file),'CSS'),file+': solo CSS de impresión');
+  }else if(!['runtime-manifest.json','version.json'].includes(file)){
+   assert.equal(actual.replaceAll('16.33.314','16.33.313'),previous,file+': solo versión/caché');
+  }
+  assert.equal(revertirVersiones286a299(actual,file),revertirVersiones286a299(previous,file),file+': revisión 314 exacta');
+ }
+ console.log('Alcance 314: CSS PDF y caché únicamente; motores, datos y plantillas intactos.');
+ process.exit(0);
+}
 if(version.version==='16.33.313'){
  const base='f4e6d0041cde69f9946a49a7c29ce8968c6ca4ce';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
