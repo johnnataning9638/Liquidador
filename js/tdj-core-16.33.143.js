@@ -2536,6 +2536,12 @@ async function exportarPdfTDJ(){
   .pdf-soporte tfoot{display:table-row-group!important}
   .pdf-soporte tr,.pdf-soporte .pdf-marca,.pdf-soporte .pdf-datos,.pdf-soporte .pdf-obligacion,.pdf-soporte .pdf-suspension-resumen,.pdf-soporte .pdf-resumen-grid{break-inside:avoid;page-break-inside:avoid}
   .pdf-soporte h2,.pdf-soporte h3,.pdf-soporte .pdf-pago-titulo{break-after:avoid;page-break-after:avoid}
+  /* Cierre continuo: conservar el salto inicial y aprovechar el espacio entre resúmenes. */
+  @media print{
+    .pdf-soporte > .pdf-hoja-final-resumen,.pdf-soporte > .pdf-hoja-advertencias{break-after:auto!important;page-break-after:auto!important;break-inside:avoid!important;page-break-inside:avoid!important}
+    .pdf-soporte > .pdf-hoja-final-resumen + .pdf-hoja-final-resumen,.pdf-soporte > .pdf-hoja-final-resumen + .pdf-hoja-advertencias,.pdf-soporte > .pdf-hoja-advertencias + .pdf-hoja-advertencias{break-before:auto!important;page-break-before:auto!important;margin-top:2mm}
+    .pdf-soporte > .pdf-hoja-final-resumen .pdf-marca{break-after:avoid;page-break-after:avoid}
+  }
 `;
     if(!paginas.length)throw new Error("NO HAY CONTENIDO PARA GENERAR EL SOPORTE PDF. VERIFIQUE LA OBLIGACIÓN, LA FECHA DE CORTE O LOS MOVIMIENTOS REGISTRADOS.");
     const win=window.open("","_blank","width=1200,height=1000");

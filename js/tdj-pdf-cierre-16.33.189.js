@@ -1,7 +1,7 @@
 // TDJ PDF CIERRE v16.33.189
 // Homologación visual FINAL con el resumen PDF del Liquidador DIAN.
 // No modifica cálculos, motores, distribución, cronología, endoso ni datos.
-import "./tdj-pdf-cierre-16.33.188.js?v=16.33.314";
+import "./tdj-pdf-cierre-16.33.188.js?v=16.33.315";
 
 (function(){
   "use strict";
@@ -70,6 +70,12 @@ import "./tdj-pdf-cierre-16.33.188.js?v=16.33.314";
   .pdf-soporte tfoot{display:table-row-group!important}
   .pdf-soporte tr,.pdf-soporte .pdf-marca,.pdf-soporte .pdf-datos,.pdf-soporte .pdf-obligacion,.pdf-soporte .pdf-suspension-resumen,.pdf-soporte .pdf-resumen-grid{break-inside:avoid;page-break-inside:avoid}
   .pdf-soporte h2,.pdf-soporte h3,.pdf-soporte .pdf-pago-titulo{break-after:avoid;page-break-after:avoid}
+  /* Cierre continuo: conservar el salto inicial y aprovechar el espacio entre resúmenes. */
+  @media print{
+    .pdf-soporte > .pdf-hoja-final-resumen,.pdf-soporte > .pdf-hoja-advertencias{break-after:auto!important;page-break-after:auto!important;break-inside:avoid!important;page-break-inside:avoid!important}
+    .pdf-soporte > .pdf-hoja-final-resumen + .pdf-hoja-final-resumen,.pdf-soporte > .pdf-hoja-final-resumen + .pdf-hoja-advertencias,.pdf-soporte > .pdf-hoja-advertencias + .pdf-hoja-advertencias{break-before:auto!important;page-break-before:auto!important;margin-top:2mm}
+    .pdf-soporte > .pdf-hoja-final-resumen .pdf-marca{break-after:avoid;page-break-after:avoid}
+  }
 `;
 
   function enhance(win){
@@ -91,10 +97,10 @@ import "./tdj-pdf-cierre-16.33.188.js?v=16.33.314";
         sec.classList.add("pdf-hoja-final-resumen","pdf-hoja-final-tdj-189");
       });
       sections.forEach((sec,i)=>{
-        sec.style.breakBefore="page";
-        sec.style.pageBreakBefore="always";
-        sec.style.breakAfter=i===sections.length-1?"auto":"page";
-        sec.style.pageBreakAfter=i===sections.length-1?"auto":"always";
+        sec.style.breakBefore=i===0?"page":"auto";
+        sec.style.pageBreakBefore=i===0?"always":"auto";
+        sec.style.breakAfter="auto";
+        sec.style.pageBreakAfter="auto";
       });
     };
     apply();

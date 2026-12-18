@@ -23,6 +23,36 @@ if(version.version==='16.33.303'){
  console.log('Nota de responsabilidad y recursos: revisión 303 autorizada, motores y datos intactos');
  process.exit(0);
 }
+if(version.version==='16.33.315'){
+ const base='60d0b511ccb1cc8c60c04debaa0b50d6b177539f';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.equal(manifest.version,version.version);
+ assert.deepEqual(manifest.files,prior.files);
+ const pdf=new Set(['js/app.js','js/tdj-core-16.33.143.js','js/tdj-pdf-cierre-16.33.188.js','js/tdj-pdf-cierre-16.33.189.js']);
+ const allowed=new Set([...pdf,'js/tdj.js','index.html','liquidacion.html','titulos.html','runtime-manifest.json','version.json']);
+ for(const file of manifest.files){
+  const source=fs.readFileSync(file);
+  const before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(allowed.has(file),file+': cambio fuera de alcance');
+  const actual=source.toString('utf8'),previous=before.toString('utf8');
+  if(!['runtime-manifest.json','version.json'].includes(file)){
+   let restored=actual.replaceAll('16.33.315','16.33.314');
+   if(pdf.has(file)){
+    const css=/  \/\* Cierre continuo: conservar el salto inicial y aprovechar el espacio entre resúmenes\. \*\/[\s\S]*?\n  }\n/;
+    assert.match(restored,css);restored=restored.replace(css,'');
+   }
+   if(file==='js/tdj-pdf-cierre-16.33.189.js'){
+    restored=restored.replace('sec.style.breakBefore=i===0?"page":"auto";\n        sec.style.pageBreakBefore=i===0?"always":"auto";\n        sec.style.breakAfter="auto";\n        sec.style.pageBreakAfter="auto";','sec.style.breakBefore="page";\n        sec.style.pageBreakBefore="always";\n        sec.style.breakAfter=i===sections.length-1?"auto":"page";\n        sec.style.pageBreakAfter=i===sections.length-1?"auto":"always";');
+   }
+   assert.equal(restored,previous,file+': solo paginación de cierre y caché');
+  }
+  assert.equal(revertirVersiones286a299(actual,file),revertirVersiones286a299(previous,file),file+': revisión 315 exacta');
+ }
+ console.log('Alcance 315: cierre PDF y caché exclusivamente; motores y datos intactos.');
+ process.exit(0);
+}
 if(version.version==='16.33.314'){
  const base='904cce7afaee83a5113ac01216fb68d0bf01a421';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
