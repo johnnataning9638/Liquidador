@@ -1,17 +1,17 @@
-import {instalarPegadoUnicoTitulosTDJ} from "./tdj-pegado-unico-209.js?v=16.33.313";
+import {instalarPegadoUnicoTitulosTDJ} from "./tdj-pegado-unico-209.js?v=16.33.314";
 instalarPegadoUnicoTitulosTDJ();
 // TDJ v16.33.212 — navegación TAB + tasa individual + restricciones + secuencia/reconciliación + cierre PDF + recuperación de beneficios Excel + identidad estable por obligación + resolución robusta de contexto + remanente antes de endoso + silencio de alerta falsa de endoso.
 // Las capas de secuencia se cargan de forma estática para eliminar la carrera
 // de módulos que podía dejar la trazabilidad en un estado diferente al PDF.
-import "./tdj-tasa-bridge-16.33.174.js?v=16.33.313";
-import "./tdj-secuencia-guard-16.33.185.js?v=16.33.313";
+import "./tdj-tasa-bridge-16.33.174.js?v=16.33.314";
+import "./tdj-secuencia-guard-16.33.185.js?v=16.33.314";
 import "./tdj-pdf-cierre-16.33.189.js?v=16.33.314";
-import "./tdj-import-beneficio-16.33.192.js?v=16.33.313";
-import "./tdj-fecha-corte-sin-pagos-16.33.193.js?v=16.33.313";
-import "./tdj-beneficio-contexto-16.33.194.js?v=16.33.313";
-import "./tdj-obligacion-identity-16.33.195.js?v=16.33.313";
-import "./tdj-obligacion-contexto-16.33.196.js?v=16.33.313";
-import "./tdj-obligacion-contexto-16.33.197.js?v=16.33.313";
+import "./tdj-import-beneficio-16.33.192.js?v=16.33.314";
+import "./tdj-fecha-corte-sin-pagos-16.33.193.js?v=16.33.314";
+import "./tdj-beneficio-contexto-16.33.194.js?v=16.33.314";
+import "./tdj-obligacion-identity-16.33.195.js?v=16.33.314";
+import "./tdj-obligacion-contexto-16.33.196.js?v=16.33.314";
+import "./tdj-obligacion-contexto-16.33.197.js?v=16.33.314";
 
 (function(){
   function omitirObservacion(){document.querySelectorAll('#tablaTitulos tbody [data-t="observacion"]').forEach(function(el){el.tabIndex=-1;});}
@@ -32,4 +32,4 @@ import "./tdj-obligacion-contexto-16.33.197.js?v=16.33.313";
 // preserva los movimientos TDJ reales posteriores.
 import("./tdj-core-16.33.143.js?v=16.33.314");
 // Capa visual TDJ × OBLIGACIÓN.
-import("./tdj-visual-beneficios.js?v=16.33.313");
+import("./tdj-visual-beneficios.js?v=16.33.314");
