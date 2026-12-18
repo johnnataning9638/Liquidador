@@ -233,7 +233,21 @@ const hashes313={
   "titulos.html": "7d795da73ada394adc2055e3e2a36310224ba053f37450215f1abaa668c0492f",
   "version.json": "2e24fa7586503236709b640e4a6330f2069129076432353373fa6fb1578f385a"
 };
+// Reversión exacta de la presentación PDF 314 para conservar las auditorías históricas.
+const hashes314={
+  "index.html": "98077a010aad8c4087359b7b3c8ae89bdcbd2971ac5e06ec676a500803f4013f",
+  "liquidacion.html": "a8ffc3607edf6ae21d50e047c76814317fd6d83e562565119aa85057b1760dec",
+  "titulos.html": "01a79e5b1909559814affc5213521252703bfd1e9ddfd6cf2f44d71810952dad",
+  "version.json": "e542f595f4dd28d385cd70f7c824ecb74ff4f79a011655743c6cfdfe7a979931",
+  "runtime-manifest.json": "fb797edc25c7eb27a4050191d6f372e1a7249f159e566ff434e94536b8e0c2c5",
+  "js/app.js": "267c7338717d4955ccfe83ebc0972ccc661372fe3c8fed15313d7f73daf32fff",
+  "js/tdj-core-16.33.143.js": "bafbaaba3f5f0412198310dfb72f36925223560349c464c7de01a01239a3e4a1",
+  "js/tdj-pdf-cierre-16.33.188.js": "6878f38aad73cfbd443cfc4aeace62653bb91c4959569264ae1529714229e76f",
+  "js/tdj-pdf-cierre-16.33.189.js": "a6f4a724ed8b3e59445fe6380b634abd90ebc8f7a29898720b2d8515138127aa",
+  "js/tdj.js": "45bc08838b8f1420367ecb6286926eb237ecee304a4c9200f5e3268ea1e790c7"
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes314[file]===createHash('sha256').update(source).digest('hex'))source=read('904cce7afaee83a5113ac01216fb68d0bf01a421',file);
   if(hashes313[file]===createHash('sha256').update(source).digest('hex'))source=read('f4e6d0041cde69f9946a49a7c29ce8968c6ca4ce',file);
   if(hashes312[file]===createHash('sha256').update(source).digest('hex'))source=read('016824d90cccf87299dbe5f65a7147288b1d64cc',file);
   if(hashes311[file]===createHash('sha256').update(source).digest('hex'))source=read('24f2d07f4053bc0830fccba57ad6131a0fda4828',file);

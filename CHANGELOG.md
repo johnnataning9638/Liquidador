@@ -1,3 +1,8 @@
+## 16.33.314 · 2026-12-17
+
+- PDF individual y múltiple: altura dinámica y continuación de tablas en páginas sucesivas, sin recortar filas ni repetir totales. Se mantienen las plantillas, distribución, encabezados, colores, cálculos y la exportación Excel.
+- Reversión: commit base 904cce7afaee83a5113ac01216fb68d0bf01a421. Sin cambios de datos ni Supabase.
+
 ## 16.33.313 · 2026-12-09
 
 - Cuotas, pagos, títulos y sanción muestran la operación editable al enfocar el campo en ambos módulos. Al confirmar vuelven a mostrar el importe; los cálculos, exportaciones y guardados reciben el valor numérico. Las operaciones se conservan en la sesión de captura, no se guardan en los soportes.

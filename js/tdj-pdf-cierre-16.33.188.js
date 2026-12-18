@@ -228,12 +228,21 @@
 
       const style=doc.createElement("style");
       style.textContent=`
-        .pdf-hoja-final-tdj-188{height:246.2mm!important;min-height:246.2mm!important;overflow:hidden!important;break-before:page!important;page-break-before:always!important;break-after:page!important;page-break-after:always!important;display:block!important}
+        .pdf-hoja-final-tdj-188{height:auto!important;min-height:0!important;overflow:hidden!important;break-before:page!important;page-break-before:always!important;break-after:page!important;page-break-after:always!important;display:block!important}
         .pdf-hoja-final-tdj-188:last-child{break-after:auto!important;page-break-after:auto!important}
-        .pdf-hoja-final-tdj-188>.pdf-liquidacion{height:auto!important;min-height:0!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important}
+        .pdf-hoja-final-tdj-188>.pdf-liquidacion{height:auto!important;min-height:0!important;overflow:hidden!important;break-inside:auto!important;page-break-inside:auto!important}
         .pdf-hoja-final-tdj-188>.pdf-liquidacion .pdf-marca{height:10mm}
-        .pdf-hoja-final-tdj-188 .pdf-bloque,.pdf-hoja-final-tdj-188 .pdf-actualizacion-sancion{break-inside:avoid!important;page-break-inside:avoid!important}
-      `;
+        .pdf-hoja-final-tdj-188 .pdf-bloque,.pdf-hoja-final-tdj-188 .pdf-actualizacion-sancion{break-inside:auto!important;page-break-inside:auto!important}
+      
+  /* Paginación del soporte: fragmentar contenedores, nunca ocultar filas. */
+  .pdf-soporte .pdf-hoja,.pdf-soporte .pdf-pagina,.pdf-soporte .pdf-liquidacion{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important}
+  .pdf-soporte .pdf-bloque,.pdf-soporte .pdf-pago-completo,.pdf-soporte .pdf-intereses,.pdf-soporte .pdf-suspension-intereses,.pdf-soporte .pdf-actualizacion-sancion,.pdf-soporte .pdf-aplicaciones,.pdf-soporte .pdf-excedentes-finales,.pdf-soporte .pdf-pago,.pdf-soporte .pdf-resumen-final{overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important}
+  .pdf-soporte table{break-inside:auto!important;page-break-inside:auto!important}
+  .pdf-soporte thead{display:table-header-group!important}
+  .pdf-soporte tfoot{display:table-row-group!important}
+  .pdf-soporte tr,.pdf-soporte .pdf-marca,.pdf-soporte .pdf-datos,.pdf-soporte .pdf-obligacion,.pdf-soporte .pdf-suspension-resumen,.pdf-soporte .pdf-resumen-grid{break-inside:avoid;page-break-inside:avoid}
+  .pdf-soporte h2,.pdf-soporte h3,.pdf-soporte .pdf-pago-titulo{break-after:avoid;page-break-after:avoid}
+`;
       doc.head.appendChild(style);
       return "<!doctype html>"+doc.documentElement.outerHTML;
     }catch(e){

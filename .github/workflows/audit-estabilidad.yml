@@ -112,6 +112,18 @@ jobs:
           test "$(grep -o 'class=\"[^\"]*btn-calcular-normal[^\"]*\"' liquidacion.html | wc -l)" -eq 3
           grep -q 'querySelectorAll(\".btn-calcular-normal\").*addEventListener(\"click\",calcular)' js/app.js
 
+  pdf-paginacion:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Chromium y Poppler
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Verificar todas las filas de PDF individual y múltiple
+        run: node tests/pdf-paginacion-314.mjs
+
   live-tdj-smoke:
     needs: syntax-and-integrity
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

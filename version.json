@@ -1,7 +1,7 @@
 {
-  "version": "16.33.313",
-  "previousVersion": "16.33.312",
-  "baseCommit": "f4e6d0041cde69f9946a49a7c29ce8968c6ca4ce",
-  "date": "2026-12-09",
-  "change": "Editar operaciones confirmadas al volver al importe e incluir el valor de sanción"
+  "version": "16.33.314",
+  "previousVersion": "16.33.313",
+  "baseCommit": "904cce7afaee83a5113ac01216fb68d0bf01a421",
+  "date": "2026-12-17",
+  "change": "Paginación dinámica de soportes PDF individual y múltiple sin pérdida de filas"
 }
