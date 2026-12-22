@@ -1,7 +1,7 @@
 {
-  "version": "16.33.317",
-  "previousVersion": "16.33.316",
-  "baseCommit": "0d20da0b218c7831cea81e542fbc82b0b0c4d0ff",
+  "version": "16.33.318",
+  "previousVersion": "16.33.317",
+  "baseCommit": "b1638aa8d128303a780b86301c49076b7615934f",
   "date": "2026-12-22",
-  "change": "Tasa fecha de pago en ambos tramos de liquidación oficial individual; privada, SIMPLE y múltiple intactos"
+  "change": "Divisor 365/366 del año del pago en ambos tramos de liquidación oficial individual; privada, SIMPLE y múltiple intactos"
 }
