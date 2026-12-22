@@ -276,9 +276,12 @@ const hashes316={
 const hashes317={
   "js/motor-liquidacion-oficial.js": "efa1023ba3464f7be416035b975c18c78aa887a24a80dadff147b1f4c4a82662",
   "js/app.js": "c5f874eed795eef80043975eef7b82e2f2e1f41190a777d05ee497c8ad248032",
-  "liquidacion.html": "9c86be1f74215d4102a14a1c95b6aab4ea9a79c5f5ccec78f88cd43985110c5b",
+  "liquidacion.html": "bf83e4a0d40cc1c63855f953df59968b6ff7193f96e907542dbdbd24387971fc",
   "runtime-manifest.json": "485510d8053991a28bf016a09be52df884a84caf7d7faa90c8d5420a4149cd0e",
-  "version.json": "c9f65c5a54551d0f54061d70ab2c525060c33eacdcd91f36cf8576c495dd6342"
+  "version.json": "c9f65c5a54551d0f54061d70ab2c525060c33eacdcd91f36cf8576c495dd6342",
+  "index.html": "35eba9c43629f374b22a24d640eec88c7d5ee2f2885ad4f6e59a5fe62f7a7f86",
+  "titulos.html": "993b44ff84971935d1cc13a39e75e9991f9407a0ceade84fc2e58217a74c9363",
+  "js/tdj.js": "7afca6ec17d2eb07b4ed485112205a6d5b025e0a9ceeffc9fdc023bdf6157332"
 };
 export function revertirVersiones286a299(source,file){
   if(hashes317[file]===createHash('sha256').update(source).digest('hex'))source=read('0d20da0b218c7831cea81e542fbc82b0b0c4d0ff',file);
