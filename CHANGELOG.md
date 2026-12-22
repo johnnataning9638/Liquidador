@@ -1,3 +1,9 @@
+## 16.33.316 · 2026-12-22
+
+- Importación PDF 1116: reconoce PRODUCTOS ULTRAPROCESADOS y saldo IMPUESTO A LOS PROD (113), exclusivamente para el impuesto correspondiente. Lector compartido DIAN/TDJ, sin cambios de cálculo, parámetros tributarios ni Supabase.
+- Prueba de regresión con datos sintéticos y verificación local del PDF original, sin publicar datos del contribuyente.
+- Reversión: commit base 1cf83c887d5f5afe0d9ceeff524e1615d103a622.
+
 ## 16.33.315 · 2026-12-17
 
 - PDF individual y múltiple: los resúmenes de liquidación, excedentes, títulos y avisos comparten hoja cuando caben. Se preserva el salto inicial y la paginación dinámica para tablas extensas, sin cambios de cálculos ni estructura de detalle.

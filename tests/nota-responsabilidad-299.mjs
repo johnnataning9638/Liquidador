@@ -23,6 +23,29 @@ if(version.version==='16.33.303'){
  console.log('Nota de responsabilidad y recursos: revisión 303 autorizada, motores y datos intactos');
  process.exit(0);
 }
+if(version.version==='16.33.316'){
+ const base='1cf83c887d5f5afe0d9ceeff524e1615d103a622';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.equal(manifest.version,version.version);
+ assert.deepEqual(manifest.files,prior.files);
+ const allowed=new Set(['index.html','liquidacion.html','titulos.html','js/tdj.js','js/app.js','js/tdj-core-16.33.143.js','js/importacion-web-pdf/modelo.js','js/importacion-web-pdf/pdf.js','js/importacion-web-pdf/ui.js','runtime-manifest.json','version.json']);
+ for(const file of manifest.files){
+  const source=fs.readFileSync(file);
+  const before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(allowed.has(file),file+': cambio fuera de alcance');
+  const actual=source.toString('utf8'),previous=before.toString('utf8');
+  if(['index.html','liquidacion.html','titulos.html','js/tdj.js'].includes(file))assert.equal(actual.replaceAll('16.33.316','16.33.315'),previous,file+': solo versión/caché');
+  if(['js/app.js','js/tdj-core-16.33.143.js'].includes(file))assert.equal(actual.replace("modelo.js?v=16.33.316","modelo.js"),previous,file+': solo caché del importador');
+  if(file==='js/importacion-web-pdf/ui.js')assert.equal(actual.replace('pdf.js?v=16.33.316','pdf.js?v=16.33.311'),previous);
+  if(file==='js/importacion-web-pdf/modelo.js')assert.equal(actual.split('\n').filter(l=>!l.includes("s==='PRODUCTOS ULTRAPROCESADOS'")).join('\n'),previous);
+  if(file==='js/importacion-web-pdf/pdf.js')assert.equal(actual.split('\n').filter(l=>!l.includes("saldo==='IMPUESTO A LOS PROD'")).join('\n').replace('modelo.js?v=16.33.316','modelo.js?v=16.33.311'),previous);
+  assert.equal(revertirVersiones286a299(actual,file),revertirVersiones286a299(previous,file),file+': revisión 316 exacta');
+ }
+ console.log('Alcance 316: importador ultraprocesados y caché exclusivamente; motores y datos intactos.');
+ process.exit(0);
+}
 if(version.version==='16.33.315'){
  const base='60d0b511ccb1cc8c60c04debaa0b50d6b177539f';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));

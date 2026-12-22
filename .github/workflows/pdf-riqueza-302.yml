@@ -17,6 +17,7 @@ jobs:
         run: |
           node tests/pdf-riqueza-302.mjs
           node tests/pdf-plasticos-300.mjs
+          node tests/pdf-ultraprocesados-316.mjs
           node tests/importacion-web-pdf-273.mjs
       - name: Comprobar integridad de motores y parámetros
         run: |
