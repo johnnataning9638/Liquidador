@@ -1,7 +1,7 @@
 {
-  "version": "16.33.316",
-  "previousVersion": "16.33.315",
-  "baseCommit": "1cf83c887d5f5afe0d9ceeff524e1615d103a622",
+  "version": "16.33.317",
+  "previousVersion": "16.33.316",
+  "baseCommit": "0d20da0b218c7831cea81e542fbc82b0b0c4d0ff",
   "date": "2026-12-22",
-  "change": "Importación PDF 1116 de productos comestibles ultraprocesados (saldo 113) en ambos módulos"
+  "change": "Tasa fecha de pago en ambos tramos de liquidación oficial individual; privada, SIMPLE y múltiple intactos"
 }
