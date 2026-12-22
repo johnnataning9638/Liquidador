@@ -1,3 +1,12 @@
+## 16.33.318 · 2026-12-22
+
+- Liquidación oficial individual: divisor anual de la fecha real del pago o corte en todos los tramos; mantiene tasa de pago, factor, días, suspensión y redondeo a miles. Privada, SIMPLE y TDJ sin modificaciones de cálculo.
+- Reversión: commit base b1638aa8d128303a780b86301c49076b7615934f.
+
+## 16.33.317 · 2026-12-22
+
+- Tasa de fecha de pago en ambos tramos de liquidación oficial individual; privada, SIMPLE y múltiple intactos.
+
 ## 16.33.316 · 2026-12-22
 
 - Importación PDF 1116: reconoce PRODUCTOS ULTRAPROCESADOS y saldo IMPUESTO A LOS PROD (113), exclusivamente para el impuesto correspondiente. Lector compartido DIAN/TDJ, sin cambios de cálculo, parámetros tributarios ni Supabase.

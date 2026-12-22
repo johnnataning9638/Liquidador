@@ -71,10 +71,14 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
     // no con la fecha de finalización de cada fase judicial.
     const tasaPago=usarTasaPago?(tasaFija!=null?Number(tasaFija):this.tasaPorFecha(pago,tipo)):null;
 
+    // El divisor también pertenece al año del pago real, no al cierre judicial del tramo.
+    const divisorPago=usarTasaPago?this.diasDelAnio(pago):null;
     const agregarTramo=(desde,hasta,permitir)=>{
       if(!permitir||!desde||!hasta||hasta<=desde)return 0;
+      const dias=diasEntre(desde,hasta);
+      const tasaAplicada=Number.isFinite(tasaPago)?tasaPago*Number(factor||1):null;
       const ih=usarTasaPago
-        ?(Number.isFinite(tasaPago)?this.interesExcelPost2012(base,desde,hasta,{tipo,factor,tasaFija:tasaPago}):{valor:null,dias:diasEntre(desde,hasta),metodologia:"INTERES_SIMPLE_DIARIO_EXCEL",tramos:[]})
+        ?(tasaAplicada!=null?{valor:roundMil(Number(base)*tasaAplicada/divisorPago*dias),dias,tasa:tasaAplicada,metodologia:"INTERES_SIMPLE_DIARIO_EXCEL",tramos:[{desde,hasta,dias,tasa:tasaAplicada,metodologia:"INTERES_SIMPLE_DIARIO_EXCEL"}]}:{valor:null,dias,metodologia:"INTERES_SIMPLE_DIARIO_EXCEL",tramos:[]})
         :this.interesParaPago(base,desde,hasta,{tipo,factor,tasaFija});
       if(ih.valor==null){
         tramos.push({desde,hasta,dias:diasEntre(desde,hasta),valor:null,metodologia:ih.metodologia,advertencia:"No hay tasa histórica suficiente para cerrar este tramo."});

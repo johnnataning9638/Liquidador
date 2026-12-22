@@ -283,7 +283,19 @@ const hashes317={
   "titulos.html": "993b44ff84971935d1cc13a39e75e9991f9407a0ceade84fc2e58217a74c9363",
   "js/tdj.js": "7afca6ec17d2eb07b4ed485112205a6d5b025e0a9ceeffc9fdc023bdf6157332"
 };
+// Conservar auditorías anteriores solo si el contenido 318 coincide exactamente.
+const hashes318={
+  "index.html": "4eb86ca8d479c662be93b5ae32ed7f6784416b1d53ea16ab68046a73ef33ddf4",
+  "liquidacion.html": "e8947f37edcab7fed58b2d52ec0d010ac59758992aeec3da87269bff145413f1",
+  "titulos.html": "64c9ed33f98716e5eaa5c0bcb5d54f00ab43cd3eee7bf29e1f74040857958571",
+  "js/app.js": "0ccf7614cb4eaff218110c30fbd3d92baebb9b8ce038ededead468c2c48ed7f1",
+  "js/tdj.js": "8a99c340ed4d9cc6b4009ef4d2db6e9f8802505e600c5c615df93c71ef88ee01",
+  "js/motor-liquidacion-oficial.js": "357fb2697e6523f4ea57b5bfeb0c8b77786220078d66b34c8c1faf8a5c7d4912",
+  "version.json": "eb718341b293ba9fef4f25851b4bd07595ae7d873ae0430789479e087a97add5",
+  "runtime-manifest.json": "39545807b42926de4c5fda1c185cbf238ff334c46f5150033e4aa78e2cfba90e"
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes318[file]===createHash('sha256').update(source).digest('hex'))source=read('b1638aa8d128303a780b86301c49076b7615934f',file);
   if(hashes317[file]===createHash('sha256').update(source).digest('hex'))source=read('0d20da0b218c7831cea81e542fbc82b0b0c4d0ff',file);
   if(hashes316[file]===createHash('sha256').update(source).digest('hex'))source=read('1cf83c887d5f5afe0d9ceeff524e1615d103a622',file);
   if(hashes315[file]===createHash('sha256').update(source).digest('hex'))source=read('60d0b511ccb1cc8c60c04debaa0b50d6b177539f',file);
