@@ -272,7 +272,19 @@ const hashes316={
   "js/tdj-core-16.33.143.js": "72fc9eac967070af798d86aa8d85e7ed540fcb322a2f93eccc4a332ed9707016",
   "runtime-manifest.json": "f52213bbef33d3dbc01cd1d14a6c0a77bc529fff74c04773b75b5355a7c6fa91"
 };
+// Reversión exclusiva de la corrección oficial 317 aprobada y verificada por hash.
+const hashes317={
+  "js/motor-liquidacion-oficial.js": "efa1023ba3464f7be416035b975c18c78aa887a24a80dadff147b1f4c4a82662",
+  "js/app.js": "c5f874eed795eef80043975eef7b82e2f2e1f41190a777d05ee497c8ad248032",
+  "liquidacion.html": "bf83e4a0d40cc1c63855f953df59968b6ff7193f96e907542dbdbd24387971fc",
+  "runtime-manifest.json": "485510d8053991a28bf016a09be52df884a84caf7d7faa90c8d5420a4149cd0e",
+  "version.json": "c9f65c5a54551d0f54061d70ab2c525060c33eacdcd91f36cf8576c495dd6342",
+  "index.html": "35eba9c43629f374b22a24d640eec88c7d5ee2f2885ad4f6e59a5fe62f7a7f86",
+  "titulos.html": "993b44ff84971935d1cc13a39e75e9991f9407a0ceade84fc2e58217a74c9363",
+  "js/tdj.js": "7afca6ec17d2eb07b4ed485112205a6d5b025e0a9ceeffc9fdc023bdf6157332"
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes317[file]===createHash('sha256').update(source).digest('hex'))source=read('0d20da0b218c7831cea81e542fbc82b0b0c4d0ff',file);
   if(hashes316[file]===createHash('sha256').update(source).digest('hex'))source=read('1cf83c887d5f5afe0d9ceeff524e1615d103a622',file);
   if(hashes315[file]===createHash('sha256').update(source).digest('hex'))source=read('60d0b511ccb1cc8c60c04debaa0b50d6b177539f',file);
   if(hashes314[file]===createHash('sha256').update(source).digest('hex'))source=read('904cce7afaee83a5113ac01216fb68d0bf01a421',file);

@@ -9,7 +9,7 @@ import {resultadoExcedentesSoporte} from "./excedentes-soporte.js?v=16.33.311";
 import {dinero,numeroDesdeTexto,truncarValorEntero,fechaISO,fechaVisible} from "./utilidades.js?v=16.33.161";
 import {importarDatosInteligente} from "./importador.js?v=16.33.161";
 import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.311";
-import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.311";
+import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.317";
 import {ActualizadorSancion} from "./actualizacion-sancion.js?v=16.33.161";
 import {CalendarioTributario} from "./calendario-tributario.js?v=16.33.161";
 import {MotorNormativoHistorico} from "./motor-normativo-historico.js?v=16.33.161";
@@ -171,7 +171,7 @@ function guardarTasasPersonalizadas(){localStorage.setItem("liquidador_dian_tasa
 function reconstruirMotor(){
   actualizadorSancion=new ActualizadorSancion({ipc});
   motorPrivado=protegerMinimaUVT(new MotorLiquidacion({uvt,tasasMoratorias,ipc,beneficios,sanciones,reglasObligaciones}));
-  motorOficial=protegerMinimaUVT(new MotorLiquidacionOficial({uvt,tasasMoratorias,ipc,beneficios,sanciones,reglasObligaciones}));
+  motorOficial=protegerMinimaUVT(new MotorLiquidacionOficial({uvt,tasasMoratorias,ipc,beneficios,sanciones,reglasObligaciones,tasaPagoOficialIndividual:true}));
   seleccionarMotorPorTipo();
 }
 function seleccionarMotorPorTipo(){
