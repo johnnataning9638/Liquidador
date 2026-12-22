@@ -2440,7 +2440,7 @@ window.addEventListener("DOMContentLoaded",async()=>{
 });
 
 // BEGIN IMPORTACION WEB PDF 273 — adaptador de campos; motores e importadores previos intactos.
-import {prepararImportacion as prepararWebPDF273} from './importacion-web-pdf/modelo.js';
+import {prepararImportacion as prepararWebPDF273} from './importacion-web-pdf/modelo.js?v=16.33.316';
 let procedenciaWebPDF273=null;
 export function contextoImportacionWebPDF273(){
  const meta=procedenciaWebPDF273?.vencimientos===obligacionVencimientos?procedenciaWebPDF273:{};

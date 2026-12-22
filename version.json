@@ -1,7 +1,7 @@
 {
-  "version": "16.33.315",
-  "previousVersion": "16.33.314",
-  "baseCommit": "60d0b511ccb1cc8c60c04debaa0b50d6b177539f",
-  "date": "2026-12-17",
-  "change": "Cierre PDF compacto y dinámico, sin saltos obligatorios entre resúmenes finales"
+  "version": "16.33.316",
+  "previousVersion": "16.33.315",
+  "baseCommit": "1cf83c887d5f5afe0d9ceeff524e1615d103a622",
+  "date": "2026-12-22",
+  "change": "Importación PDF 1116 de productos comestibles ultraprocesados (saldo 113) en ambos módulos"
 }

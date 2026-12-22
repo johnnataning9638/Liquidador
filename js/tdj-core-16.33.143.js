@@ -3290,7 +3290,7 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 
 // BEGIN IMPORTACION WEB PDF 273 — adaptador de campos; motores e importadores previos intactos.
-import {prepararImportacion as prepararWebPDF273,elegirDestino as elegirDestinoWebPDF273,validarEntrada as validarWebPDF273} from './importacion-web-pdf/modelo.js';
+import {prepararImportacion as prepararWebPDF273,elegirDestino as elegirDestinoWebPDF273,validarEntrada as validarWebPDF273} from './importacion-web-pdf/modelo.js?v=16.33.316';
 export function contextoImportacionWebPDF273(){
  return {obligaciones:structuredClone(obligaciones),nit:$("nitGlobal").value.replace(/\D/g,''),razonSocial:$("razonGlobal").value};
 }

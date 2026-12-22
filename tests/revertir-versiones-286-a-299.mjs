@@ -258,7 +258,22 @@ const hashes315={
   "js/tdj-pdf-cierre-16.33.189.js": "9122d8dc00e94f370505d7a34fbbd4bb9a2d533540d0e00cfaa36f6c822a1ac5",
   "js/tdj.js": "ddd10f690d8dfffdc63ed3d93b5dbaee999fc604e07f9491d528f257aa1507f0"
 };
+// Reversión exacta del importador y versionado 316, sin omitir alteraciones inesperadas.
+const hashes316={
+  "index.html": "fc5e7128e1acb7c5a74acb00a064812acfbca59f2605bfaedfeca4375f03f977",
+  "js/importacion-web-pdf/pdf.js": "51f9ae064deec55e1ebbffa29a61d17bada9976f3689193673e01a9373cc97a6",
+  "js/importacion-web-pdf/ui.js": "5349f3c59a5ea192bbc96d736b2cdb50b510ee892813224e643a035df1e92742",
+  "titulos.html": "d03da841bea0adf6d021ec1beea768a8c034dca5d6d2fd93189d7374ff265d61",
+  "liquidacion.html": "606999a7ed016fdd3e215891bdaffbceabd3945fb6c7a22e76e46c33feeb6585",
+  "js/importacion-web-pdf/modelo.js": "c5b242ab415846f4e87ec927abec07c58b4be58da261d38ad2bc4a94943cec40",
+  "version.json": "6736ea01a304995097b7cca77a366849951725e03f78355277dba4cfacd4a52c",
+  "js/tdj.js": "15b255d9c729e9b63efe374e5365fdf579bc619b8456f6a5bf54e4c026894cc2",
+  "js/app.js": "92cda2f79fda6c1ac53ccc91b43183a32b69603bd567f98a75e92b467c5397ec",
+  "js/tdj-core-16.33.143.js": "72fc9eac967070af798d86aa8d85e7ed540fcb322a2f93eccc4a332ed9707016",
+  "runtime-manifest.json": "f52213bbef33d3dbc01cd1d14a6c0a77bc529fff74c04773b75b5355a7c6fa91"
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes316[file]===createHash('sha256').update(source).digest('hex'))source=read('1cf83c887d5f5afe0d9ceeff524e1615d103a622',file);
   if(hashes315[file]===createHash('sha256').update(source).digest('hex'))source=read('60d0b511ccb1cc8c60c04debaa0b50d6b177539f',file);
   if(hashes314[file]===createHash('sha256').update(source).digest('hex'))source=read('904cce7afaee83a5113ac01216fb68d0bf01a421',file);
   if(hashes313[file]===createHash('sha256').update(source).digest('hex'))source=read('f4e6d0041cde69f9946a49a7c29ce8968c6ca4ce',file);

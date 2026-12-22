@@ -1,5 +1,5 @@
 {
-  "version": "16.33.315",
+  "version": "16.33.316",
   "files": [
     "beneficios.css",
     "datos/beneficios.json",
@@ -83,7 +83,7 @@
   ],
   "protected": {
     "js/actualizacion-sancion.js": "7f1a014970e1caf3debdb441ad6e1a113a2160e281eee7ab47e5286e30ebea39",
-    "js/app.js": "3c74e8fc3bd556b8ca6efb1500b256195a5a56a4bff1168462aeddc3e2ffadf8",
+    "js/app.js": "92cda2f79fda6c1ac53ccc91b43183a32b69603bd567f98a75e92b467c5397ec",
     "js/calendario-tributario.js": "ad61817b907f4dd83206cba41a1ffdb8392a73ca233cd67879db5858c4fb4ee3",
     "js/decreto-1419.js": "7fdcab7b941332b33ee5636b0be646230ed154a7ca5f277e0368cd2a95cd0237",
     "js/export-dian-tdj-control-16.33.178.js": "89d6dea548cc7eb5da27c9bb47d82bdeb8be99eb058d54675bcb802e9fc5c26d",
@@ -98,7 +98,7 @@
     "js/prioridad-tdj.js": "9f430172543b0743197c44dcb758f0831a9ae5f14ed1549576821296f0765b97",
     "js/supabase-config.js": "d949cbcf5249a1407c8e69293ced4358d4d88844f19baf2446fb80c237ff7bca",
     "js/tdj-beneficio-contexto-16.33.194.js": "3ac01b1df2ed987e4c99539eaa594c164e628c20cee5913ba410197cc7dce2fb",
-    "js/tdj-core-16.33.143.js": "300d82b8d1bd5b1d1256911d40a0b0be20353a37ffa142b8935ea419e1017eea",
+    "js/tdj-core-16.33.143.js": "72fc9eac967070af798d86aa8d85e7ed540fcb322a2f93eccc4a332ed9707016",
     "js/tdj-fecha-corte-sin-pagos-16.33.193.js": "35a2f0dd46278a79295dbc26fd26fcf40e70f635768385bf60d34117682ddef6",
     "js/tdj-fechas-dian-206.js": "513e08e55c88907bb92f7027d1bb33b8ec0d48c244ed18a7fd7de98f8e59af55",
     "js/tdj-import-beneficio-16.33.192.js": "ef11c318468cf4c46e6d6e2593f086f43fcd006f1fc648ff78ba09032be9b3a8",
@@ -121,13 +121,13 @@
   "authorizedPresentationChanges": {
     "js/app.js": {
       "baselineHash": "d4dfeae9b52c795081c0dde7f0053a8ccd9aaf6326350367e3239c26e9205436",
-      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: consolidación de excedentes exclusiva del PDF; 16.33.311: solo título de ventana del PDF individual y referencias de caché. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación. 16.33.314: exclusivamente reglas CSS de paginación del PDF y caché de la capa de cierre. 16.33.315: cierre PDF continuo y/o actualización de caché, sin alterar cálculos.",
-      "previousReleaseHash": "267c7338717d4955ccfe83ebc0972ccc661372fe3c8fed15313d7f73daf32fff"
+      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: consolidación de excedentes exclusiva del PDF; 16.33.311: solo título de ventana del PDF individual y referencias de caché. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación. 16.33.314: exclusivamente reglas CSS de paginación del PDF y caché de la capa de cierre. 16.33.315: cierre PDF continuo y/o actualización de caché, sin alterar cálculos. 16.33.316: únicamente caché de importador PDF.",
+      "previousReleaseHash": "3c74e8fc3bd556b8ca6efb1500b256195a5a56a4bff1168462aeddc3e2ffadf8"
     },
     "js/tdj-core-16.33.143.js": {
       "baselineHash": "7ff00afcf2b554545da639987031ad31ce4e45cdd19978d893c9c9601e966336",
-      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.307: pagos anteriores y modo oficial múltiple únicamente sin cuota de impuesto.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: solo título de ventana del PDF múltiple. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación. 16.33.314: exclusivamente reglas CSS de paginación del PDF y caché de la capa de cierre. 16.33.315: cierre PDF continuo y/o actualización de caché, sin alterar cálculos.",
-      "previousReleaseHash": "bafbaaba3f5f0412198310dfb72f36925223560349c464c7de01a01239a3e4a1"
+      "reason": "16.33.278: retirada exclusiva del rótulo DIAN del encabezado PDF y caché de sus plantillas; sin cálculos; 16.33.303: identificación de obligación en PDF y caché, sin cálculos; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.307: pagos anteriores y modo oficial múltiple únicamente sin cuota de impuesto.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: solo título de ventana del PDF múltiple. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación. 16.33.314: exclusivamente reglas CSS de paginación del PDF y caché de la capa de cierre. 16.33.315: cierre PDF continuo y/o actualización de caché, sin alterar cálculos. 16.33.316: únicamente caché de importador PDF.",
+      "previousReleaseHash": "300d82b8d1bd5b1d1256911d40a0b0be20353a37ffa142b8935ea419e1017eea"
     },
     "js/tdj-pegado-unico-209.js": {
       "baselineHash": "f2633e7de992c4825ed13d0b7dbfbdedbcd036584652829b35f0182b488db785",
@@ -196,13 +196,13 @@
     },
     "js/app.js": {
       "baselineHash": "d4dfeae9b52c795081c0dde7f0053a8ccd9aaf6326350367e3239c26e9205436",
-      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: consolidación de excedentes exclusiva del PDF; 16.33.311: referencias de caché. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación. 16.33.314: exclusivamente reglas CSS de paginación del PDF y caché de la capa de cierre. 16.33.315: cierre PDF continuo y/o actualización de caché, sin alterar cálculos.",
-      "previousReleaseHash": "267c7338717d4955ccfe83ebc0972ccc661372fe3c8fed15313d7f73daf32fff"
+      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: consolidación de excedentes exclusiva del PDF; 16.33.311: referencias de caché. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación. 16.33.314: exclusivamente reglas CSS de paginación del PDF y caché de la capa de cierre. 16.33.315: cierre PDF continuo y/o actualización de caché, sin alterar cálculos. 16.33.316: únicamente caché de importador PDF.",
+      "previousReleaseHash": "3c74e8fc3bd556b8ca6efb1500b256195a5a56a4bff1168462aeddc3e2ffadf8"
     },
     "js/tdj-core-16.33.143.js": {
       "baselineHash": "7ff00afcf2b554545da639987031ad31ce4e45cdd19978d893c9c9601e966336",
-      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: pagos anteriores y modo oficial múltiple únicamente sin cuota de impuesto.; 16.33.308: referencia versionada a prioridad con monto exacto para solo sanción.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: solo título de ventana del PDF múltiple. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación. 16.33.314: exclusivamente reglas CSS de paginación del PDF y caché de la capa de cierre. 16.33.315: cierre PDF continuo y/o actualización de caché, sin alterar cálculos.",
-      "previousReleaseHash": "bafbaaba3f5f0412198310dfb72f36925223560349c464c7de01a01239a3e4a1"
+      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: solo caché; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: pagos anteriores y modo oficial múltiple únicamente sin cuota de impuesto.; 16.33.308: referencia versionada a prioridad con monto exacto para solo sanción.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: solo título de ventana del PDF múltiple. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación. 16.33.314: exclusivamente reglas CSS de paginación del PDF y caché de la capa de cierre. 16.33.315: cierre PDF continuo y/o actualización de caché, sin alterar cálculos. 16.33.316: únicamente caché de importador PDF.",
+      "previousReleaseHash": "300d82b8d1bd5b1d1256911d40a0b0be20353a37ffa142b8935ea419e1017eea"
     },
     "js/tdj-prioridad-203.js": {
       "baselineHash": "5b4394a448498e192ad4bf806012175f5296535071264c4749147d921481c91d",
