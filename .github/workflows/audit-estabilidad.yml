@@ -39,6 +39,8 @@ jobs:
           node tests/alcance-cuadro-277.mjs
           node tests/alcance-proyeccion-276.mjs
           node tests/sancion-oficial-formula-275.mjs
+          node tests/tasa-pago-oficial-317.mjs
+          node tests/nota-responsabilidad-299.mjs
           node tests/alcance-sancion-oficial-275.mjs
           node tests/catalogo-beneficios-269.mjs
           node tests/importacion-web-pdf-273.mjs
