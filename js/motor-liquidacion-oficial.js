@@ -21,6 +21,11 @@ import {requiereProyeccionBeneficio,calcularConProyeccionesBeneficio} from './pr
  *    siguiente a esa fecha y continúa anualmente, acumulativamente por IPC.
  */
 export class MotorLiquidacionOficial extends MotorLiquidacion{
+  constructor(opciones={}){
+    super(opciones);
+    // Solo el liquidador individual habilita esta regla; otros consumidores conservan la histórica.
+    this.tasaPagoOficialIndividual=opciones.tasaPagoOficialIndividual===true;
+  }
   validarObligacion(datos){
     const base=super.validarObligacion(datos);
     const errores=[...base.errores];
@@ -54,7 +59,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
     return d.toISOString().slice(0,10);
   }
 
-  interesOficial(base,fechaVto,fechaPago,{tipo="TASA DIAN",factor=1,tasaFija=null,auto="",providencia=""}={}){
+  interesOficial(base,fechaVto,fechaPago,{tipo="TASA DIAN",factor=1,tasaFija=null,auto="",providencia="",usarTasaPago=this.tasaPagoOficialIndividual}={}){
     const vto=fechaISO(fechaVto),pago=fechaISO(fechaPago),adm=fechaISO(auto),prov=fechaISO(providencia);
     if(!vto||!pago||pago<=vto||Number(base)<=0)return {valor:0,dias:0,metodologia:null,tramos:[]};
 
@@ -62,10 +67,15 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
     const suspensionDesde=finDosAnos?this.sumarDias(finDosAnos,1):"";
     const haySuspension=!!(suspensionDesde&&prov&&prov>=suspensionDesde);
     const tramos=[];
+    // Resolver una sola tasa con la fecha real del pago (o corte sin pago),
+    // no con la fecha de finalización de cada fase judicial.
+    const tasaPago=usarTasaPago?(tasaFija!=null?Number(tasaFija):this.tasaPorFecha(pago,tipo)):null;
 
     const agregarTramo=(desde,hasta,permitir)=>{
       if(!permitir||!desde||!hasta||hasta<=desde)return 0;
-      const ih=this.interesParaPago(base,desde,hasta,{tipo,factor,tasaFija});
+      const ih=usarTasaPago
+        ?(Number.isFinite(tasaPago)?this.interesExcelPost2012(base,desde,hasta,{tipo,factor,tasaFija:tasaPago}):{valor:null,dias:diasEntre(desde,hasta),metodologia:"INTERES_SIMPLE_DIARIO_EXCEL",tramos:[]})
+        :this.interesParaPago(base,desde,hasta,{tipo,factor,tasaFija});
       if(ih.valor==null){
         tramos.push({desde,hasta,dias:diasEntre(desde,hasta),valor:null,metodologia:ih.metodologia,advertencia:"No hay tasa histórica suficiente para cerrar este tramo."});
         return null;
@@ -204,7 +214,9 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
           }else{
             let tasaFija=null;const factor=Number(especial.factor||1);
             if(especial.factor===1&&especial.tasa!=null)tasaFija=Number(especial.tasa);
-            const ih=this.interesOficial(v.saldo,v.fecha,pago.fecha,{tipo:"TASA DIAN",factor,tasaFija,auto,providencia});
+            // El SIMPLE (4 a 6 anticipos o concepto SIMPLE) conserva íntegramente la regla previa.
+            const esSimple=(saldosVto.length>=4&&saldosVto.length<=6)||/SIMPLE/.test(String(datos.concepto||"").toUpperCase());
+            const ih=this.interesOficial(v.saldo,v.fecha,pago.fecha,{tipo:"TASA DIAN",factor,tasaFija,auto,providencia,usarTasaPago:this.tasaPagoOficialIndividual&&!esSimple});
             if(ih.valor==null){
               tramoVto=[{vto:v.id,base:Number(v.saldo||0),valor:null,metodologia:ih.metodologia,advertencia:"No hay tasa histórica suficiente para cerrar este tramo."},...(ih.tramos||[])];
             }else{
