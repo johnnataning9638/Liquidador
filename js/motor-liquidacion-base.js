@@ -202,11 +202,11 @@ export class MotorLiquidacion{
     return d.toISOString().slice(0,10);
   }
 
-  interesSimple(base,tasa,desde,hasta){
+  interesSimple(base,tasa,desde,hasta,divisorAnual=null){
     const a=fechaISO(desde),b=fechaISO(hasta);
     if(Number(base)<=0||tasa==null||!a||!b||b<=a)return 0;
     const dias=diasEntre(a,b);
-    return roundMil(Number(base)*Number(tasa)/this.diasDelAnio(a)*dias);
+    return roundMil(Number(base)*Number(tasa)/(divisorAnual??this.diasDelAnio(a))*dias);
   }
 
   /**
@@ -215,7 +215,7 @@ export class MotorLiquidacion{
    * implementación anterior y reproduce la lógica histórica de la hoja de
    * cálculo: cada tramo usa la tasa vigente en ese tramo.
    */
-  interesSimpleSegmentado(base,desde,hasta,{tipo="TASA DIAN",factor=1,soloMetodologias=null}={}){
+  interesSimpleSegmentado(base,desde,hasta,{tipo="TASA DIAN",factor=1,soloMetodologias=null,divisorAnual=null}={}){
     const a=fechaISO(desde),b=fechaISO(hasta);
     if(Number(base)<=0||!a||!b||b<=a)return {valor:0,dias:0,tramos:[]};
 
@@ -250,7 +250,7 @@ export class MotorLiquidacion{
       }
       const dias=diasEntre(s,e);
       const tasaAplicada=Number(tasa)*Number(factor||1);
-      const interes=roundMil(Number(base)*tasaAplicada/this.diasDelAnio(s)*dias);
+      const interes=roundMil(Number(base)*tasaAplicada/(divisorAnual??this.diasDelAnio(s))*dias);
       total+=interes;diasTotal+=dias;
       tramos.push({desde:s,hasta:e,dias,tasa:tasaAplicada,metodologia});
     }
@@ -261,7 +261,7 @@ export class MotorLiquidacion{
    * Metodología histórica posterior al 29/07/2006 y hasta 25/12/2012.
    * Se conserva el interés compuesto con tasa efectiva anual segmentada.
    */
-  interesCompuestoHistorico(base,desde,hasta){
+  interesCompuestoHistorico(base,desde,hasta,divisorAnual=365){
     const a=fechaISO(desde),b=fechaISO(hasta);
     if(Number(base)<=0||!a||!b||b<=a)return 0;
     const corteInicio="2006-07-29";
@@ -289,7 +289,7 @@ export class MotorLiquidacion{
       const tasa=Number(fila?.tasas?.["TASA DIAN"]);
       if(!fila||fila.metodologia!=="INTERES_COMPUESTO_HISTORICO"||!Number.isFinite(tasa))return null;
       const dias=diasEntre(s,e);
-      if(dias>0){ const interesTramo=roundMil(capital*(Math.pow(1+tasa,dias/365)-1)); capital+=interesTramo; }
+      if(dias>0){ const interesTramo=roundMil(capital*(Math.pow(1+tasa,dias/divisorAnual)-1)); capital+=interesTramo; }
       cursor=e;
     }
     if(cursor<fin)return null;
@@ -304,14 +304,17 @@ export class MotorLiquidacion{
     let total=0,tramos=[];
     const factor=Number(opciones.factor||1);
     const tipo=String(opciones.tipo||"TASA DIAN");
+    // Privada histórica: una sola base anual por fecha del pago o corte.
+    // Sin opción expresa, los consumidores oficiales conservan su divisor histórico.
+    const divisorAnual=opciones.divisorPagoHistorico?this.diasDelAnio(pago):null;
 
     if(desde<corte1){
       const fin=pago<corte1?pago:corte1;
       if(fin>desde){
         if(tasaAplicable!=null){
-          total+=this.interesSimple(base,Number(tasaAplicable)*factor,desde,fin);
+          total+=this.interesSimple(base,Number(tasaAplicable)*factor,desde,fin,divisorAnual);
         }else{
-          const x=this.interesSimpleSegmentado(base,desde,fin,{tipo,factor,soloMetodologias:["INTERES_SIMPLE_HISTORICO"]});
+          const x=this.interesSimpleSegmentado(base,desde,fin,{tipo,factor,soloMetodologias:["INTERES_SIMPLE_HISTORICO"],divisorAnual});
           if(x.valor==null)return {valor:null,metodologia:"INTERES_SIMPLE_HISTORICO",dias:diasEntre(desde,pago),tramos:x.tramos,sinTasa:true};
           total+=x.valor;tramos.push(...x.tramos);
         }
@@ -322,7 +325,7 @@ export class MotorLiquidacion{
     const inicioComp=desde<corte1?corte1:desde;
     if(inicioComp<corte2 && pago>inicioComp){
       const fin=pago<corte2?pago:corte2;
-      const comp=this.interesCompuestoHistorico(base,inicioComp,fin);
+      const comp=this.interesCompuestoHistorico(base,inicioComp,fin,divisorAnual??365);
       if(comp==null)return {valor:null,metodologia:"INTERES_COMPUESTO_HISTORICO",dias:diasEntre(desde,pago),tramos,sinTasa:true};
       total+=comp;
       if(pago<=corte2)return {valor:roundMil(total),metodologia:"INTERES_COMPUESTO_HISTORICO",dias:diasEntre(desde,pago),tramos};
@@ -331,9 +334,9 @@ export class MotorLiquidacion{
     const inicioSimple=pago>corte2?(fechaISO(fechaVto)>corte2?fechaISO(fechaVto):corte2):null;
     if(inicioSimple&&pago>inicioSimple){
       if(tasaAplicable!=null){
-        total+=this.interesSimple(base,Number(tasaAplicable)*factor,inicioSimple,pago);
+        total+=this.interesSimple(base,Number(tasaAplicable)*factor,inicioSimple,pago,divisorAnual);
       }else{
-        const x=this.interesSimpleSegmentado(base,inicioSimple,pago,{tipo,factor,soloMetodologias:["INTERES_SIMPLE_DIARIO"]});
+        const x=this.interesSimpleSegmentado(base,inicioSimple,pago,{tipo,factor,soloMetodologias:["INTERES_SIMPLE_DIARIO"],divisorAnual});
         if(x.valor==null)return {valor:null,metodologia:"INTERES_SIMPLE_DIARIO",dias:diasEntre(desde,pago),tramos,sinTasa:true};
         total+=x.valor;tramos.push(...x.tramos);
       }
@@ -691,7 +694,7 @@ export class MotorLiquidacion{
     return {valor,dias,tasa:tasaAplicada,metodologia:"INTERES_SIMPLE_DIARIO_EXCEL",tramos:[{desde:a,hasta:b,dias,tasa:tasaAplicada,metodologia:"INTERES_SIMPLE_DIARIO_EXCEL"}]};
   }
 
-  interesParaPago(base,fechaVto,fechaPago,{tipo="TASA DIAN",factor=1,tasaFija=null}={}){
+  interesParaPago(base,fechaVto,fechaPago,{tipo="TASA DIAN",factor=1,tasaFija=null,divisorPagoHistorico=false}={}){
     const vto=fechaISO(fechaVto),pago=fechaISO(fechaPago);
     if(!vto||!pago||pago<=vto||Number(base)<=0)return {valor:0,dias:0,metodologia:null,tramos:[]};
     // La hoja Excel V9.5.2 usa esta lógica para el período posterior al
@@ -701,7 +704,7 @@ export class MotorLiquidacion{
     // histórico compuesto/simple ya investigado, pero partiendo siempre del
     // vencimiento original de la obligación.
     const tasaAplicable=tasaFija!=null?Number(tasaFija):null;
-    return this.interesHistorico(base,vto,pago,tasaAplicable,{factor,tipo});
+    return this.interesHistorico(base,vto,pago,tasaAplicable,{factor,tipo,divisorPagoHistorico});
   }
 
   resolverFechaCorte(datos){
@@ -717,6 +720,7 @@ export class MotorLiquidacion{
 
     const vencimientos=this.normalizarVencimientos(datos);
     const fechaCorte=this.resolverFechaCorte(datos);
+    const divisorPagoHistorico=String(datos.tipoLiquidacion||"").trim().toUpperCase()==="PRIVADA";
     const pagos=[...(datos.pagos||[])]
       .map((p,i)=>({...p,fecha:fechaISO(p.fecha),valor:Number(p.valor||0),ordenOriginal:i}))
       .filter(p=>p.fecha&&(p.valor>0||(datos._sinProyecciones276&&p.esConsultaBeneficio276===true))&&(fechaCorte?! (p.fecha>fechaCorte):true))
@@ -838,7 +842,8 @@ export class MotorLiquidacion{
             const ih=this.interesParaPago(v.saldo,v.fecha,pago.fecha,{
               tipo:"TASA DIAN",
               factor,
-              tasaFija
+              tasaFija,
+              divisorPagoHistorico
             });
 
             if(ih.valor==null){
@@ -894,7 +899,7 @@ export class MotorLiquidacion{
       const detalleInteresesSinPagos=[];
       for(const v of saldosVto){
         if(v.saldo<=0 || fechaCorte<=v.fecha) continue;
-        const ih=this.interesParaPago(v.saldo,v.fecha,fechaCorte,{tipo:"TASA DIAN",factor:1,tasaFija:null});
+        const ih=this.interesParaPago(v.saldo,v.fecha,fechaCorte,{tipo:"TASA DIAN",factor:1,tasaFija:null,divisorPagoHistorico});
         if(ih.valor==null){
           advertenciasSancion.push("No hay tasa histórica suficiente para cerrar el tramo de intereses de la obligación a la fecha de corte.");
           continue;
@@ -914,7 +919,7 @@ export class MotorLiquidacion{
             if(tramosFuente.length===1){
               valorTramo=Number(ih.valor||0);
             }else if(Number.isFinite(Number(t.tasa)) && Number(t.dias||0)>0){
-              valorTramo=roundMil(Number(v.saldo||0)*Number(t.tasa)/this.diasDelAnio(t.desde||v.fecha)*Number(t.dias||0));
+              valorTramo=roundMil(Number(v.saldo||0)*Number(t.tasa)/(divisorPagoHistorico&&v.fecha<"2012-12-26"?this.diasDelAnio(fechaCorte):this.diasDelAnio(t.desde||v.fecha))*Number(t.dias||0));
             }else{
               valorTramo=0;
             }
@@ -1518,7 +1523,7 @@ export class MotorLiquidacion{
       let interesesCorte=0; const interesesPorCuotaCorte=[];
       for(const v of saldosVto){
         if(Number(v.saldo||0)<=0||fechaCorte<=v.fecha)continue;
-        const ih=this.interesParaPago(v.saldo,v.fecha,fechaCorte,{tipo:"TASA DIAN",factor:1,tasaFija:null});
+        const ih=this.interesParaPago(v.saldo,v.fecha,fechaCorte,{tipo:"TASA DIAN",factor:1,tasaFija:null,divisorPagoHistorico});
         if(ih.valor==null){advertenciasSancion.push("No hay tasa histórica suficiente para cerrar intereses a la fecha de corte.");continue;}
         interesesCorte+=Number(ih.valor||0);
         interesesPorCuotaCorte.push(...((ih.tramos&&ih.tramos.length)?ih.tramos:[{vto:v.id,base:Number(v.saldo||0),valor:Number(ih.valor||0),interes:Number(ih.valor||0),metodologia:ih.metodologia,dias:Number(ih.dias||0),desde:v.fecha,hasta:fechaCorte,tasa:ih.tasa}]).map(t=>({...t,vto:t.vto||v.id,base:Number(t.base??v.saldo??0)})));
