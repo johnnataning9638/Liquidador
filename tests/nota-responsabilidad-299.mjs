@@ -5,6 +5,23 @@ import {execFileSync} from 'node:child_process';
 
 const previous='7cdeafe0c02d137c03df3a226cc3bb4f0ce3aca8';
 const version=JSON.parse(fs.readFileSync('version.json','utf8'));
+if(version.version==='16.33.321'){
+ const base='5a8124dce2d4538c1e3f4c28ed0a9a35fb0b700a';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.equal(manifest.version,version.version);assert.deepEqual(manifest.files,prior.files);
+ const allowed=new Set(['js/motor-liquidacion-oficial.js','js/app.js','liquidacion.html','runtime-manifest.json','version.json','index.html','titulos.html','js/tdj.js']);
+ for(const file of manifest.files){
+  const source=fs.readFileSync(file), before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(allowed.has(file),file+': fuera de alcance');
+  const actual=source.toString('utf8'),previous=before.toString('utf8');
+  if(['liquidacion.html','index.html','titulos.html','js/tdj.js'].includes(file))assert.equal(actual.replaceAll('16.33.321','16.33.320'),previous);
+  assert.equal(revertirVersiones286a299(actual,file),revertirVersiones286a299(previous,file),file+': revisión 321 exacta');
+ }
+ console.log('Alcance 321: actualización sanción oficial individual y soportes; otros motores, parámetros y recursos intactos.');
+ process.exit(0);
+}
 if(version.version==='16.33.320'){
  const base='7e1608653466e480a57718bce325cbf4dd6e4097';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
