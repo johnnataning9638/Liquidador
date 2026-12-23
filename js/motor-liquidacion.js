@@ -1,5 +1,5 @@
 import {beneficioSinCuota} from "./beneficio-solo-sancion-306.js?v=16.33.311";
-import {MotorLiquidacion as MotorLiquidacionBase} from "./motor-liquidacion-base.js?v=16.33.319";
+import {MotorLiquidacion as MotorLiquidacionBase} from "./motor-liquidacion-base.js?v=16.33.320";
 import {requiereProyeccionBeneficio,calcularConProyeccionesBeneficio} from './proyeccion-beneficio-276.js?v=16.33.311';
 
 const iso=v=>String(v||"").slice(0,10);
