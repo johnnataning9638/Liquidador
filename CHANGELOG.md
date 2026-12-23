@@ -1,3 +1,8 @@
+## 16.33.321 · 2026-12-23
+
+- DIAN individual, liquidación oficial ordinaria: redondear al millar habitual el incremento anual de sanción y por exceso el saldo resultante. Conservar el saldo sin actualización y los múltiplos exactos. Caso de referencia: $5.341.050 a $6.002.000. Trazabilidad exacta y explicación en PDF/Excel; no cambia privada, SIMPLE, TDJ, intereses ni beneficios.
+- Reversión: commit base 5a8124dce2d4538c1e3f4c28ed0a9a35fb0b700a.
+
 ## 16.33.320 · 2026-12-23
 
 - DIAN y TDJ: en liquidación privada con vencimiento anterior al 26/12/2012, todos los tramos de interés simple y compuesto usan 365/366 según el año de cada pago, título o fecha de corte informativa. Se conservan tasas históricas, segmentación, redondeos, beneficios y proporcionalidad; sin cambios de cálculo en oficial ni privada moderna.

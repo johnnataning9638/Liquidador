@@ -1,5 +1,5 @@
 {
-  "version": "16.33.320",
+  "version": "16.33.321",
   "files": [
     "beneficios.css",
     "datos/beneficios.json",
@@ -83,7 +83,7 @@
   ],
   "protected": {
     "js/actualizacion-sancion.js": "7f1a014970e1caf3debdb441ad6e1a113a2160e281eee7ab47e5286e30ebea39",
-    "js/app.js": "f68a19dcadde4c281dced8b800dcb74682532f4ba8c17bac0ffe43227a7d17a0",
+    "js/app.js": "e1fc8babeb7303d4e90dd21ab578b0202ef4d041ea9b35ce854763077e5b055d",
     "js/calendario-tributario.js": "ad61817b907f4dd83206cba41a1ffdb8392a73ca233cd67879db5858c4fb4ee3",
     "js/decreto-1419.js": "7fdcab7b941332b33ee5636b0be646230ed154a7ca5f277e0368cd2a95cd0237",
     "js/export-dian-tdj-control-16.33.178.js": "89d6dea548cc7eb5da27c9bb47d82bdeb8be99eb058d54675bcb802e9fc5c26d",
@@ -91,7 +91,7 @@
     "js/importador-obligacion.js": "6d4e18e5b790d21ed5ea252ade93ad91fcae7d753c467e077ec3290dbc81672f",
     "js/importador.js": "787baa1e68f0d4e8c3377486f1c452e195d6e0ae7995250692498224308bc955",
     "js/motor-liquidacion-base.js": "b89dc5126682732f900f7bbdc70ebd4b3f1ab64b71a83cd11b68a7c82567e280",
-    "js/motor-liquidacion-oficial.js": "357fb2697e6523f4ea57b5bfeb0c8b77786220078d66b34c8c1faf8a5c7d4912",
+    "js/motor-liquidacion-oficial.js": "49f81a9258c6d42b55bb225dd7f88f1cc49f5f798afe3fa3a0850df2b11a772b",
     "js/motor-liquidacion.js": "e6e183c7fa9c5269d4dd6a980fe268d6aa0ce70b352ea1e996826d74abda7b9a",
     "js/motor-normativo-historico.js": "a9b985ddfbe85aa9a470769a39c0e2cc1ae5b07b4290ccc53a47d168c1f96044",
     "js/prioridad-tdj-v132.js": "3a8fda712cc0d4b145f2256bf0e44afae213e310aade155e1be88899c9169233",
@@ -191,13 +191,13 @@
     },
     "js/motor-liquidacion-oficial.js": {
       "baselineHash": "7d6d51053cd4fc89c6d89253e499269f85750b9156dcce4a724763831ae6035a",
-      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.304: preservar saldo exclusivo de sanción sin nueva actualización anual; 16.33.305: solo caché; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: pagos anteriores y modo oficial múltiple únicamente sin cuota de impuesto.; 16.33.308: títulos anteriores solo sin cuota de impuesto.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: referencias de caché.; 16.33.317: tasa fecha pago únicamente con opción individual, excluye SIMPLE y conserva valor/traza por fase. 16.33.318: divisor del año de pago en fases oficiales individuales, excluye SIMPLE.",
-      "previousReleaseHash": "efa1023ba3464f7be416035b975c18c78aa887a24a80dadff147b1f4c4a82662"
+      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.304: preservar saldo exclusivo de sanción sin nueva actualización anual; 16.33.305: solo caché; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: pagos anteriores y modo oficial múltiple únicamente sin cuota de impuesto.; 16.33.308: títulos anteriores solo sin cuota de impuesto.; 16.33.309: referencias de caché; 16.33.310: referencias de caché; 16.33.311: referencias de caché.; 16.33.317: tasa fecha pago únicamente con opción individual, excluye SIMPLE y conserva valor/traza por fase. 16.33.318: divisor del año de pago en fases oficiales individuales, excluye SIMPLE. 16.33.321: redondeo por exceso de actualización de sanción oficial individual, excluye SIMPLE y conserva otros consumidores.",
+      "previousReleaseHash": "357fb2697e6523f4ea57b5bfeb0c8b77786220078d66b34c8c1faf8a5c7d4912"
     },
     "js/app.js": {
       "baselineHash": "d4dfeae9b52c795081c0dde7f0053a8ccd9aaf6326350367e3239c26e9205436",
-      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: consolidación de excedentes exclusiva del PDF; 16.33.311: referencias de caché. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación. 16.33.314: exclusivamente reglas CSS de paginación del PDF y caché de la capa de cierre. 16.33.315: cierre PDF continuo y/o actualización de caché, sin alterar cálculos. 16.33.316: únicamente caché de importador PDF.; 16.33.317: activación exclusiva del motor oficial individual y caché. 16.33.318: exclusivamente caché del motor oficial. 16.33.319: exclusivamente invalidación de caché del motor privado. 16.33.320: exclusivamente invalidación de caché del motor privado.",
-      "previousReleaseHash": "068f9dcf7529eeed14a296475e2fd1cc354ca49346be6c6f97d2f94cf6173d19"
+      "reason": "16.33.277: beneficio sin abono en cuadro principal y soportes; sin panel adicional; reversión exacta contra 276; 16.33.301: referencia de caché del motor; 16.33.304: versionado y caché; 16.33.305: ocultar avisos de calendario y versionado; 16.33.306: validación e imputación delimitadas para solo sanción o actualización de caché.; 16.33.307: solo caché.; 16.33.308: solo caché.; 16.33.309: referencias de caché; 16.33.310: consolidación de excedentes exclusiva del PDF; 16.33.311: referencias de caché. 16.33.312: operaciones de captura delimitadas a los campos de valor. 16.33.313: conservar y mostrar la operación editable sin cambiar el importe leído por la liquidación. 16.33.314: exclusivamente reglas CSS de paginación del PDF y caché de la capa de cierre. 16.33.315: cierre PDF continuo y/o actualización de caché, sin alterar cálculos. 16.33.316: únicamente caché de importador PDF.; 16.33.317: activación exclusiva del motor oficial individual y caché. 16.33.318: exclusivamente caché del motor oficial. 16.33.319: exclusivamente invalidación de caché del motor privado. 16.33.320: exclusivamente invalidación de caché del motor privado. 16.33.321: opción exclusiva individual, caché y explicación del redondeo oficial en soportes.",
+      "previousReleaseHash": "f68a19dcadde4c281dced8b800dcb74682532f4ba8c17bac0ffe43227a7d17a0"
     },
     "js/tdj-core-16.33.143.js": {
       "baselineHash": "7ff00afcf2b554545da639987031ad31ce4e45cdd19978d893c9c9601e966336",
