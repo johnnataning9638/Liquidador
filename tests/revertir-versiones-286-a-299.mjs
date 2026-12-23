@@ -307,7 +307,21 @@ const hashes319={
   "version.json": "985fd499d1eb1a1f4d71145c6c5c5da655a6221817c8e8840f6852ce166d1d4c",
   "runtime-manifest.json": "3c40ff3ddf5545810a1ce9d790bb91a2e0ffaa1406a60eea119769843215d576"
 };
+// Revertir solo contenido exacto autorizado de la revisión 320.
+const hashes320={
+  "index.html": "985e716819b606930f691eaafa8237bbf34034cd4ffd304ad028ad5ba3628f48",
+  "liquidacion.html": "45ea194fb918274063b26fe94dd216fff4a5be1b66d66d1ab2fcbde565d5b037",
+  "titulos.html": "ff24436cf06f784c637e6bee1f72988d3673fcbc12c591fdd5054458690132e1",
+  "js/app.js": "f68a19dcadde4c281dced8b800dcb74682532f4ba8c17bac0ffe43227a7d17a0",
+  "js/tdj.js": "44ed6bebb169ce85b5a30368ef06bf1958d77a6bbe2b14e372adf61f36387535",
+  "js/motor-liquidacion-base.js": "b89dc5126682732f900f7bbdc70ebd4b3f1ab64b71a83cd11b68a7c82567e280",
+  "js/motor-liquidacion.js": "e6e183c7fa9c5269d4dd6a980fe268d6aa0ce70b352ea1e996826d74abda7b9a",
+  "js/tdj-core-16.33.143.js": "c43bb745e2f79de5591ffdce66f7c4c58ef149d69336da903463759f6546ae50",
+  "version.json": "a208c3fc537bd1011a2aae77c84309899c0fd3b99f9212340813d6f3152803da",
+  "runtime-manifest.json": "1889d8ea29abe06ee99968fadde2b73a04f39158750aff8c7f5e78d2e861f6a3"
+};
 export function revertirVersiones286a299(source,file){
+  if(hashes320[file]===createHash('sha256').update(source).digest('hex'))source=read('7e1608653466e480a57718bce325cbf4dd6e4097',file);
   if(hashes319[file]===createHash('sha256').update(source).digest('hex'))source=read('53651211caa53d3056554be9229267deebb711a7',file);
   if(hashes318[file]===createHash('sha256').update(source).digest('hex'))source=read('b1638aa8d128303a780b86301c49076b7615934f',file);
   if(hashes317[file]===createHash('sha256').update(source).digest('hex'))source=read('0d20da0b218c7831cea81e542fbc82b0b0c4d0ff',file);
