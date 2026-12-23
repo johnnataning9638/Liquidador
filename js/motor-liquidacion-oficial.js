@@ -25,6 +25,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
     super(opciones);
     // Solo el liquidador individual habilita esta regla; otros consumidores conservan la histórica.
     this.tasaPagoOficialIndividual=opciones.tasaPagoOficialIndividual===true;
+    this.redondeoSancionOficialIndividual=opciones.redondeoSancionOficialIndividual===true;
   }
   validarObligacion(datos){
     const base=super.validarObligacion(datos);
@@ -132,11 +133,12 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
     return {valor:v==null?null:roundMil(v),dias:diasEntre(vto,pago),metodologia:"INTERES_OFICIAL",tramos};
   }
 
-  actualizarSancionOficial(saldoInicial,fechaFirmeza,fechaCorte,{aniosAplicados=[]}={}){
+  actualizarSancionOficial(saldoInicial,fechaFirmeza,fechaCorte,{aniosAplicados=[],redondeoExceso=this.redondeoSancionOficialIndividual}={}){
     let saldo=Math.max(0,Number(saldoInicial||0));
     const base=fechaISO(fechaFirmeza),corte=fechaISO(fechaCorte);
     const tramos=[]; const advertencias=[];
-    if(!saldo||!base||!corte||corte<=base)return {saldoInicial:roundMil(saldoInicial||0),valor:roundMil(saldo),actualizacion:0,fechaBase:base,fechaCorte:corte,tramos,advertencias};
+    const valorReporte=v=>redondeoExceso?Number(v||0):roundMil(v);
+    if(!saldo||!base||!corte||corte<=base)return {saldoInicial:valorReporte(saldoInicial),valor:valorReporte(saldo),actualizacion:0,fechaBase:base,fechaCorte:corte,tramos,advertencias};
     const excl=new Set((aniosAplicados||[]).map(Number));
     // Fórmula solicitada: SA = VS * (1 + IPC/365)^n, aplicada cada 1 de enero.
     // Se conserva fechaSancion como base por instrucción del usuario.
@@ -155,9 +157,14 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       const inicioPeriodo=anio===primerAnio?base:`${anio-1}-01-01`;
       const finPeriodo=`${anio-1}-12-31`;
       const dias=anio===primerAnio?diasEntre(base,finPeriodo):diasEntre(inicioPeriodo,fechaAplicacion);
-      const formula={metodologia:"OFICIAL_CAPITALIZACION_DIARIA_275",fechaAplicacion,inicioPeriodo,finPeriodo,dias,tasaDiaria:ipc/365};
+      const formula={metodologia:"OFICIAL_CAPITALIZACION_DIARIA_275",fechaAplicacion,inicioPeriodo,finPeriodo,dias,tasaDiaria:ipc/365,...(redondeoExceso?{redondeoExceso:true}:{})};
       if(ipc>0){
-        saldo=roundMil(antes*Math.pow(1+ipc/365,dias));
+        if(redondeoExceso){
+          // Solo el incremento se aproxima al millar habitual; después el saldo
+          // resultante se aproxima por exceso, sin tocar un saldo ya al millar.
+          const incremento=roundMil(antes*(Math.pow(1+ipc/365,dias)-1));
+          saldo=dias>0?Math.ceil((antes+incremento)/1000)*1000:antes;
+        }else saldo=roundMil(antes*Math.pow(1+ipc/365,dias));
         const actualizacion=saldo-antes;
         tramos.push({anio,desde:fechaAplicacion,hasta:`${anio}-12-31`,ipc,ipcPorcentaje:ipc*100,saldoInicial:antes,actualizacion,saldoFinal:saldo,disponible:true,aplicado:true,anioInflacion:anio-1,...formula});
       }else{
@@ -165,7 +172,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
         tramos.push({anio,desde:fechaAplicacion,hasta:`${anio}-12-31`,ipc:0,ipcPorcentaje:0,saldoInicial:antes,actualizacion:0,saldoFinal:saldo,disponible:false,aplicado:false,anioInflacion:anio-1,...formula});
       }
     }
-    return {saldoInicial:roundMil(saldoInicial||0),valor:roundMil(saldo),actualizacion:roundMil(saldo-(Number(saldoInicial)||0)),fechaBase:base,fechaCorte:corte,tramos,advertencias};
+    return {saldoInicial:valorReporte(saldoInicial),valor:valorReporte(saldo),actualizacion:valorReporte(saldo-(Number(saldoInicial)||0)),fechaBase:base,fechaCorte:corte,tramos,advertencias};
   }
 
   calcular(datos){
@@ -174,6 +181,9 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
     if(validacion.errores.length)throw new Error(validacion.errores.join(" "));
 
     const vencimientos=this.normalizarVencimientos(datos);
+    const esSimple=(vencimientos.length>=4&&vencimientos.length<=6)||/SIMPLE/.test(String(datos.concepto||"").toUpperCase());
+    const redondeoExceso=this.redondeoSancionOficialIndividual&&!esSimple;
+    const valorSancionReporte=v=>redondeoExceso?Number(v||0):roundMil(v);
     const fechaCorte=this.resolverFechaCorte(datos);
     const pagos=[...(datos.pagos||[])]
       .map((p,i)=>({...p,fecha:fechaISO(p.fecha),valor:Number(p.valor||0),ordenOriginal:i}))
@@ -243,7 +253,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       const calcCorte=calcularInteresesAntesPago({fecha:fechaCorte,valor:0,tipo:"TASA DIAN"});
       saldoIntereses=roundMil(calcCorte.liquidado||0);
       if(saldoSancion>0&&fechaFirmezaSancion&&fechaCorte>fechaFirmezaSancion){
-        const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,fechaCorte,{aniosAplicados:[]});
+        const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,fechaCorte,{aniosAplicados:[],redondeoExceso});
         if((saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))&&act.valor>saldoSancion)saldoSancion=act.valor;
         if(act.tramos?.length){
           detalleActualizacionSancion.push({fechaCorte,...act});
@@ -252,12 +262,12 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       }
       const impuestoSinPagos=saldosVto.reduce((a,v)=>a+Math.max(0,v.saldo),0);
       const trazasSancionOficial=detalleActualizacionSancion.flatMap(x=>Array.isArray(x.tramos)?x.tramos:[]);
-      return {tipoLiquidacion:"OFICIAL",vencimientos:saldosVto,impuesto:impuestoSinPagos,intereses:saldoIntereses,sancion:Math.max(0,saldoSancion),total:impuestoSinPagos+saldoIntereses+Math.max(0,saldoSancion),excedente:0,ultimo:null,detalle:[],interesesPorCuota:calcCorte.porVto||[],advertencias:[...validacion.advertencias,...advertenciasSancion],beneficiosAplicados:[],reglaObligacion:validacion.regla,validacionObligacion:validacion,verificacionObligacion:this.verificarImpuestoPlastico(datos),fechaCorte,sinPagos:true,sancionActualizacion:{fechaBase:fechaFirmezaSancion,fechaUltimaActualizacion:trazasSancionOficial.at(-1)?.desde||fechaFirmezaSancion,saldoOriginal:roundMil(sancionBaseOriginal),saldoFinal:roundMil(saldoSancion),actualizacionAcumulada:roundMil(Math.max(0,saldoSancion-sancionBaseOriginal),),tramos:trazasSancionOficial,detallePagos:detalleActualizacionSancion,regla:"OFICIAL — ART. 867-1 E.T. — 1 DE ENERO DE CADA AÑO"}};
+      return {tipoLiquidacion:"OFICIAL",vencimientos:saldosVto,impuesto:impuestoSinPagos,intereses:saldoIntereses,sancion:Math.max(0,saldoSancion),total:impuestoSinPagos+saldoIntereses+Math.max(0,saldoSancion),excedente:0,ultimo:null,detalle:[],interesesPorCuota:calcCorte.porVto||[],advertencias:[...validacion.advertencias,...advertenciasSancion],beneficiosAplicados:[],reglaObligacion:validacion.regla,validacionObligacion:validacion,verificacionObligacion:this.verificarImpuestoPlastico(datos),fechaCorte,sinPagos:true,sancionActualizacion:{fechaBase:fechaFirmezaSancion,fechaUltimaActualizacion:trazasSancionOficial.at(-1)?.desde||fechaFirmezaSancion,saldoOriginal:valorSancionReporte(sancionBaseOriginal),saldoFinal:valorSancionReporte(saldoSancion),actualizacionAcumulada:redondeoExceso?trazasSancionOficial.reduce((a,t)=>a+Number(t.actualizacion||0),0):roundMil(Math.max(0,saldoSancion-sancionBaseOriginal),),tramos:trazasSancionOficial,detallePagos:detalleActualizacionSancion,regla:"OFICIAL — ART. 867-1 E.T. — 1 DE ENERO DE CADA AÑO"}};
     }
 
     for(const pago of pagos){
       const especial=this.tasaEspecial(pago.tipo,pago.fecha,{vencimientos:this.normalizarVencimientos(datos),valorPago:pago.valor});
-      const actualizacionSancionPago={aplicada:false,fechaPago:pago.fecha,saldoAntes:roundMil(saldoSancion),saldoDespues:roundMil(saldoSancion),actualizacionTotal:0,tramos:[],eventos:[]};
+      const actualizacionSancionPago={aplicada:false,fechaPago:pago.fecha,saldoAntes:valorSancionReporte(saldoSancion),saldoDespues:valorSancionReporte(saldoSancion),actualizacionTotal:0,tramos:[],eventos:[]};
       const intCalc=calcularInteresesAntesPago(pago);
       // REGLA DE IMPUTACIÓN DE SANCIÓN — RÉGIMEN TRADICIONAL (1, 2 Y 3 CUOTAS):
       // La sanción solo puede participar cuando el funcionario indicó
@@ -284,14 +294,14 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
         && saldosVto.length===0 && beneficioSinCuota(datos);
 
       if((!articulo10Seleccionado||beneficioSinCuota(datos))&&saldoSancion>0&&fechaFirmezaSancion&&pago.fecha>fechaFirmezaSancion){
-        const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,pago.fecha,{aniosAplicados:[...aniosActualizacionSancionAplicados]});
+        const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,pago.fecha,{aniosAplicados:[...aniosActualizacionSancionAplicados],redondeoExceso});
         if((saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))&&act.valor>saldoSancion)saldoSancion=act.valor;
         if(act.tramos?.length){
           act.tramos.forEach(t=>aniosActualizacionSancionAplicados.add(Number(t.anio)));
           detalleActualizacionSancion.push({fechaPago:pago.fecha,...act});
           actualizacionSancionPago.aplicada=act.tramos.some(t=>t.aplicado);
-          actualizacionSancionPago.tramos=act.tramos.map(t=>({...t,saldoAntes:roundMil(t.saldoInicial||0),saldoDespues:roundMil(t.saldoFinal||0)}));
-          actualizacionSancionPago.actualizacionTotal=roundMil(actualizacionSancionPago.tramos.reduce((a,t)=>a+Number(t.actualizacion||0),0));
+          actualizacionSancionPago.tramos=act.tramos.map(t=>({...t,saldoAntes:valorSancionReporte(t.saldoInicial),saldoDespues:valorSancionReporte(t.saldoFinal)}));
+          actualizacionSancionPago.actualizacionTotal=valorSancionReporte(actualizacionSancionPago.tramos.reduce((a,t)=>a+Number(t.actualizacion||0),0));
         }
         advertenciasSancion.push(...(act.advertencias||[]));
       }
@@ -380,7 +390,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
         const excedente=Math.max(0,restante);
         excedenteTotal+=excedente;
         const aplicado={impuesto:Math.round(aplicadoImpuesto),intereses:Math.round(aplicadoIntereses),sancion:Math.round(aplicadoSancion),total:Math.round(aplicadoImpuesto+aplicadoIntereses+aplicadoSancion),excedente,porcentaje:0,tipoProporcion:"TDJ <= $1.000 — INTERESES -> IMPUESTO -> SANCIÓN"};
-        actualizacionSancionPago.saldoDespues=roundMil(saldoSancion);
+        actualizacionSancionPago.saldoDespues=valorSancionReporte(saldoSancion);
         detalle.push({
           pago,
           tasa:especial.tasa==null?this.tasaPorFecha(pago.fecha,"TASA DIAN"):especial.tasa,
@@ -448,7 +458,7 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       saldoIntereses=roundMil(saldoInteresesNuevo);
       const aplicado={impuesto:Math.round(aplicadoImpuesto),intereses:Math.round(aplicadoIntereses),sancion:Math.round(aplicadoSancion),total:Math.round(aplicadoImpuesto+aplicadoIntereses+aplicadoSancion),excedente:0,porcentaje:Number(aplicacionGlobal.porcentaje||0),tipoProporcion:aplicacionGlobal.tipoProporcion||"POR VENCIMIENTO"};
       const excedente=Math.max(0,Number(pago.valor||0)-aplicado.total);excedenteTotal+=excedente;aplicado.excedente=excedente;
-      actualizacionSancionPago.saldoDespues=roundMil(saldoSancion);
+      actualizacionSancionPago.saldoDespues=valorSancionReporte(saldoSancion);
       detalle.push({pago,tasa:especial.tasa==null?this.tasaPorFecha(pago.fecha,"TASA DIAN"):especial.tasa,tasaVisible:especial.porCuota?null:especial.tasa==null?Number(this.tasaPorFecha(pago.fecha,"TASA DIAN")||0)*100:Number(especial.tasa)*100,tipoAplicado:pago.tipo||"TASA DIAN",beneficio:especial.beneficio?.id||null,notaBeneficio:especial.nota,interesGenerado:intCalc.liquidado,interesLiquidado:intCalc.liquidado,tramosInteres:intCalc.tramos,interesesPorCuota,deudaAntes,aplicado,excedente,aplicacionesVto,actualizacionSancion:actualizacionSancionPago,saldo:{impuesto:saldosVto.reduce((a,v)=>a+Math.max(0,v.saldo),0),intereses:saldoIntereses,sancion:Math.max(0,saldoSancion),total:saldosVto.reduce((a,v)=>a+Math.max(0,v.saldo),0)+saldoIntereses+Math.max(0,saldoSancion)}});
     }
 
@@ -456,16 +466,16 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
     if(fechaCorte&&fechaCorte>pagos.at(-1)?.fecha){
       const corte=calcularInteresesAntesPago({fecha:fechaCorte,valor:0,tipo:"TASA DIAN"});
       saldoIntereses=roundMil(corte.liquidado);
-      const actualizacion={aplicada:false,fechaCorte,tramos:[],actualizacionTotal:0,saldoAntes:roundMil(saldoSancion),saldoDespues:roundMil(saldoSancion)};
+      const actualizacion={aplicada:false,fechaCorte,tramos:[],actualizacionTotal:0,saldoAntes:valorSancionReporte(saldoSancion),saldoDespues:valorSancionReporte(saldoSancion)};
       if(saldoSancion>0&&fechaFirmezaSancion&&fechaCorte>fechaFirmezaSancion&&(!articulo10Seleccionado||beneficioSinCuota(datos))){
-        const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,fechaCorte,{aniosAplicados:[...aniosActualizacionSancionAplicados]});
+        const act=this.actualizarSancionOficial(saldoSancion,fechaFirmezaSancion,fechaCorte,{aniosAplicados:[...aniosActualizacionSancionAplicados],redondeoExceso});
         if(saldosVto.length||act.tramos?.some(t=>t.aplicado&&Number(t.ipc)>0))saldoSancion=act.valor;
         for(const t of act.tramos||[])if(t.aplicado)aniosActualizacionSancionAplicados.add(Number(t.anio));
         advertenciasSancion.push(...(act.advertencias||[]));
         actualizacion.aplicada=Number(act.actualizacion||0)>0;
         actualizacion.actualizacionTotal=Number(act.actualizacion||0);
         actualizacion.tramos=act.tramos||[];
-        actualizacion.saldoDespues=roundMil(saldoSancion);
+        actualizacion.saldoDespues=valorSancionReporte(saldoSancion);
         detalleActualizacionSancion.push({fechaCorte,...act});
       }
       const saldo={impuesto:saldosVto.reduce((a,v)=>a+Math.max(0,v.saldo),0),intereses:saldoIntereses,sancion:Math.max(0,saldoSancion)};
@@ -474,6 +484,6 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       detalle.push(detalleFechaCorte);
     }
     const impuesto=saldosVto.reduce((a,v)=>a+Math.max(0,v.saldo),0);const ultimo=detalle.at(-1)||null;
-    return {tipoLiquidacion:"OFICIAL",vencimientos:saldosVto,impuesto,intereses:saldoIntereses,sancion:Math.max(0,saldoSancion),total:impuesto+saldoIntereses+Math.max(0,saldoSancion),excedente:Number(excedenteTotal||0),ultimo,detalle,advertencias:[...validacion.advertencias,...advertenciasSancion,...detalle.flatMap(x=>x.tramosInteres.filter(t=>t.advertencia).map(t=>t.advertencia))],beneficiosAplicados:[...new Set(detalle.map(x=>x.tipoAplicado).filter(t=>t&&t!=="TASA DIAN"))],reglaObligacion:validacion.regla,validacionObligacion:validacion,verificacionObligacion:this.verificarImpuestoPlastico(datos),fechaCorte:fechaCorte||pagos.at(-1)?.fecha||null,suspensionIntereses:{fechaAutoAdmisorio:auto,fechaCumplimientoDosAnos:auto?this.sumarAnos(auto,2):null,fechaInicioSuspension:auto?this.sumarDias(this.sumarAnos(auto,2),1):null,fechaFinSuspension:providencia?this.sumarDias(providencia,-1):null,fechaReanudacionIntereses:providencia||null,fechaEjecutoriaProvidencia:providencia||null,aplicada:!!(auto&&providencia&&providencia>=this.sumarDias(this.sumarAnos(auto,2),1))},sancionActualizacion:{fechaBase:fechaFirmezaSancion,fechaUltimaActualizacion:detalleActualizacionSancion.at(-1)?.fechaPago||fechaFirmezaSancion,saldoOriginal:roundMil(sancionBaseOriginal),saldoFinal:roundMil(saldoSancion),actualizacionAcumulada:roundMil(Math.max(0,saldoSancion-sancionBaseOriginal)),tramos:detalleActualizacionSancion}};
+    return {tipoLiquidacion:"OFICIAL",vencimientos:saldosVto,impuesto,intereses:saldoIntereses,sancion:Math.max(0,saldoSancion),total:impuesto+saldoIntereses+Math.max(0,saldoSancion),excedente:Number(excedenteTotal||0),ultimo,detalle,advertencias:[...validacion.advertencias,...advertenciasSancion,...detalle.flatMap(x=>x.tramosInteres.filter(t=>t.advertencia).map(t=>t.advertencia))],beneficiosAplicados:[...new Set(detalle.map(x=>x.tipoAplicado).filter(t=>t&&t!=="TASA DIAN"))],reglaObligacion:validacion.regla,validacionObligacion:validacion,verificacionObligacion:this.verificarImpuestoPlastico(datos),fechaCorte:fechaCorte||pagos.at(-1)?.fecha||null,suspensionIntereses:{fechaAutoAdmisorio:auto,fechaCumplimientoDosAnos:auto?this.sumarAnos(auto,2):null,fechaInicioSuspension:auto?this.sumarDias(this.sumarAnos(auto,2),1):null,fechaFinSuspension:providencia?this.sumarDias(providencia,-1):null,fechaReanudacionIntereses:providencia||null,fechaEjecutoriaProvidencia:providencia||null,aplicada:!!(auto&&providencia&&providencia>=this.sumarDias(this.sumarAnos(auto,2),1))},sancionActualizacion:{fechaBase:fechaFirmezaSancion,fechaUltimaActualizacion:detalleActualizacionSancion.at(-1)?.fechaPago||fechaFirmezaSancion,saldoOriginal:valorSancionReporte(sancionBaseOriginal),saldoFinal:valorSancionReporte(saldoSancion),actualizacionAcumulada:redondeoExceso?detalleActualizacionSancion.flatMap(x=>x.tramos||[]).reduce((a,t)=>a+Number(t.actualizacion||0),0):roundMil(Math.max(0,saldoSancion-sancionBaseOriginal)),tramos:detalleActualizacionSancion}};
   }
 }
