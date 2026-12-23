@@ -1,7 +1,7 @@
 {
-  "version": "16.33.319",
-  "previousVersion": "16.33.318",
-  "baseCommit": "53651211caa53d3056554be9229267deebb711a7",
+  "version": "16.33.320",
+  "previousVersion": "16.33.319",
+  "baseCommit": "7e1608653466e480a57718bce325cbf4dd6e4097",
   "date": "2026-12-23",
-  "change": "Proporcionalidad de títulos anticipados en privada ordinaria igual a pagos; conserva TDJ <= $1.000, SIMPLE, oficial y prioridad"
+  "change": "Divisor anual del pago o corte para interés simple y compuesto de liquidación privada histórica; moderna y oficial intactas"
 }
