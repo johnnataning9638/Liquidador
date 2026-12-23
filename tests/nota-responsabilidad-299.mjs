@@ -5,6 +5,25 @@ import {execFileSync} from 'node:child_process';
 
 const previous='7cdeafe0c02d137c03df3a226cc3bb4f0ce3aca8';
 const version=JSON.parse(fs.readFileSync('version.json','utf8'));
+if(version.version==='16.33.319'){
+ const base='53651211caa53d3056554be9229267deebb711a7';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.equal(manifest.version,version.version);assert.deepEqual(manifest.files,prior.files);
+ const allowed=new Set(['js/motor-liquidacion-base.js','js/motor-liquidacion.js','js/app.js','js/tdj-core-16.33.143.js','liquidacion.html','runtime-manifest.json','version.json','index.html','titulos.html','js/tdj.js']);
+ for(const file of manifest.files){
+  const source=fs.readFileSync(file), before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(source.equals(before))continue;
+  assert.ok(allowed.has(file),file+': fuera de alcance');
+  const actual=source.toString('utf8'),previous=before.toString('utf8');
+  if(['liquidacion.html','index.html','titulos.html','js/tdj.js'].includes(file))assert.equal(actual.replaceAll('16.33.319','16.33.318'),previous);
+  if(['js/app.js','js/tdj-core-16.33.143.js','js/motor-liquidacion.js'].includes(file))assert.equal(actual.replaceAll('16.33.319','16.33.311'),previous);
+  if(file==='js/motor-liquidacion-base.js')assert.equal(actual,previous.replace('      // Excluir títulos para conservar sus reglas específicas y no tocar SIMPLE/oficial.','      // Los TDJ > $1.000 comparten esta proporción; los de cuantía mínima ya\n      // salieron por su ruta especial. SIMPLE y oficial quedan fuera.').replace('        && !pago.esTDJ && !String(pago.tdj||"").trim()\n',''));
+  assert.equal(revertirVersiones286a299(actual,file),revertirVersiones286a299(previous,file),file+': revisión 319 exacta');
+ }
+ console.log('Alcance 319: exclusivamente TDJ anticipados privados ordinarios y caché/versión; pagos, SIMPLE, oficial y restantes recursos intactos.');
+ process.exit(0);
+}
 if(version.version==='16.33.318'){
  const base='b1638aa8d128303a780b86301c49076b7615934f';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
