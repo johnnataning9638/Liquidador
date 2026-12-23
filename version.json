@@ -1,7 +1,7 @@
 {
-  "version": "16.33.321",
-  "previousVersion": "16.33.320",
-  "baseCommit": "5a8124dce2d4538c1e3f4c28ed0a9a35fb0b700a",
+  "version": "16.33.322",
+  "previousVersion": "16.33.321",
+  "baseCommit": "c4916b7b5a769119c2470783f3027a91cf4ed05c",
   "date": "2026-12-23",
-  "change": "Redondeo por exceso del saldo actualizado de sanción oficial individual, después del redondeo habitual del incremento; privada, SIMPLE y TDJ intactos"
+  "change": "Sanción oficial individual: conservar precisión por vigencia; redondeo por exceso solo al cierre de cada actualización; privada, SIMPLE y TDJ intactos."
 }

@@ -9,7 +9,7 @@ import {resultadoExcedentesSoporte} from "./excedentes-soporte.js?v=16.33.311";
 import {dinero,numeroDesdeTexto,truncarValorEntero,fechaISO,fechaVisible} from "./utilidades.js?v=16.33.161";
 import {importarDatosInteligente} from "./importador.js?v=16.33.161";
 import {MotorLiquidacion} from "./motor-liquidacion.js?v=16.33.320";
-import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.321";
+import {MotorLiquidacionOficial} from "./motor-liquidacion-oficial.js?v=16.33.322";
 import {ActualizadorSancion} from "./actualizacion-sancion.js?v=16.33.161";
 import {CalendarioTributario} from "./calendario-tributario.js?v=16.33.161";
 import {MotorNormativoHistorico} from "./motor-normativo-historico.js?v=16.33.161";
@@ -1076,7 +1076,7 @@ function filasActualizacionSancionExport(r){
 function detalleFormulaSancionOficialPdf(tramos){
   const oficiales=tramos.filter(t=>t.metodologia==="OFICIAL_CAPITALIZACION_DIARIA_275");
   if(!oficiales.length)return "";
-  return `<div class="pdf-actualizacion-descripcion">Fórmula oficial: SA = VS × (1 + IPC/365)^n. Primer tramo desde Fecha sanción; siguientes años completos. IPC expresado como decimal, tasa diaria sin redondeo; ${oficiales.some(t=>t.redondeoExceso)?'incremento al millar habitual y saldo por exceso al millar.':'resultado al millar.'}</div><table><thead><tr><th>APLICACIÓN</th><th>INICIO DEL PERÍODO</th><th>FIN DEL PERÍODO</th><th>DÍAS (n)</th></tr></thead><tbody>${oficiales.map(t=>`<tr><td>${escPdf(fechaVisible(t.fechaAplicacion))}</td><td>${escPdf(fechaVisible(t.inicioPeriodo))}</td><td>${escPdf(fechaVisible(t.finPeriodo))}</td><td>${Number(t.dias||0)}</td></tr>`).join("")}</tbody></table>`;
+  return `<div class="pdf-actualizacion-descripcion">Fórmula oficial: SA = VS × (1 + IPC/365)^n. Primer tramo desde Fecha sanción; siguientes años completos. IPC expresado como decimal, tasa diaria sin redondeo; ${oficiales.some(t=>t.redondeoExceso)?'sin redondeos intermedios; saldo final por exceso al millar.':'resultado al millar.'}</div><table><thead><tr><th>APLICACIÓN</th><th>INICIO DEL PERÍODO</th><th>FIN DEL PERÍODO</th><th>DÍAS (n)</th></tr></thead><tbody>${oficiales.map(t=>`<tr><td>${escPdf(fechaVisible(t.fechaAplicacion))}</td><td>${escPdf(fechaVisible(t.inicioPeriodo))}</td><td>${escPdf(fechaVisible(t.finPeriodo))}</td><td>${Number(t.dias||0)}</td></tr>`).join("")}</tbody></table>`;
 }
 
 function bloqueActualizacionSancionPdf(x,i){
@@ -1278,7 +1278,7 @@ function exportarExcel(){
     if(!huboActualizacionExcel)push(["NO SE REALIZARON ACTUALIZACIONES DE SANCIÓN."]);
     if(d.tipoLiquidacion==="OFICIAL"){
       const tramos=(r.sancionActualizacion?.tramos||[]).flatMap(x=>Array.isArray(x.tramos)?x.tramos:[x]).filter(t=>t.metodologia==="OFICIAL_CAPITALIZACION_DIARIA_275");
-      push(["FÓRMULA OFICIAL","SA = VS × (1 + IPC/365)^n; IPC decimal, tasa diaria sin redondeo; "+(tramos.some(t=>t.redondeoExceso)?"incremento al millar habitual y saldo por exceso al millar.":"resultado al millar.")]);
+      push(["FÓRMULA OFICIAL","SA = VS × (1 + IPC/365)^n; IPC decimal, tasa diaria sin redondeo; "+(tramos.some(t=>t.redondeoExceso)?"sin redondeos intermedios; saldo final por exceso al millar.":"resultado al millar.")]);
       push(["APLICACIÓN","INICIO DEL PERÍODO","FIN DEL PERÍODO","DÍAS (n)"],{header:true});
       tramos.forEach(t=>push([t.fechaAplicacion,t.inicioPeriodo,t.finPeriodo,t.dias]));
     }

@@ -160,16 +160,36 @@ export class MotorLiquidacionOficial extends MotorLiquidacion{
       const formula={metodologia:"OFICIAL_CAPITALIZACION_DIARIA_275",fechaAplicacion,inicioPeriodo,finPeriodo,dias,tasaDiaria:ipc/365,...(redondeoExceso?{redondeoExceso:true}:{})};
       if(ipc>0){
         if(redondeoExceso){
-          // Solo el incremento se aproxima al millar habitual; después el saldo
-          // resultante se aproxima por exceso, sin tocar un saldo ya al millar.
-          const incremento=roundMil(antes*(Math.pow(1+ipc/365,dias)-1));
-          saldo=dias>0?Math.ceil((antes+incremento)/1000)*1000:antes;
+          // Conservar precisión entre vigencias; el exceso al millar se aplica
+          // una sola vez al terminar la actualización del pago o corte.
+          saldo=dias>0?antes*Math.pow(1+ipc/365,dias):antes;
         }else saldo=roundMil(antes*Math.pow(1+ipc/365,dias));
         const actualizacion=saldo-antes;
         tramos.push({anio,desde:fechaAplicacion,hasta:`${anio}-12-31`,ipc,ipcPorcentaje:ipc*100,saldoInicial:antes,actualizacion,saldoFinal:saldo,disponible:true,aplicado:true,anioInflacion:anio-1,...formula});
       }else{
         advertencias.push(`No existe IPC cargado para ${anio-1}; no se actualizó la sanción oficial en ${anio}.`);
         tramos.push({anio,desde:fechaAplicacion,hasta:`${anio}-12-31`,ipc:0,ipcPorcentaje:0,saldoInicial:antes,actualizacion:0,saldoFinal:saldo,disponible:false,aplicado:false,anioInflacion:anio-1,...formula});
+      }
+    }
+    if(redondeoExceso){
+      const ultimo=tramos.findLastIndex(t=>t.aplicado&&t.dias>0&&t.saldoFinal>t.saldoInicial);
+      if(ultimo>=0){
+        const sinRedondeo=saldo;
+        // No subir otro millar por un residuo de coma flotante en un múltiplo exacto.
+        const miles=sinRedondeo/1000;
+        const entero=Math.round(miles);
+        saldo=(Math.abs(miles-entero)<=Number.EPSILON*Math.max(1,Math.abs(miles))*4?entero:Math.ceil(miles))*1000;
+        const t=tramos[ultimo];
+        t.saldoSinRedondeo=sinRedondeo;
+        t.ajusteRedondeo=saldo-sinRedondeo;
+        t.saldoFinal=saldo;
+        t.actualizacion=saldo-t.saldoInicial;
+        // Un IPC ausente posterior no cambia la deuda ni la trazabilidad.
+        for(let i=ultimo+1;i<tramos.length;i++){
+          tramos[i].saldoInicial=saldo;
+          tramos[i].saldoFinal=saldo;
+          tramos[i].actualizacion=0;
+        }
       }
     }
     return {saldoInicial:valorReporte(saldoInicial),valor:valorReporte(saldo),actualizacion:valorReporte(saldo-(Number(saldoInicial)||0)),fechaBase:base,fechaCorte:corte,tramos,advertencias};

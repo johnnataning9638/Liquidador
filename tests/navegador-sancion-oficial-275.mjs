@@ -35,10 +35,12 @@ try{
    await row.locator('.fecha-pago').fill('02/01/2026');await row.locator('.fecha-pago').press('Tab');await row.locator('[data-k="valor"]').fill('10000');await row.locator('[data-k="valor"]').press('Tab');
   }
   await p.locator('.btn-calcular-normal:visible').first().click();await p.locator('[data-pane="resultados"].active').waitFor({state:'visible'});await p.locator('#rSaldoTotalFooter').waitFor({state:'visible'});
-  const esperado=pagado?994000:1004000;
+  // 16.33.322: conservar el valor exacto y aproximar por exceso solo al terminar.
+  const bruto=1000000*Math.pow(1+0.10/365,16);
+  const esperado=Math.ceil(bruto/1000)*1000-(pagado?10000:0);
   assert.equal(money(await p.locator('#rSaldoTotalFooter').textContent()),esperado,'Pantalla usa fórmula y pagos exactos');
   const [pdf]=await Promise.all([p.waitForEvent('popup'),p.locator('#btnExportarPdf:visible').first().click()]);await pdf.locator('main').waitFor();
-  const text=await pdf.locator('main').textContent();assert.ok(text.includes('SA = VS × (1 + IPC/365)^n'));assert.ok(text.includes('15/12/2025'));assert.ok(text.includes('31/12/2025'));
+  const text=await pdf.locator('main').textContent();assert.ok(text.includes('SA = VS × (1 + IPC/365)^n'));assert.ok(text.includes('sin redondeos intermedios'));assert.ok(text.includes('15/12/2025'));assert.ok(text.includes('31/12/2025'));
   const filas=await pdf.locator('tr').allTextContents();assert.ok(filas.some(x=>x.includes('15/12/2025')&&x.includes('31/12/2025')&&x.includes('16')),'PDF muestra período y 16 días');
   assert.ok((await pdf.locator('strong,td').allTextContents()).some(x=>money(x)===esperado));
   assert.ok(!text.includes('No se prorratea por días.'),'PDF oficial no conserva descripción anterior');

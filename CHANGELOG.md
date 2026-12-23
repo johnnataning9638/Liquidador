@@ -1,3 +1,8 @@
+## 16.33.322 · 2026-12-23
+
+- DIAN individual oficial ordinaria: conservar precisión entre vigencias y redondear por exceso al millar únicamente al terminar la actualización del pago o corte. Conciliar trazas y soportes. Casos sintéticos de referencia: $253.109.000 y $6.002.000. Sin cambios de IPC, días, fórmula, privada, SIMPLE, TDJ, intereses ni beneficios.
+- Reversión: commit base c4916b7b5a769119c2470783f3027a91cf4ed05c.
+
 ## 16.33.321 · 2026-12-23
 
 - DIAN individual, liquidación oficial ordinaria: redondear al millar habitual el incremento anual de sanción y por exceso el saldo resultante. Conservar el saldo sin actualización y los múltiplos exactos. Caso de referencia: $5.341.050 a $6.002.000. Trazabilidad exacta y explicación en PDF/Excel; no cambia privada, SIMPLE, TDJ, intereses ni beneficios.
