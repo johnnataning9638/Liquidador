@@ -1,3 +1,8 @@
+## 16.33.320 · 2026-12-23
+
+- DIAN y TDJ: en liquidación privada con vencimiento anterior al 26/12/2012, todos los tramos de interés simple y compuesto usan 365/366 según el año de cada pago, título o fecha de corte informativa. Se conservan tasas históricas, segmentación, redondeos, beneficios y proporcionalidad; sin cambios de cálculo en oficial ni privada moderna.
+- Reversión: commit base 7e1608653466e480a57718bce325cbf4dd6e4097.
+
 ## 16.33.319 · 2026-12-23
 
 - DIAN y TDJ: títulos mayores de $1.000 antes o en el primer vencimiento de obligaciones privadas ordinarias de 1–3 cuotas participan en la misma proporción impuesto/sanción que los pagos. Sin causación de intereses antes o en vencimiento. Se preservan prioridad, cronología, régimen SIMPLE, liquidación oficial y títulos de cuantía mínima.
