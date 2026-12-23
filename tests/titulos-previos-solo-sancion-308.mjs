@@ -25,8 +25,9 @@ for (const [C,tipoLiquidacion] of [[MotorLiquidacion,'PRIVADA'],[MotorLiquidacio
   assert.equal(minimo.detalle[0].aplicado.sancion,700);
   assert.equal(minimo.total,35999300);
   const cuota=calcular({vencimientos:[{fecha:'2026-08-01',impuesto:1000000}]},[t('T1','2026-07-18',7000000)]);
-  assert.equal(cuota.detalle[0].aplicado.sancion,0);
-  assert.equal(cuota.detalle[0].aplicado.impuesto,1000000);
+  // 319: en privada ordinaria el título anticipado comparte la proporción del pago.
+  assert.equal(cuota.detalle[0].aplicado.sancion,tipoLiquidacion==='PRIVADA'?6810000:0);
+  assert.equal(cuota.detalle[0].aplicado.impuesto,tipoLiquidacion==='PRIVADA'?190000:1000000);
   const sinSancion=calcular({tieneSancion:'NO',valorSancion:0,vencimientos:[{fecha:'2026-08-01',impuesto:1000000}]},[t('T1','2026-07-18',7000000)]);
   assert.equal(sinSancion.detalle[0].aplicado.sancion,0);
  }
