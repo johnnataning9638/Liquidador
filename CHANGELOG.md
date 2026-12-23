@@ -1,3 +1,8 @@
+## 16.33.319 · 2026-12-23
+
+- DIAN y TDJ: títulos mayores de $1.000 antes o en el primer vencimiento de obligaciones privadas ordinarias de 1–3 cuotas participan en la misma proporción impuesto/sanción que los pagos. Sin causación de intereses antes o en vencimiento. Se preservan prioridad, cronología, régimen SIMPLE, liquidación oficial y títulos de cuantía mínima.
+- Reversión: commit base 53651211caa53d3056554be9229267deebb711a7.
+
 ## 16.33.318 · 2026-12-22
 
 - Liquidación oficial individual: divisor anual de la fecha real del pago o corte en todos los tramos; mantiene tasa de pago, factor, días, suspensión y redondeo a miles. Privada, SIMPLE y TDJ sin modificaciones de cálculo.

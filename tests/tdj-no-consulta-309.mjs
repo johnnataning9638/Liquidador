@@ -31,8 +31,9 @@ for (const [C,tipoLiquidacion] of [[MotorLiquidacion,'PRIVADA'],[MotorLiquidacio
   assert.equal(requiereProyeccionBeneficio({...base,tipoLiquidacion,pagos:[p('C','2026-09-19',0,TIPO_1419.ART10_CORRECCION)]}),true,'consulta real intacta');
   assert.throws(()=>m.calcular({...base,tipoLiquidacion,pagos:[p('P','2026-07-18',1000000,TIPO_1419.ART10_CORRECCION)]}),/anterior a la presentación/,'la fecha de un pago real conserva su validación');
   const cuota=calcular({vencimientos:[{fecha:'2026-08-01',impuesto:1000000}]},[t('T1','2026-07-18',7000000,TIPO_1419.ART10_CORRECCION)]);
-  assert.equal(cuota.detalle[0].aplicado.sancion,0);
-  assert.equal(cuota.detalle[0].aplicado.impuesto,1000000);
+  // 319: el título anticipado privado incluye sanción declarada; oficial conserva su ruta.
+  assert.equal(cuota.detalle[0].aplicado.sancion,tipoLiquidacion==='PRIVADA'?6810000:0);
+  assert.equal(cuota.detalle[0].aplicado.impuesto,tipoLiquidacion==='PRIVADA'?190000:1000000);
   const sinSancion=calcular({tieneSancion:'NO',valorSancion:0,vencimientos:[{fecha:'2026-08-01',impuesto:1000000}]},[t('T1','2026-07-18',7000000,TIPO_1419.ART10_CORRECCION)]);
   assert.equal(sinSancion.detalle[0].aplicado.sancion,0);
  }

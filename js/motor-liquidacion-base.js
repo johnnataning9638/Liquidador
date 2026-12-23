@@ -1319,9 +1319,9 @@ export class MotorLiquidacion{
       // Para regímenes distintos a SIMPLE se conserva la regla histórica.
       // Privada ordinaria: antes o en el primer vencimiento, el capital pendiente
       // y la sanción declarada participan en la proporción; no se causan intereses.
-      // Excluir títulos para conservar sus reglas específicas y no tocar SIMPLE/oficial.
+      // Los TDJ > $1.000 comparten esta proporción; los de cuantía mínima ya
+      // salieron por su ruta especial. SIMPLE y oficial quedan fuera.
       const esPagoAnticipadoPrivado=esLiquidacionPrivada && cantidadCuotas>=1 && cantidadCuotas<=3
-        && !pago.esTDJ && !String(pago.tdj||"").trim()
         && datos.tieneSancion==="SI" && saldoSancion>0
         && saldosVto.every(v=>Boolean(v.fecha)&&pago.fecha<=v.fecha);
       const baseProporcional=(esSimplePorAnticipos||esPagoAnticipadoPrivado)?saldosVto:vencimientosExigibles;
