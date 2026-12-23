@@ -58,6 +58,10 @@ def main():
     patches = json.loads((ROOT / 'tests/fixtures/cambios-688-manual-266.json').read_text(encoding='utf-8'))
     def historical(file):
         text = (ROOT / file).read_text(encoding='utf-8')
+        # Revertir solo los archivos 320 exactos por hash.
+        approved320 = json.loads((ROOT / 'tests/revertir-versiones-286-a-299.mjs').read_text(encoding='utf-8').split('const hashes320=', 1)[1].split(';', 1)[0])
+        if file in approved320 and hashlib.sha256(text.encode('utf-8')).hexdigest() == approved320[file]:
+            text = subprocess.check_output(['git', 'show', '7e1608653466e480a57718bce325cbf4dd6e4097:' + file], cwd=ROOT).decode('utf-8').replace('\r\n', '\n')
         # Revertir solo los archivos 319 exactos por hash.
         approved319 = json.loads((ROOT / 'tests/revertir-versiones-286-a-299.mjs').read_text(encoding='utf-8').split('const hashes319=', 1)[1].split(';', 1)[0])
         if file in approved319 and hashlib.sha256(text.encode('utf-8')).hexdigest() == approved319[file]:
