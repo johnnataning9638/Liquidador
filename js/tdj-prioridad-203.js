@@ -28,6 +28,32 @@ export function ajustarTDJParaPagosPosteriores(motor,datos,{soloTDJId}={}){
   // dejar saldo por redondeo cuando ya reservamos los pagos posteriores.
   const tituloPrevioSoloSancion=esTDJ(actual)&&beneficioSinCuota(datos)
     &&actual.fecha<String(datos.fechaSancion).slice(0,10);
-  actual.valor=!tituloPrevioSoloSancion&&mejor>1000?Math.floor(mejor/1000)*1000:mejor;
+  const redondeado=!tituloPrevioSoloSancion&&mejor>1000?Math.floor(mejor/1000)*1000:mejor;
+  actual.valor=redondeado;
+  // 16.33.323: cierre residual exclusivamente de privada ordinaria con
+  // impuesto. La proporción del motor no cambia: conservar el máximo exacto
+  // ya encontrado solo si cierra la deuda en la fecha real del título y
+  // todos los recibos conservan su aplicación, sin trasladarles excedentes.
+  const cuotas=(datos.vencimientos||[]).filter(v=>Number(v.impuesto??v.valor??0)>0);
+  const ordinaria=String(datos.tipoLiquidacion||'').toUpperCase()==='PRIVADA'
+    && cuotas.length>=1 && cuotas.length<=3 && (datos.vencimientos||[]).length<=3
+    && !String(datos.concepto||'').toUpperCase().includes('SIMPLE')
+    && ['','NINGUNO'].includes(String(datos.beneficioTributario||'').toUpperCase())
+    && pagos.every(p=>String(p.tipo||'TASA DIAN').toUpperCase()==='TASA DIAN');
+  if(esTDJ(actual)&&ordinaria&&mejor>redondeado){
+    const antes=simular(redondeado), exacto=simular(mejor);
+    const saldo=Number(antes.total);
+    const detalleTitulo=exacto.detalle?.find(d=>d.pago?.id===soloTDJId);
+    const recibosIntactos=pagos.filter(p=>!esTDJ(p)&&Number(p.valor)>0).every(p=>{
+      const a=antes.detalle?.find(d=>d.pago?.id===p.id);
+      const b=exacto.detalle?.find(d=>d.pago?.id===p.id);
+      return a&&b&&Number(a.aplicado?.total)===Number(b.aplicado?.total)
+        && Number(a.excedente??a.aplicado?.excedente??0)===Number(b.excedente??b.aplicado?.excedente??0);
+    });
+    if(saldo>0&&saldo<=1000&&Number(exacto.total)===0&&protegidos(exacto)&&recibosIntactos
+      &&Number(detalleTitulo?.aplicado?.total)===mejor){
+      actual.valor=mejor;
+    }
+  }
   return {...datos,pagos};
 }

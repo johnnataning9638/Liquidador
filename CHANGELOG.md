@@ -1,3 +1,8 @@
+## 16.33.323 · 2026-12-24
+
+- TDJ privada ordinaria: conservar el monto exacto del título cuando el redondeo hacia abajo deja hasta $1.000 de saldo, siempre que la simulación cronológica exacta cierre la deuda y preserve los recibos. Caso de referencia: título $17.212.854, aplicación $17.212.371, endoso $483; recibo posterior $56.526.000 íntegro, saldo cero. No cambia fórmulas, individual, SIMPLE, beneficios ni TDJ mínimos.
+- Reversión: commit base 17197a2c6a5e6f34dd61da91dbdf8f8ff9066623.
+
 ## 16.33.322 · 2026-12-23
 
 - DIAN individual oficial ordinaria: conservar precisión entre vigencias y redondear por exceso al millar únicamente al terminar la actualización del pago o corte. Conciliar trazas y soportes. Casos sintéticos de referencia: $253.109.000 y $6.002.000. Sin cambios de IPC, días, fórmula, privada, SIMPLE, TDJ, intereses ni beneficios.

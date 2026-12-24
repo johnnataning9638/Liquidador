@@ -5,6 +5,24 @@ import {execFileSync} from 'node:child_process';
 
 const previous='7cdeafe0c02d137c03df3a226cc3bb4f0ce3aca8';
 const version=JSON.parse(fs.readFileSync('version.json','utf8'));
+if(version.version==='16.33.323'){
+ const base='17197a2c6a5e6f34dd61da91dbdf8f8ff9066623';
+ const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
+ const prior=JSON.parse(execFileSync('git',['show',base+':runtime-manifest.json'],{encoding:'utf8'}));
+ assert.equal(manifest.version,version.version);assert.deepEqual(manifest.files,prior.files);
+ const allowed=new Set(['js/tdj-prioridad-203.js','js/tdj-core-16.33.143.js','runtime-manifest.json','version.json','index.html','liquidacion.html','titulos.html','js/tdj.js']);
+ for(const file of manifest.files){
+  const current=fs.readFileSync(file), before=execFileSync('git',['show',base+':'+file],{maxBuffer:100000000});
+  if(current.equals(before))continue;
+  assert.ok(allowed.has(file),file+': fuera de alcance');
+  const actual=current.toString('utf8'),previous=before.toString('utf8');
+  if(['liquidacion.html','index.html','titulos.html','js/tdj.js'].includes(file))assert.equal(actual.replaceAll('16.33.323','16.33.322'),previous);
+  if(file==='js/tdj-core-16.33.143.js')assert.equal(actual.replace('tdj-prioridad-203.js?v=16.33.323','tdj-prioridad-203.js?v=16.33.311'),previous);
+  assert.equal(revertirVersiones286a299(actual,file),revertirVersiones286a299(previous,file),file+': revisión 323 exacta');
+ }
+ console.log('Alcance 323: cierre residual TDJ; motores, datos y demás recursos intactos.');
+ process.exit(0);
+}
 if(version.version==='16.33.322'){
  const base='c4916b7b5a769119c2470783f3027a91cf4ed05c';
  const manifest=JSON.parse(fs.readFileSync('runtime-manifest.json','utf8'));
