@@ -70,6 +70,8 @@ jobs:
           node tests/proporcionalidad-cuotas-248.mjs
           node tests/pagos-anticipados-301.mjs
           node tests/titulos-proporcionales-319.mjs
+          node tests/tdj-remanente-cronologico-323.mjs
+          node tests/regresion-prioridad-cierre-233.mjs
           node tests/divisor-historico-privado-320.mjs
           node tests/sancion-oficial-redondeo-321.mjs
           node tests/sancion-corte-253.mjs
@@ -130,6 +132,7 @@ jobs:
         run: |
           node tests/pdf-paginacion-314.mjs
           node tests/pdf-cierre-315.mjs
+          node tests/navegador-tdj-remanente-323.mjs
 
   live-tdj-smoke:
     needs: syntax-and-integrity

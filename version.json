@@ -1,7 +1,7 @@
 {
-  "version": "16.33.322",
-  "previousVersion": "16.33.321",
-  "baseCommit": "c4916b7b5a769119c2470783f3027a91cf4ed05c",
-  "date": "2026-12-23",
-  "change": "Sanción oficial individual: conservar precisión por vigencia; redondeo por exceso solo al cierre de cada actualización; privada, SIMPLE y TDJ intactos."
+  "version": "16.33.323",
+  "previousVersion": "16.33.322",
+  "baseCommit": "17197a2c6a5e6f34dd61da91dbdf8f8ff9066623",
+  "date": "2026-12-24",
+  "change": "TDJ privada ordinaria: cierre cronológico exacto del remanente con recibos posteriores protegidos; motores y beneficios intactos."
 }
